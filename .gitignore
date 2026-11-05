@@ -1,3 +1,11 @@
+# Python (this repository holds a pytest suite)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+htmlcov/
+.coverage
+
 # Prerequisites
 *.d
 
