@@ -1,186 +1,270 @@
-<title>ClearGlass Plugin Scan</title>
+<title>ClearGlass Plugin Watch</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-/* Layout: instrument console. Readout header, role strip, then a list + log rail beside a full-height graph. */
+/* Layout: operations console. Marking banner, readout header, lens bar, then query rail | graph | dossier rail, role coverage, method. Deliberately one dark look. */
 :root {
-  --bg: #ffffff;
-  --panel: #f5f5f3;
-  --ink: #141414;
-  --muted: #66665f;
-  --faint: #c4c4bd;
-  --line: #e4e4df;
-  --signal: #d4232a;
-  --signal-ink: #ffffff;
-  --signal-soft: #fbe6e5;
-  --term-bg: #17171a;
-  --term-fg: #d9d9d2;
-  --term-dim: #7d7d77;
+  --bg: #06080a;
+  --panel: #0b1013;
+  --panel-2: #10171b;
+  --line: #1a2329;
+  --line-2: #27333b;
+  --ink: #dbe4e8;
+  --muted: #7f8e96;
+  --faint: #34434c;
+  --signal: #ff3f3f;
+  --amber: #f3a72a;
+  --ice: #7cc4ff;
+  --violet: #b9a0ff;
+  --steel: #c3ced3;
+  --teal: #59d6c2;
+  --magenta: #ff7ad6;
+  --tlp-bg: #000000;
+  --tlp-fg: #ffffff;
   --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-body: "Archivo", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e0f11; --panel: #16181b; --ink: #ecece7; --muted: #9b9b94; --faint: #3c3f44;
-    --line: #26292d; --signal: #ff4b4f; --signal-ink: #140405; --signal-soft: #3a1415;
-    --term-bg: #08090a; --term-fg: #d4d4cd; --term-dim: #6c6c66;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e0f11; --panel: #16181b; --ink: #ecece7; --muted: #9b9b94; --faint: #3c3f44;
-  --line: #26292d; --signal: #ff4b4f; --signal-ink: #140405; --signal-soft: #3a1415;
-  --term-bg: #08090a; --term-fg: #d4d4cd; --term-dim: #6c6c66;
   color-scheme: dark;
 }
-
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--ink); }
 body {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.45;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 16px 28px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding-left: max(14px, env(safe-area-inset-left, 0px));
+  padding-right: max(14px, env(safe-area-inset-right, 0px));
+  padding-block: 0 28px;
 }
-.wrap { max-width: 1480px; margin: 0 auto; display: grid; gap: 14px; }
+.wrap { max-width: 1680px; margin: 0 auto; display: grid; gap: 12px; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
-.mono, .label, dt, .seg button, .panel-head, .graph-head, .graph-foot, #log, .role-name, .row-meta, .row-n { font-family: var(--font-mono); }
-.label, dt, .panel-head, .graph-head, .graph-foot, .role-name { text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; color: var(--muted); }
+a { color: var(--ice); }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.cap-label, dt, .panel-head, .graph-head, .graph-foot, .k { text-transform: uppercase; letter-spacing: 0.08em; font-size: 10px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
 
-/* Header readout */
-.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+/* Marking banner */
+.marking { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.tlp { background: var(--tlp-bg); color: var(--tlp-fg); font-weight: 700; padding: 2px 8px; border: 1px solid var(--line-2); letter-spacing: 0.06em; }
+.marking .sp { flex: 1; }
+#utc { color: var(--ink); }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; padding-top: 4px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .glyph { width: 40px; height: 32px; flex: none; }
 .glyph .px { fill: var(--ink); }
 .glyph .px-s { fill: var(--signal); }
-h1 { margin: 0; font-family: var(--font-display); font-stretch: 78%; font-weight: 800; font-size: clamp(22px, 3.2vw, 32px); line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
-h1 .slash { color: var(--faint); font-weight: 500; margin: 0 0.18em; }
-.sub { margin: 5px 0 0; font-family: var(--font-mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
-.live { color: var(--signal); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+h1 { margin: 0; font-family: var(--font-display); font-stretch: 72%; font-weight: 800; font-size: clamp(22px, 3vw, 34px); line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+h1 .slash { color: var(--faint); font-weight: 500; margin: 0 0.16em; }
+.sub { margin: 6px 0 0; font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.live { color: var(--signal); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.08em; }
 .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .live.on::before { animation: pulse 1.1s ease-in-out infinite; }
-.live.done { color: var(--ink); }
-@keyframes pulse { 50% { opacity: 0.25; } }
-#clock { font-variant-numeric: tabular-nums; color: var(--ink); }
+.live.done { color: var(--teal); }
+@keyframes pulse { 50% { opacity: 0.2; } }
+#clock { color: var(--ink); }
 
-.stats { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 0; margin: 0; }
-.stats > div { padding: 0 18px; border-left: 1px solid var(--line); }
+.stats { display: grid; grid-template-columns: repeat(6, auto); margin: 0; }
+.stats > div { padding: 0 16px; border-left: 1px solid var(--line); }
 .stats > div:first-child { border-left: 0; padding-left: 0; }
-dt { margin: 0 0 2px; }
-dd { margin: 0; font-family: var(--font-display); font-stretch: 85%; font-weight: 700; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-dd small { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--muted); margin-left: 3px; }
-#st-picked { color: var(--signal); }
+dt { margin: 0 0 3px; white-space: nowrap; }
+dd { margin: 0; font-family: var(--font-display); font-stretch: 80%; font-weight: 700; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+dd small { font-family: var(--font-mono); font-size: 10.5px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+.st-amber { color: var(--amber); }
+.st-red { color: var(--signal); }
+.st-ice { color: var(--ice); }
 
-/* Controls */
-.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--panel); }
-.seg button { border: 0; background: transparent; padding: 7px 12px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-left: 1px solid var(--line); min-height: 34px; }
+/* Toolbar */
+.bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; border-block: 1px solid var(--line); padding-block: 8px; }
+.bar .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; padding: 6px 11px; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-left: 1px solid var(--line-2); min-height: 32px; }
 .seg button:first-child { border-left: 0; }
 .seg button:hover { color: var(--ink); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.rule-note { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin: 0; max-width: 62ch; }
+.seg button:disabled { opacity: 0.5; cursor: default; }
 
-/* Role strip */
-.roles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
-.role { border: 1px solid var(--line); background: var(--panel); padding: 8px 9px 9px; display: grid; gap: 6px; min-width: 0; }
-.role-top { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
-.role-name { color: var(--ink); font-weight: 700; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.role-mark { font-family: var(--font-mono); font-size: 11px; color: var(--faint); }
-.role.locked .role-mark { color: var(--signal); }
-.bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 9px; }
-.bar i { background: var(--line); }
-.bar i.f { background: var(--ink); }
-.role.locked .bar i.f { background: var(--signal); }
-.role-foot { min-width: 0; overflow: hidden; }
-.role-pick { font-family: var(--font-display); font-stretch: 85%; font-weight: 700; font-size: 14px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.role-pick.none { color: var(--muted); font-weight: 500; }
-.role-sub { font-family: var(--font-mono); font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Ops grid */
+.ops { display: grid; gap: 12px; grid-template-columns: minmax(280px, 330px) minmax(0, 1fr) minmax(300px, 370px); grid-template-areas: "cmd graph intel"; height: clamp(640px, calc(100vh - 250px), 1020px); }
+.panel { border: 1px solid var(--line); background: var(--panel); min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.panel-head b { color: var(--ink); font-weight: 700; }
+.cmd { grid-area: cmd; display: grid; grid-template-rows: auto minmax(0, 1fr) 170px; gap: 12px; min-width: 0; min-height: 0; }
+.intel { grid-area: intel; display: grid; grid-template-rows: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; min-width: 0; min-height: 0; }
+.reach .matrix-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; padding: 0; }
+.reach .matrix-list li { min-width: 0; border-right: 1px solid var(--line); }
+.reach .matrix-list button { border-bottom: 1px solid var(--line); padding: 8px 10px; }
+.mx-k { color: var(--muted); font-size: 10px; }
 
-/* Console */
-.console { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); grid-template-areas: "rail graph"; gap: 12px; height: clamp(560px, calc(100vh - 230px), 980px); }
-.rail { grid-area: rail; display: grid; grid-template-rows: minmax(0, 1fr) 210px; gap: 12px; min-width: 0; min-height: 0; }
-.panel { border: 1px solid var(--line); background: var(--bg); min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-.panel-head input { flex: 1; min-width: 0; max-width: 190px; border: 1px solid var(--line); background: var(--panel); padding: 5px 8px; font-family: var(--font-mono); font-size: 11px; text-transform: none; letter-spacing: 0; border-radius: 2px; color: var(--ink); }
-#list { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; flex: 1; min-height: 0; }
-#list li { display: block; }
-#list button { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; padding: 5px 10px; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; color: var(--faint); }
-#list button:hover { background: var(--panel); }
+/* Query */
+.query { padding: 10px; display: grid; gap: 8px; }
+.qline { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--bg); padding: 0 8px; }
+.qline span { color: var(--ice); font-weight: 700; }
+#q { flex: 1; min-width: 0; border: 0; background: transparent; padding: 8px 0; font-size: 12px; outline: none; }
+.qline:focus-within { border-color: var(--ice); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chips button { border: 1px solid var(--line-2); background: transparent; color: var(--muted); padding: 3px 7px; font-size: 10.5px; }
+.chips button:hover { color: var(--ink); border-color: var(--muted); }
+.qstat { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: var(--muted); }
+.qstat .err { color: var(--amber); }
+.qstat .seg button { padding: 4px 8px; min-height: 26px; font-size: 10px; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line-2); background: var(--panel-2); padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+.btn:hover { border-color: var(--ice); color: var(--ice); }
+#csv-fallback { width: 100%; height: 90px; background: var(--bg); color: var(--ink); border: 1px solid var(--amber); font-size: 10px; }
+
+/* List */
+#list { list-style: none; margin: 0; padding: 2px 0; overflow-y: auto; flex: 1; min-height: 0; }
+#list button { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-left-width: 2px; padding: 4px 8px; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; color: var(--faint); }
+#list button:hover { background: var(--panel-2); }
 .row-n { font-size: 10px; }
-.row-t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row-i { font-family: var(--font-mono); font-size: 10px; font-variant-numeric: tabular-nums; }
+.row-t { font-family: var(--font-display); font-stretch: 85%; font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-r { font-size: 10px; min-width: 18px; text-align: right; }
 .row-meta { grid-column: 2 / 4; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #list .s button { color: var(--muted); }
 #list .s .row-t { color: var(--ink); }
-#list .cur button { border-color: var(--ink); background: var(--panel); }
+#list .s.hot .row-r { color: var(--amber); font-weight: 700; }
+#list .s.hot2 .row-r { color: var(--signal); font-weight: 700; }
+#list .cur button { border-color: var(--ice); background: var(--panel-2); }
 #list .lead .row-t { color: var(--signal); }
-#list .sel button { border-color: var(--signal); }
-.list-empty { padding: 14px 12px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+#list .sel button { border-color: var(--ink); border-left-color: var(--ink); }
+.empty { padding: 14px 12px; font-size: 11px; color: var(--muted); }
 
-.term { background: var(--term-bg); border-color: var(--term-bg); color: var(--term-fg); }
-.term .panel-head { border-bottom-color: rgba(127,127,127,0.25); color: var(--term-dim); }
-#log { margin: 0; padding: 8px 10px; overflow: auto; flex: 1; min-height: 0; font-size: 10.5px; line-height: 1.55; white-space: pre; }
-#log .d { color: var(--term-dim); }
+/* Log */
+.term { background: #030405; }
+#log { margin: 0; padding: 6px 10px; overflow: auto; flex: 1; min-height: 0; font-size: 10.5px; line-height: 1.55; white-space: pre; color: var(--muted); }
+#log .k { color: var(--ink); font-weight: 700; }
 #log .p { color: var(--signal); }
-#log .k { color: var(--term-fg); font-weight: 700; }
+#log .w { color: var(--amber); }
 
+/* Graph */
 .graph-wrap { grid-area: graph; position: relative; border: 1px solid var(--line); min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg); }
-.graph-head, .graph-foot { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; flex-wrap: wrap; }
+.graph-head, .graph-foot { display: flex; justify-content: space-between; gap: 6px 12px; padding: 7px 10px; flex-wrap: wrap; background: var(--panel); }
 .graph-head { border-bottom: 1px solid var(--line); }
 .graph-foot { border-top: 1px solid var(--line); }
-.graph-head .t::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--signal); margin-right: 6px; vertical-align: 1px; }
-.legend { display: flex; gap: 12px; }
-.legend span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
-.legend .lg-p::before { background: var(--signal); }
-.legend .lg-s::before { background: var(--ink); }
-.legend .lg-u::before { border: 1px solid var(--faint); }
+.graph-head .t::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--signal); margin-right: 7px; vertical-align: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .canvas-box { position: relative; flex: 1; min-height: 0; }
+.canvas-box::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px); }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
-.loading { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: center; padding: 20px; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--muted); text-align: center; padding: 20px; z-index: 1; }
 
-.detail { position: absolute; left: 10px; right: 10px; bottom: 10px; max-width: 460px; background: var(--bg); border: 1px solid var(--ink); padding: 12px 14px; display: grid; gap: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-.detail h2 { margin: 0; font-family: var(--font-display); font-stretch: 85%; font-weight: 800; font-size: 20px; line-height: 1.1; padding-right: 28px; }
-.detail p { margin: 0; color: var(--ink); max-width: 62ch; }
-.detail .meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.detail .tag { color: var(--signal); }
-.detail a { font-family: var(--font-mono); font-size: 11px; color: var(--signal); }
-.detail .x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; background: transparent; font-size: 18px; color: var(--muted); }
+/* Dossier */
+.dossier { overflow-y: auto; }
+.dz { padding: 10px 12px 12px; display: grid; gap: 9px; }
+.dz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tag { display: inline-block; border: 1px solid var(--line-2); padding: 1px 6px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.tag.ok { color: var(--teal); border-color: rgba(89,214,194,0.4); }
+.tag.warn { color: var(--amber); border-color: rgba(243,167,42,0.45); }
+.tag.red { color: var(--signal); border-color: rgba(255,63,63,0.45); }
+.dz h2 { margin: 0; font-family: var(--font-display); font-stretch: 78%; font-weight: 800; font-size: 24px; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+.dz .by { color: var(--muted); margin-top: -4px; }
+.kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 3px 10px; margin: 0; font-size: 11px; }
+.kv dt { font-size: 9.5px; padding-top: 2px; }
+.kv dd { font-family: var(--font-mono); font-size: 11px; font-weight: 400; white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+.meter { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; height: 8px; }
+.meter i { background: var(--line-2); }
+.meter i.f { background: var(--amber); }
+.meter.hi i.f { background: var(--signal); }
+.factors { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 11px; }
+.factors li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--line); padding: 2px 0; }
+.factors li b { color: var(--amber); }
+.caps { display: flex; flex-wrap: wrap; gap: 4px; }
+.dz p { margin: 0; color: var(--ink); font-size: 11.5px; max-width: 62ch; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; }
+.dz-note { font-size: 10px; color: var(--muted); }
+.copy-sha { border: 0; background: transparent; color: var(--ice); padding: 0 0 0 6px; font-size: 10px; text-decoration: underline; }
 
-.notes { border-top: 1px solid var(--line); padding-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; font-size: 12.5px; color: var(--muted); }
-.notes p { margin: 0; max-width: 62ch; }
-.notes b { color: var(--ink); font-weight: 600; }
-.notes a { color: inherit; }
-.sig { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink); }
+/* Watchlist + matrix */
+.watch, .matrix-list { list-style: none; margin: 0; padding: 2px 0; overflow-y: auto; flex: 1; min-height: 0; }
+.watch button, .matrix-list button { width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 5px 10px; display: grid; gap: 0 8px; align-items: center; color: var(--faint); }
+.watch button { grid-template-columns: 26px minmax(0, 1fr) auto; }
+.watch button:hover, .matrix-list button:hover { background: var(--panel-2); }
+.watch .s button { color: var(--muted); }
+.watch .s .w-t { color: var(--ink); }
+.w-s { font-family: var(--font-display); font-stretch: 80%; font-weight: 800; font-size: 17px; text-align: center; }
+.watch .s .w-s { color: var(--amber); }
+.watch .s.hi .w-s { color: var(--signal); }
+.w-t { font-family: var(--font-display); font-stretch: 85%; font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-m { grid-column: 2 / 4; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-pv { font-size: 10px; }
+.matrix-list button { grid-template-columns: minmax(0, 1fr) 64px; color: var(--muted); }
+.mx-bar { grid-column: 1 / 3; height: 5px; background: var(--line); position: relative; margin-top: 3px; }
+.mx-bar i { position: absolute; inset: 0 auto 0 0; background: var(--ice); }
+.mx-bar u { position: absolute; inset: 0 auto 0 0; background: var(--amber); text-decoration: none; }
+.mx-l { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx-n { text-align: right; font-size: 10.5px; }
+
+/* Roles */
+.roles-wrap { display: grid; gap: 8px; }
+.roles-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.roles-head p { margin: 0; font-size: 10.5px; color: var(--muted); max-width: 70ch; }
+.roles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.role { border: 1px solid var(--line); background: var(--panel); padding: 8px 9px 9px; display: grid; gap: 6px; min-width: 0; cursor: pointer; }
+.role:hover { border-color: var(--line-2); }
+.role-top { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+.role-name { color: var(--ink); font-weight: 700; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.role-mark { font-size: 11px; color: var(--faint); }
+.role.locked .role-mark { color: var(--signal); }
+.rbar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 8px; }
+.rbar i { background: var(--line); }
+.rbar i.f { background: var(--steel); }
+.role.locked .rbar i.f { background: var(--signal); }
+.role-foot { min-width: 0; overflow: hidden; }
+.role-pick { font-family: var(--font-display); font-stretch: 85%; font-weight: 700; font-size: 14px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.role-pick.none { color: var(--muted); font-weight: 500; }
+.role-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Method */
+.notes { border-top: 1px solid var(--line); padding-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 22px; font-size: 11.5px; color: var(--muted); }
+.notes p, .notes ul { margin: 0; max-width: 62ch; }
+.notes ul { padding-left: 16px; }
+.notes b { color: var(--ink); font-weight: 700; }
+.sig { grid-column: 1 / -1; font-size: 11px; letter-spacing: 0.08em; color: var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .sig span { color: var(--signal); }
 
-@media (max-width: 1100px) {
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; font-size: 11px; font-weight: 700; z-index: 20; }
+
+@media (max-width: 1320px) {
+  .ops { grid-template-columns: minmax(270px, 320px) minmax(0, 1fr); grid-template-areas: "cmd graph" "intel intel"; height: auto; }
+  .cmd, .graph-wrap { height: clamp(600px, calc(100vh - 250px), 900px); }
+  .intel { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 470px; }
   .roles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .roles .role:nth-child(7) { grid-column: span 2; }
+  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(3, auto); gap: 10px 0; }
+  .stats > div:nth-child(4) { border-left: 0; padding-left: 0; }
 }
-@media (max-width: 860px) {
-  .console { grid-template-columns: minmax(0, 1fr); grid-template-areas: "graph" "rail"; height: auto; }
-  .graph-wrap { height: min(118vw, 640px); }
-  .rail { grid-template-rows: 380px 220px; }
+@media (max-width: 880px) {
+  .ops { grid-template-columns: minmax(0, 1fr); grid-template-areas: "graph" "cmd" "intel"; }
+  .graph-wrap { height: min(120vw, 620px); }
+  .cmd { height: auto; grid-template-rows: auto 380px 200px; }
+  .intel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 340px; }
+  .dossier { max-height: none; }
+  .reach .matrix-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .stats > div { padding: 0 10px; }
+  .stats > div:nth-child(4) { padding-left: 0; }
+  dd { font-size: 22px; }
   .notes { grid-template-columns: minmax(0, 1fr); }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 0; width: 100%; }
-  .stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 560px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats > div { border-left: 0; padding: 0; }
   .roles { grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--line); background: var(--panel); }
   .roles .role:nth-child(7) { grid-column: auto; }
-  .role { grid-template-columns: 112px 1fr; grid-template-areas: "top bar" "pick pick"; border: 0; border-top: 1px solid var(--line); padding: 8px 10px; gap: 4px 10px; align-items: center; }
+  .role { grid-template-columns: 116px 1fr; grid-template-areas: "top bar" "pick pick"; border: 0; border-top: 1px solid var(--line); padding: 8px 10px; gap: 4px 10px; align-items: center; }
   .role:first-child { border-top: 0; }
   .role-top { grid-area: top; }
-  .bar { grid-area: bar; }
-  .role-foot { grid-area: pick; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
-  .legend { display: none; }
+  .rbar { grid-area: bar; }
+  .role-foot { grid-area: pick; }
+  .marking .sp { display: none; }
+  .reach .matrix-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .live.on::before { animation: none; }
@@ -188,6 +272,14 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 </style>
 
 <div class="wrap">
+  <div class="marking" role="note">
+    <span class="tlp">TLP:CLEAR</span>
+    <span>ClearGlass open-source intelligence · public sources only</span>
+    <span class="sp"></span>
+    <span>Snapshot <span id="snap">2026-11-19</span></span>
+    <span id="utc" class="num">--:--:-- UTC</span>
+  </div>
+
   <header class="top">
     <div class="brand">
       <svg class="glyph" viewBox="0 0 10 8" aria-hidden="true" shape-rendering="crispEdges">
@@ -198,69 +290,115 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
         <rect class="px-s" x="7" y="2" width="1" height="1"/><rect class="px-s" x="6" y="3" width="1" height="1"/>
       </svg>
       <div>
-        <h1>CLEARGLASS<span class="slash">/</span><span id="h-count">534</span> PLUGINS</h1>
-        <p class="sub"><span class="live on" id="live">LIVE</span><span id="clock">00:00.00</span><span id="preset-sub">7 roles, one plugin each</span></p>
+        <h1>ClearGlass<span class="slash">/</span>Plugin supply-chain watch</h1>
+        <p class="sub"><span class="live on" id="live">LIVE</span><span id="clock" class="num">00:00.00</span><span id="sub-count">534 Claude plugins</span><span id="sub-files">5 official source files</span></p>
       </div>
     </div>
     <dl class="stats">
       <div><dt>Scanned</dt><dd><b id="st-scanned">0</b><small id="st-total">/534</small></dd></div>
-      <div><dt>Roles picked</dt><dd><b id="st-picked">0</b><small id="st-roles">/7</small></dd></div>
-      <div><dt>Verified seen</dt><dd><b id="st-verified">0</b></dd></div>
-      <div><dt>Installs · picks</dt><dd><b id="st-installs">0</b></dd></div>
+      <div><dt>Source known</dt><dd class="st-ice"><b id="st-known">0</b></dd></div>
+      <div><dt>Commit-pinned</dt><dd><b id="st-pinned">0</b></dd></div>
+      <div><dt>In no official file</dt><dd class="st-amber"><b id="st-unlisted">0</b></dd></div>
+      <div><dt>Review queue</dt><dd class="st-red"><b id="st-queue">0</b></dd></div>
+      <div><dt>Roles filled</dt><dd><b id="st-picked">0</b><small id="st-roles">/7</small></dd></div>
     </dl>
   </header>
 
-  <div class="controls">
-    <div class="seg" role="group" aria-label="Team to fill">
-      <button id="p-smb" type="button" aria-pressed="true">Small business</button>
-      <button id="p-clearglass" type="button" aria-pressed="false">ClearGlass advisory</button>
+  <div class="bar">
+    <div class="group">
+      <span class="k">Lens</span>
+      <div class="seg" role="group" aria-label="Graph colouring">
+        <button type="button" data-lens="category" aria-pressed="true">Category</button>
+        <button type="button" data-lens="provenance" aria-pressed="false">Provenance</button>
+        <button type="button" data-lens="capability" aria-pressed="false">Reach</button>
+        <button type="button" data-lens="priority" aria-pressed="false">Priority</button>
+      </div>
     </div>
-    <p class="rule-note" id="rule-note">A plugin is a candidate when a role term is in its name. The most-installed candidate wins.</p>
-    <div class="seg" role="group" aria-label="Scan controls">
-      <button id="b-play" type="button" aria-pressed="false">Pause</button>
-      <button id="b-speed" type="button" aria-pressed="false">Speed 1×</button>
-      <button id="b-replay" type="button" aria-pressed="false">Replay</button>
+    <div class="group">
+      <span class="k">Scan</span>
+      <div class="seg" role="group" aria-label="Scan controls">
+        <button id="b-play" type="button" aria-pressed="false">Pause</button>
+        <button id="b-speed" type="button" aria-pressed="false">Speed 1×</button>
+        <button id="b-skip" type="button" aria-pressed="false">Finish</button>
+        <button id="b-replay" type="button" aria-pressed="false">Replay</button>
+      </div>
     </div>
   </div>
 
-  <section class="roles" id="roles" aria-label="Roles and picked plugins"></section>
-
-  <main class="console">
-    <aside class="rail">
+  <main class="ops">
+    <section class="cmd" aria-label="Query and plugin list">
       <div class="panel">
-        <div class="panel-head"><span>Plugins</span><input id="q" type="search" placeholder="Filter by name or maker" aria-label="Filter plugins" autocomplete="off"></div>
-        <ol id="list" aria-label="Plugins in scan order"></ol>
+        <div class="panel-head"><span>Query</span><span>press / to focus</span></div>
+        <div class="query">
+          <label class="qline" for="q"><span>&gt;</span><input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="cap:exec pv:unlisted installs>1000" aria-describedby="q-stat"></label>
+          <div class="chips" id="chips"></div>
+          <div class="qstat"><span id="q-stat">All plugins</span>
+            <div class="seg" role="group" aria-label="List order"><button type="button" id="o-scan" aria-pressed="true">Scan order</button><button type="button" id="o-pri" aria-pressed="false">Priority</button></div>
+          </div>
+          <div class="actions"><button class="btn" id="b-csv" type="button">Copy CSV</button><button class="btn" id="b-clear" type="button">Clear</button></div>
+          <textarea id="csv-fallback" hidden readonly aria-label="CSV to copy"></textarea>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Plugins</span><span id="list-count">534</span></div>
+        <ol id="list" aria-label="Plugins"></ol>
       </div>
       <div class="panel term">
         <div class="panel-head"><span>scan.log</span><span id="log-count">0 lines</span></div>
         <pre id="log" aria-live="off"></pre>
       </div>
-    </aside>
+    </section>
+
     <section class="graph-wrap" aria-label="Plugin graph">
-      <div class="graph-head"><span class="t" id="g-title">Marketplace graph · 534 plugins · live</span><span class="legend"><span class="lg-p">picked</span><span class="lg-s">scanned</span><span class="lg-u">queued</span></span></div>
+      <div class="graph-head"><span class="t" id="g-title">Graph · 534 plugins · live</span><span class="legend" id="legend"></span></div>
       <div class="canvas-box" id="canvas-box">
-        <canvas id="graph" role="img" aria-label="Network of plugins grouped by category; links join plugins from the same maker. Tap a node for details."></canvas>
+        <canvas id="graph" role="img" aria-label="Network of Claude plugins grouped by category. Lines join plugins from the same maker. Tap a node to open its dossier."></canvas>
         <div class="loading" id="loading">Loading the plugin directory…</div>
-        <div class="detail" id="detail" hidden>
-          <button class="x" id="d-close" type="button" aria-label="Close details">×</button>
-          <h2 id="d-title"></h2>
-          <div class="meta" id="d-meta"></div>
-          <p id="d-desc"></p>
-          <div class="meta" id="d-roles"></div>
-          <a id="d-link" href="https://claude.com/plugins" target="_blank" rel="noopener noreferrer">Open on claude.com</a>
-        </div>
       </div>
-      <div class="graph-foot"><span>claude.com/plugins · <span id="f-count">534</span> listed</span><span id="g-cursor">#000 / 534</span></div>
+      <div class="graph-foot"><span>Node size = installs · lines = same maker</span><span id="g-cursor" class="num">#000 / 534</span></div>
+    </section>
+
+    <section class="intel" aria-label="Intelligence">
+      <div class="panel dossier">
+        <div class="panel-head"><span id="dz-mode">Dossier · tracking scan</span><button class="btn" id="dz-release" type="button" hidden>Release</button></div>
+        <div class="dz" id="dz"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Review queue · score ≥ <span id="thr">5</span></span><span id="wq-count">0 / 22</span></div>
+        <ol class="watch" id="watch"></ol>
+      </div>
     </section>
   </main>
 
+  <section class="panel reach" aria-label="What plugins reach">
+    <div class="panel-head"><span>Reach · inferred from descriptions · tap to filter</span><span><span style="color:var(--ice)">■</span> scanned <span style="color:var(--amber)">■</span> of those, in no official file</span></div>
+    <ol class="matrix-list" id="matrix"></ol>
+  </section>
+
+  <section class="roles-wrap" aria-label="Role coverage">
+    <div class="roles-head">
+      <div class="group" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="k">Role coverage</span>
+        <div class="seg" role="group" aria-label="Team to fill">
+          <button id="p-smb" type="button" aria-pressed="true">Small business</button>
+          <button id="p-clearglass" type="button" aria-pressed="false">ClearGlass advisory</button>
+        </div>
+      </div>
+      <p>A plugin is a candidate when a role term is in its name. The most-installed candidate wins.</p>
+    </div>
+    <div class="roles" id="roles"></div>
+  </section>
+
   <footer class="notes">
-    <p><b>Source.</b> Every plugin, maker, install count and verified flag comes from the public directory at <a href="https://claude.com/plugins" target="_blank" rel="noopener noreferrer">claude.com/plugins</a>, read <span id="n-date">19 Nov 2026</span>. The page itself lists <span id="n-count">534</span>. Install counts are as shown there; <span id="n-noinst">228</span> plugins show none.</p>
-    <p><b>Graph.</b> Each plugin hangs off its category. <span id="n-matched">293</span> categories come from Anthropic's official marketplace file on GitHub; the rest are inferred from the description and marked as inferred in the details. Lines between plugins join the same maker. Node size follows installs.</p>
-    <p><b>Cost.</b> Plugins are free to install. Running them needs Claude Code or a Claude plan, and many connect to the vendor's own paid product. Pendo's listing, for example, says it requires a Pendo subscription. A plugin gives Claude tools for the job. It does not do the job unsupervised.</p>
-    <p class="sig">CLEARGLASS<span>:</span> See Through Everything.</p>
+    <p><b>Sources.</b> Plugins, makers, install counts and verified flags: <a href="https://claude.com/plugins" target="_blank" rel="noopener noreferrer">claude.com/plugins</a>, which listed <span id="n-count">534</span>. Code location: Anthropic's official marketplace files on GitHub (<span id="n-files">5 files</span>). <span id="n-noinst">228</span> plugins show no install count.</p>
+    <p><b>Provenance.</b> Anthropic repo: the plugin's code is a folder in the Anthropic repository that lists it. Third-party in Anthropic repo: a partner's folder kept there. Outside repo: the listing points to the vendor's own git repository, pinned to a commit. In no official file: none of the files list it, so its code location is not public through them.</p>
+    <div><p><b>Review score.</b> A triage order for a human reviewer, from public listing data. It is not a finding that a plugin is unsafe.</p>
+      <ul><li>In no official file +2; outside or third-party code +1</li><li>No commit pin +1; not Anthropic verified +1</li><li>Reaches commands, secrets or money +2 each; customer data, databases, cloud or browser +1 each (max 4)</li><li>100k+ installs +2; 10k+ +1</li></ul></div>
+    <p><b>Reach</b> is read from each plugin's own description, so it can miss or over-match. Check the plugin before acting. <b>TLP:CLEAR</b>: built from public sources only and may be shared freely. Installing a plugin is free; running it needs a Claude plan, and many need the vendor's own paid account.</p>
+    <p class="sig"><span class="mono">CLEARGLASS<span>:</span> See Through Everything.</span><span id="n-gen">Data built 2026-11-19</span></p>
   </footer>
 </div>
+<div class="toast" id="toast" hidden role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
@@ -268,49 +406,67 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   "use strict";
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => (n == null ? "—" : n.toLocaleString("en-CA"));
-  const BASE_RATE = 22;              // plugins per second at 1×
+  const pad3 = (n) => String(n).padStart(3, "0");
+  const BASE_RATE = 22;
   const SPEEDS = [1, 4, 16];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PV_LABEL = { anthropic: "Anthropic repo", vendored: "Third-party in Anthropic repo", external: "Outside repo", command: "Vendor command", unlisted: "In no official file" };
+  const PV_SHORT = { anthropic: "anth", vendored: "vend", external: "ext", command: "cmd", unlisted: "none" };
+  const CAP_ORDER = ["exec", "secrets", "money", "people", "data", "cloud", "browser", "code", "comms", "files"];
+  const CHIPS = ["score>=5", "pv:unlisted", "cap:exec", "cap:money,secrets", "installs>=100000", "maker:google", "-verified:yes"];
 
-  let D, P, N, bySlug;
+  let D, P, N, bySlug, T, capMeta, capLabel = {};
   let nodes = [], links = [], hubs = [];
-  let roleSets = {};                 // presetKey -> [{label, ranked: [idx], why}]
-  let candidateOf = [];              // plugin idx -> [role index] for current preset
-  let preset = "smb";
-  let verifiedPrefix = [];
-  const S = { k: 0, acc: 0, running: true, speed: 0, elapsed: 0, last: 0, sel: -1, q: "", match: null, userScrollAt: 0, done: false };
-  const C = {};                      // colours read from CSS tokens
+  let roleSets = {}, candidateOf = [], preset = "smb";
+  let pre = {};
+  let queueIdx = [];
+  const S = { k: 0, acc: 0, running: true, speed: 0, elapsed: 0, last: 0, sel: -1, match: null, tests: null, userScrollAt: 0, done: false, lens: "category", order: "scan" };
+  const C = {};
 
-  try { const saved = localStorage.getItem("cg-scan-preset"); if (saved === "smb" || saved === "clearglass") preset = saved; } catch (e) {}
+  try { const v = localStorage.getItem("cg-watch-preset"); if (v === "smb" || v === "clearglass") preset = v; } catch (e) {}
+  try { const v = localStorage.getItem("cg-watch-lens"); if (["category", "provenance", "capability", "priority"].includes(v)) S.lens = v; } catch (e) {}
 
-  // ---------- data ----------
   fetch("plugins.json")
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(init)
-    .catch((err) => {
-      $("loading").textContent = "Could not load plugins.json (" + err.message + "). If you opened this file directly, serve the folder instead: python3 -m http.server";
-    });
+    .catch((err) => { $("loading").textContent = "Could not load plugins.json (" + err.message + "). If you opened this file from disk, serve the folder instead: python3 -m http.server"; });
 
+  // ---------- init ----------
   function init(data) {
-    D = data; P = D.plugins; N = P.length;
+    D = data; P = D.plugins; N = P.length; T = D.meta.reviewThreshold || 5;
     bySlug = new Map(P.map((p, i) => [p.s, i]));
-    verifiedPrefix = new Array(N + 1); verifiedPrefix[0] = 0;
-    for (let i = 0; i < N; i++) verifiedPrefix[i + 1] = verifiedPrefix[i] + (P[i].v ? 1 : 0);
+    capMeta = D.meta.capabilities; capMeta.forEach((c) => (capLabel[c.key] = c.label));
+    const acc = { v: [0], known: [0], pinned: [0], unlisted: [0], queue: [0] };
+    P.forEach((p, i) => {
+      acc.v.push(acc.v[i] + (p.v ? 1 : 0));
+      acc.known.push(acc.known[i] + (p.pv !== "unlisted" ? 1 : 0));
+      acc.pinned.push(acc.pinned[i] + (p.sha ? 1 : 0));
+      acc.unlisted.push(acc.unlisted[i] + (p.pv === "unlisted" ? 1 : 0));
+      acc.queue.push(acc.queue[i] + (p.rs >= T ? 1 : 0));
+    });
+    pre = acc;
+    queueIdx = P.map((p, i) => i).filter((i) => P[i].rs >= T).sort((a, b) => P[b].rs - P[a].rs || (P[b].i || 0) - (P[a].i || 0) || a - b);
     for (const [key, ps] of Object.entries(D.presets)) {
-      roleSets[key] = ps.roles.map((r) => ({ label: r.label, why: r.why, ranked: r.ranked.map((s) => bySlug.get(s)).filter((i) => i != null) }));
+      roleSets[key] = ps.roles.map((r) => ({ label: r.label, ranked: r.ranked.map((s) => bySlug.get(s)).filter((i) => i != null) }));
     }
     const m = D.meta;
-    for (const id of ["h-count", "f-count", "n-count"]) $(id).textContent = fmt(m.pageCount || N);
     $("st-total").textContent = "/" + N;
+    $("sub-count").textContent = fmt(m.pageCount || N) + " Claude plugins";
+    $("sub-files").textContent = m.marketplaces.length + " official source files";
+    $("n-count").textContent = fmt(m.pageCount || N);
+    $("n-files").textContent = m.marketplaces.map((f) => f.key + " " + f.matched).join(", ");
     $("n-noinst").textContent = fmt(N - m.withInstalls);
-    $("n-matched").textContent = fmt(m.marketplaceMatched);
-    const d = new Date(m.generatedAt);
-    if (!isNaN(d)) $("n-date").textContent = d.toLocaleDateString("en-CA", { day: "numeric", month: "short", year: "numeric" });
-    $("g-title").textContent = "Marketplace graph · " + N + " plugins · live";
-    buildList();
-    buildGraph();
+    $("thr").textContent = T;
+    const gd = new Date(m.generatedAt);
+    if (!isNaN(gd)) {
+      $("snap").textContent = gd.toISOString().slice(0, 16).replace("T", " ") + " UTC";
+      $("n-gen").textContent = "Data built " + gd.toISOString().slice(0, 10);
+    }
+    buildChips(); buildList(); buildWatch(); buildMatrix(); buildGraph();
     setPreset(preset, true);
+    setLens(S.lens, true);
     $("loading").hidden = true;
+    logLine("scan start · " + N + " plugins · sources: claude.com/plugins + " + m.marketplaces.length + " marketplace files", "k");
     if (reduceMotion) { S.k = N; S.done = true; logLine("motion reduced · showing the finished scan", "k"); }
     renderAll(true);
     S.last = performance.now();
@@ -320,220 +476,379 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   // ---------- roles ----------
   function setPreset(key, silent) {
     preset = key;
-    try { localStorage.setItem("cg-scan-preset", key); } catch (e) {}
+    try { localStorage.setItem("cg-watch-preset", key); } catch (e) {}
     $("p-smb").setAttribute("aria-pressed", key === "smb");
     $("p-clearglass").setAttribute("aria-pressed", key === "clearglass");
     const roles = roleSets[key];
     candidateOf = Array.from({ length: N }, () => []);
     roles.forEach((r, ri) => r.ranked.forEach((i) => candidateOf[i].push(ri)));
     $("st-roles").textContent = "/" + roles.length;
-    $("preset-sub").textContent = roles.length + " roles, one plugin each";
     buildRoles();
-    if (!silent) logLine("preset → " + D.presets[key].label, "k");
-    renderAll(true);
+    if (!silent) { logLine("preset → " + D.presets[key].label, "k"); renderAll(true); }
   }
-
   function roleState(r, k) {
     let seen = 0, leader = -1;
     for (const i of r.ranked) if (i < k) { seen++; if (leader < 0) leader = i; }
     const total = r.ranked.length;
-    const locked = total > 0 ? seen === total : k >= N;
-    return { seen, total, leader, locked };
+    return { seen, total, leader, locked: total > 0 ? seen === total : k >= N };
   }
-
   function buildRoles() {
-    const box = $("roles");
-    box.textContent = "";
+    const box = $("roles"); box.textContent = "";
     roleSets[preset].forEach((r, ri) => {
-      const el = document.createElement("div");
-      el.className = "role"; el.id = "role-" + ri;
-      const top = document.createElement("div"); top.className = "role-top";
-      const name = document.createElement("span"); name.className = "role-name"; name.textContent = r.label;
-      const mark = document.createElement("span"); mark.className = "role-mark"; mark.textContent = "·";
-      top.append(name, mark);
-      const bar = document.createElement("div"); bar.className = "bar";
-      for (let i = 0; i < 12; i++) bar.appendChild(document.createElement("i"));
-      const foot = document.createElement("div"); foot.className = "role-foot";
-      const pick = document.createElement("div"); pick.className = "role-pick none"; pick.textContent = "scanning…";
-      const sub = document.createElement("div"); sub.className = "role-sub";
-      foot.append(pick, sub);
+      const el = div("role"); el.id = "role-" + ri; el.tabIndex = 0;
+      const top = div("role-top");
+      top.append(span("role-name", r.label), span("role-mark", "·"));
+      const bar = div("rbar"); for (let i = 0; i < 12; i++) bar.appendChild(document.createElement("i"));
+      const foot = div("role-foot");
+      foot.append(div("role-pick none", "scanning…"), div("role-sub", ""));
       el.append(top, bar, foot);
-      el.addEventListener("click", () => { const st = roleState(r, S.k); if (st.leader >= 0) select(st.leader); });
+      const go = () => { const st = roleState(r, S.k); if (st.leader >= 0) select(st.leader); };
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
       box.appendChild(el);
     });
   }
-
   function renderRoles() {
-    let picked = 0, installs = 0;
+    let picked = 0;
     roleSets[preset].forEach((r, ri) => {
-      const st = roleState(r, S.k);
-      const el = $("role-" + ri);
+      const st = roleState(r, S.k), el = $("role-" + ri);
       el.classList.toggle("locked", st.locked && st.leader >= 0);
       el.querySelector(".role-mark").textContent = st.locked ? (st.leader >= 0 ? "✓" : "×") : "·";
       const fill = st.total ? Math.round((st.seen / st.total) * 12) : (st.locked ? 0 : Math.round((S.k / N) * 12));
-      el.querySelectorAll(".bar i").forEach((b, i) => b.classList.toggle("f", i < fill));
-      const pick = el.querySelector(".role-pick");
-      const sub = el.querySelector(".role-sub");
+      el.querySelectorAll(".rbar i").forEach((b, i) => b.classList.toggle("f", i < fill));
+      const pick = el.querySelector(".role-pick"), sub = el.querySelector(".role-sub");
       if (st.leader >= 0) {
-        pick.textContent = P[st.leader].t; pick.classList.remove("none");
-        const inst = P[st.leader].i;
-        sub.textContent = (st.locked ? "picked" : "leading") + " · " + (inst == null ? "—" : compact(inst)) + " installs · " + st.seen + "/" + st.total;
+        const p = P[st.leader];
+        pick.textContent = p.t; pick.classList.remove("none");
+        sub.textContent = (st.locked ? "picked" : "leading") + " · " + (p.i == null ? "—" : compact(p.i)) + " installs · " + st.seen + "/" + st.total;
       } else {
         pick.textContent = st.locked ? "no match" : "scanning…"; pick.classList.add("none");
-        sub.textContent = st.total ? "0/" + st.total + " candidates seen" : (st.locked ? "no plugin named for this role" : "no candidates yet");
+        sub.textContent = st.total ? "0/" + st.total + " candidates seen" : "no candidates yet";
       }
-      if (st.locked && st.leader >= 0) { picked++; installs += P[st.leader].i || 0; }
+      if (st.locked && st.leader >= 0) picked++;
     });
     $("st-picked").textContent = picked;
-    $("st-installs").textContent = fmt(installs);
   }
-
   function leaders() {
     const set = new Set();
     roleSets[preset].forEach((r) => { const st = roleState(r, S.k); if (st.leader >= 0) set.add(st.leader); });
     return set;
   }
 
-  // ---------- list ----------
-  let rows = [];
-  function buildList() {
-    const ol = $("list");
-    const frag = document.createDocumentFragment();
-    rows = P.map((p, i) => {
-      const li = document.createElement("li");
-      const b = document.createElement("button"); b.type = "button";
-      const n = document.createElement("span"); n.className = "row-n"; n.textContent = "#" + String(i + 1).padStart(3, "0");
-      const t = document.createElement("span"); t.className = "row-t"; t.textContent = p.t;
-      const inst = document.createElement("span"); inst.className = "row-i"; inst.textContent = p.i == null ? "" : compact(p.i);
-      const meta = document.createElement("span"); meta.className = "row-meta";
-      meta.textContent = (p.m ? p.m + " · " : "") + p.c + (p.v ? " · verified" : "");
-      b.append(n, t, inst, meta);
-      b.addEventListener("click", () => select(i));
-      li.appendChild(b);
-      frag.appendChild(li);
-      return li;
-    });
-    ol.appendChild(frag);
-    const hold = () => { S.userScrollAt = performance.now(); };
-    ol.addEventListener("wheel", hold, { passive: true });
-    ol.addEventListener("touchstart", hold, { passive: true });
-    ol.addEventListener("pointerdown", hold);
-    ol.addEventListener("keydown", hold);
-  }
+  // ---------- DOM helpers ----------
+  function div(cls, text) { const d = document.createElement("div"); d.className = cls; if (text != null) d.textContent = text; return d; }
+  function span(cls, text) { const s = document.createElement("span"); if (cls) s.className = cls; if (text != null) s.textContent = text; return s; }
   function compact(n) {
     if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
     if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + "k";
     return String(n);
   }
+  function capsShort(p) { return p.cap.length ? p.cap.join(",") : "—"; }
 
-  let lastK = -1, lastLead = new Set();
+  // ---------- list ----------
+  let rows = [];
+  function buildList() {
+    const ol = $("list"), frag = document.createDocumentFragment();
+    rows = P.map((p, i) => {
+      const li = document.createElement("li");
+      if (p.rs >= T) li.classList.add(p.rs >= T + 1 ? "hot2" : "hot");
+      const b = document.createElement("button"); b.type = "button";
+      b.append(span("row-n", "#" + pad3(i + 1)), span("row-t", p.t), span("row-r", String(p.rs)),
+        span("row-meta", (p.m ? p.m + " · " : "") + PV_SHORT[p.pv] + " · " + capsShort(p) + (p.i != null ? " · " + compact(p.i) : "")));
+      b.title = "Review score " + p.rs;
+      b.addEventListener("click", () => select(i));
+      li.appendChild(b); frag.appendChild(li);
+      return li;
+    });
+    ol.appendChild(frag);
+    const hold = () => { S.userScrollAt = performance.now(); };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((ev) => ol.addEventListener(ev, hold, { passive: true }));
+  }
+  function setOrder(o) {
+    S.order = o;
+    $("o-scan").setAttribute("aria-pressed", o === "scan");
+    $("o-pri").setAttribute("aria-pressed", o === "priority");
+    const idx = P.map((p, i) => i);
+    if (o === "priority") idx.sort((a, b) => P[b].rs - P[a].rs || (P[b].i || 0) - (P[a].i || 0) || a - b);
+    const ol = $("list"), frag = document.createDocumentFragment();
+    idx.forEach((i) => frag.appendChild(rows[i]));
+    const empty = ol.querySelector(".empty"); if (empty) frag.appendChild(empty);
+    ol.appendChild(frag); ol.scrollTop = 0;
+  }
+  let lastK = -1, lastLead = new Set(), lastCur = -1, lastSel = -1;
   function renderList(full) {
+    if (full) rows.forEach((li, i) => li.classList.toggle("s", i < S.k));
+    else for (let i = Math.max(0, lastK); i < S.k; i++) rows[i].classList.add("s");
+    lastK = S.k;
+    const cur = !S.done && S.k > 0 ? S.k - 1 : -1;
+    if (lastCur >= 0) rows[lastCur].classList.remove("cur");
+    if (cur >= 0) rows[cur].classList.add("cur");
+    lastCur = cur;
     const lead = leaders();
-    if (full) {
-      rows.forEach((li, i) => { li.classList.toggle("s", i < S.k); li.classList.remove("cur"); });
-    } else if (S.k > lastK) {
-      for (let i = Math.max(0, lastK); i < S.k; i++) rows[i] && rows[i].classList.add("s");
-    }
-    rows.forEach((li) => li.classList.remove("cur"));
-    const cur = Math.min(S.k, N) - 1;
-    if (cur >= 0 && !S.done) rows[cur].classList.add("cur");
     lastLead.forEach((i) => rows[i].classList.remove("lead"));
     lead.forEach((i) => rows[i].classList.add("lead"));
     lastLead = lead;
-    rows.forEach((li, i) => li.classList.toggle("sel", i === S.sel));
-    lastK = S.k;
-    if (cur >= 0 && !S.q && performance.now() - S.userScrollAt > 3500 && !S.done) {
+    if (lastSel >= 0) rows[lastSel].classList.remove("sel");
+    if (S.sel >= 0) rows[S.sel].classList.add("sel");
+    lastSel = S.sel;
+    if (cur >= 0 && S.order === "scan" && !S.match && performance.now() - S.userScrollAt > 3500) {
       const ol = $("list"), li = rows[cur];
-      const target = li.offsetTop - ol.offsetTop - ol.clientHeight / 2;
-      ol.scrollTop = Math.max(0, target);
+      ol.scrollTop = Math.max(0, li.offsetTop - ol.offsetTop - ol.clientHeight / 2);
     }
   }
 
-  function applyFilter() {
-    const q = S.q.trim().toLowerCase();
-    S.match = q ? new Set() : null;
+  // ---------- query ----------
+  function buildChips() {
+    const box = $("chips");
+    CHIPS.forEach((c) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = c;
+      b.addEventListener("click", () => { $("q").value = c; runQuery(); });
+      box.appendChild(b);
+    });
+  }
+  const yes = (v) => ["yes", "y", "true", "1"].includes(v);
+  function parseQuery(q) {
+    const tests = [], toks = q.trim().split(/\s+/).filter(Boolean);
+    for (let tok of toks) {
+      let neg = false;
+      if (tok.length > 1 && tok[0] === "-") { neg = true; tok = tok.slice(1); }
+      let m, t = null;
+      if ((m = tok.match(/^(installs|score)(>=|<=|>|<|=)(\d+)$/i))) {
+        const key = m[1].toLowerCase() === "installs" ? "i" : "rs", op = m[2], v = +m[3];
+        t = (p) => { const x = p[key] == null ? 0 : p[key]; return op === ">" ? x > v : op === ">=" ? x >= v : op === "<" ? x < v : op === "<=" ? x <= v : x === v; };
+      } else if ((m = tok.match(/^([a-z]+):(.+)$/i))) {
+        const f = m[1].toLowerCase(), vals = m[2].toLowerCase().split(",").filter(Boolean);
+        if (f === "cap" || f === "reach") {
+          const bad = vals.filter((v) => !capLabel[v]);
+          if (bad.length) return { error: "Unknown reach “" + bad[0] + "”. Use: " + CAP_ORDER.join(", ") };
+          t = (p) => vals.some((v) => p.cap.includes(v));
+        } else if (f === "pv" || f === "prov") {
+          const bad = vals.filter((v) => !PV_LABEL[v]);
+          if (bad.length) return { error: "Unknown provenance “" + bad[0] + "”. Use: " + Object.keys(PV_LABEL).join(", ") };
+          t = (p) => vals.includes(p.pv);
+        } else if (f === "maker" || f === "by") t = (p) => vals.some((v) => (p.m || "").toLowerCase().includes(v));
+        else if (f === "cat") t = (p) => vals.some((v) => p.c.toLowerCase().includes(v));
+        else if (f === "repo") t = (p) => vals.some((v) => (p.repo || "").toLowerCase().includes(v));
+        else if (f === "file") t = (p) => vals.includes(p.mf || "none");
+        else if (f === "verified") t = (p) => p.v === yes(vals[0]);
+        else if (f === "pinned") t = (p) => !!p.sha === yes(vals[0]);
+        else return { error: "Unknown field “" + f + "”. Fields: cap, pv, maker, cat, repo, file, verified, pinned, installs, score" };
+      } else {
+        const v = tok.toLowerCase();
+        t = (p) => (p.t + " " + p.s + " " + (p.m || "") + " " + p.d).toLowerCase().includes(v);
+      }
+      tests.push(neg ? (p) => !t(p) : t);
+    }
+    return { tests };
+  }
+  function runQuery() {
+    const q = $("q").value;
+    const res = parseQuery(q);
+    const stat = $("q-stat");
+    stat.textContent = ""; stat.className = "";
+    if (res.error) { stat.textContent = res.error; stat.className = "err"; return; }
+    S.tests = res.tests.length ? res.tests : null;
+    S.match = S.tests ? new Set() : null;
     let shown = 0;
     P.forEach((p, i) => {
-      const hit = !q || (p.t + " " + p.s + " " + (p.m || "") + " " + p.c).toLowerCase().includes(q);
+      const hit = !S.tests || S.tests.every((t) => t(p));
       rows[i].hidden = !hit;
-      if (hit) { shown++; if (q) S.match.add(i); }
+      if (hit) { shown++; if (S.match) S.match.add(i); }
     });
-    let empty = $("list").querySelector(".list-empty");
+    stat.textContent = S.tests ? shown + " of " + N + " match" : "All plugins";
+    $("list-count").textContent = fmt(shown);
+    const ol = $("list");
+    let empty = ol.querySelector(".empty");
     if (!shown) {
-      if (!empty) { empty = document.createElement("li"); empty.className = "list-empty"; $("list").appendChild(empty); }
-      empty.textContent = "No plugin matches “" + S.q.trim() + "”. Try a maker such as Google or a word such as sales.";
+      if (!empty) { empty = document.createElement("li"); empty.className = "empty"; ol.appendChild(empty); }
+      empty.textContent = "Nothing matches “" + q.trim() + "”. Try pv:unlisted or a maker such as google.";
     } else if (empty) empty.remove();
     draw();
   }
+  function csvRows(idx) {
+    const esc = (v) => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const head = ["scan_no", "slug", "title", "maker", "installs", "anthropic_verified", "provenance", "source_file", "repository", "ref", "commit", "reach", "review_score", "review_factors", "url"];
+    const lines = [head.join(",")];
+    idx.forEach((i) => {
+      const p = P[i];
+      lines.push([i + 1, p.s, p.t, p.m, p.i, p.v ? "yes" : "no", p.pv, p.mf, p.repo, p.ref, p.sha, p.cap.join(" "), p.rs,
+        p.rf.map((f) => f[0] + " +" + f[1]).join("; "), "https://claude.com/plugins/" + p.s].map(esc).join(","));
+    });
+    return lines.join("\n");
+  }
+  function copyCsv() {
+    const idx = S.match ? [...S.match].sort((a, b) => a - b) : P.map((p, i) => i);
+    const text = csvRows(idx);
+    const fb = $("csv-fallback");
+    const done = () => { fb.hidden = true; toast("Copied " + idx.length + " rows as CSV"); };
+    const fail = () => { fb.hidden = false; fb.value = text; fb.focus(); fb.select(); toast("Copy blocked here. The CSV is selected below: copy it by hand."); };
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
+  }
+  let toastTimer = 0;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2600); }
+
+  // ---------- watchlist + matrix ----------
+  let watchRows = [];
+  function buildWatch() {
+    const ol = $("watch");
+    watchRows = queueIdx.map((i) => {
+      const p = P[i], li = document.createElement("li");
+      if (p.rs >= T + 1) li.classList.add("hi");
+      const b = document.createElement("button"); b.type = "button";
+      b.append(span("w-s", String(p.rs)), span("w-t", p.t), span("w-pv", PV_SHORT[p.pv]),
+        span("w-m", (p.m ? p.m + " · " : "") + capsShort(p)));
+      b.addEventListener("click", () => select(i));
+      li.appendChild(b); ol.appendChild(li);
+      return [i, li];
+    });
+  }
+  function renderWatch() {
+    let seen = 0;
+    watchRows.forEach(([i, li]) => { const s = i < S.k; li.classList.toggle("s", s); if (s) seen++; });
+    $("wq-count").textContent = seen + " / " + queueIdx.length + " seen";
+  }
+  let matrixRows = [];
+  function buildMatrix() {
+    const ol = $("matrix");
+    const order = CAP_ORDER.map((k) => capMeta.find((c) => c.key === k)).filter(Boolean);
+    matrixRows = order.map((c) => {
+      const li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+      const bar = div("mx-bar"); const fi = document.createElement("i"), un = document.createElement("u"); bar.append(fi, un);
+      const l = span("mx-l", c.label + " "); l.appendChild(span("mx-k", "cap:" + c.key));
+      b.append(l, span("mx-n num", ""), bar);
+      b.addEventListener("click", () => { $("q").value = "cap:" + c.key; runQuery(); });
+      li.appendChild(b); ol.appendChild(li);
+      return { key: c.key, total: c.count, n: b.querySelector(".mx-n"), fi, un };
+    });
+  }
+  function renderMatrix() {
+    const max = Math.max(1, ...matrixRows.map((r) => r.total));
+    const k = Math.min(S.k, N);
+    matrixRows.forEach((r) => {
+      let seen = 0, unl = 0;
+      for (let i = 0; i < k; i++) if (P[i].cap.includes(r.key)) { seen++; if (P[i].pv === "unlisted") unl++; }
+      r.n.textContent = seen + " / " + r.total;
+      r.fi.style.width = (seen / max) * 100 + "%";
+      r.un.style.width = (unl / max) * 100 + "%";
+    });
+  }
+
+  // ---------- dossier ----------
+  let dzShown = -2;
+  function renderDossier(force) {
+    let i = S.sel, mode;
+    if (i >= 0) mode = "Dossier · pinned";
+    else if (!S.done && S.k > 0) { i = S.k - 1; mode = "Dossier · tracking scan"; }
+    else if (S.done && queueIdx.length) { i = queueIdx[0]; mode = "Dossier · top of review queue"; }
+    else { i = -1; mode = "Dossier"; }
+    $("dz-mode").textContent = mode;
+    $("dz-release").hidden = S.sel < 0;
+    if (i === dzShown && !force) return;
+    dzShown = i;
+    const box = $("dz"); box.textContent = "";
+    if (i < 0) { box.appendChild(div("dz-note", "Waiting for the scan to start.")); return; }
+    const p = P[i];
+    const top = div("dz-top");
+    const tags = div("caps");
+    tags.append(span("tag", "#" + pad3(i + 1) + " / " + N), span(p.v ? "tag ok" : "tag warn", p.v ? "Anthropic verified" : "Not verified"),
+      span(p.pv === "unlisted" ? "tag warn" : "tag", PV_LABEL[p.pv]));
+    const score = div(""); score.style.minWidth = "110px";
+    const meter = div("meter" + (p.rs >= T + 1 ? " hi" : ""));
+    for (let j = 0; j < 10; j++) { const b = document.createElement("i"); if (j < p.rs) b.className = "f"; meter.appendChild(b); }
+    const sl = div("k", "Review score " + p.rs + (p.rs >= T ? " · queue" : "")); sl.style.marginBottom = "3px";
+    score.append(sl, meter);
+    top.append(tags, score);
+    const h = document.createElement("h2"); h.textContent = p.t;
+    const by = div("by", p.m ? "by " + p.m : "maker not listed");
+    const kv = document.createElement("dl"); kv.className = "kv";
+    const add = (k, v, node) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); if (node) dd.appendChild(node); else dd.textContent = v; kv.append(dt, dd); };
+    add("Installs", p.i == null ? "not shown on claude.com" : fmt(p.i));
+    add("Category", p.c + (p.cs === "inferred" ? " (inferred)" : " (listed)"));
+    add("Runs in", p.w === "both" ? "Claude and Claude Code" : p.w === "claude" ? "Claude" : p.w === "code" ? "Claude Code" : "not stated");
+    add("Listed in", p.mf ? p.mf + " marketplace file" : "no official marketplace file");
+    if (p.repo) {
+      const a = document.createElement("a"); a.href = p.url && p.url.startsWith("http") ? p.url.replace(/\.git$/, "") : "https://github.com/" + p.repo;
+      a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = p.repo + (p.path ? " /" + p.path : "");
+      add("Repository", null, a);
+    } else if (p.path) add("Path", p.path);
+    if (p.ref) add("Ref", p.ref);
+    if (p.sha) {
+      const w = span("", p.sha.slice(0, 12));
+      const c = document.createElement("button"); c.type = "button"; c.className = "copy-sha"; c.textContent = "copy";
+      c.addEventListener("click", () => { try { navigator.clipboard.writeText(p.sha).then(() => toast("Commit copied"), () => toast(p.sha)); } catch (e) { toast(p.sha); } });
+      w.appendChild(c); add("Commit", null, w);
+    } else if (p.pv === "external") add("Commit", "not pinned");
+    const caps = div("caps");
+    if (p.cap.length) p.cap.forEach((c) => caps.appendChild(span(["exec", "secrets", "money"].includes(c) ? "tag red" : "tag", capLabel[c] || c)));
+    else caps.appendChild(span("dz-note", "No reach words found in the description."));
+    const capHead = div("k", "Reach · inferred from description");
+    const fl = document.createElement("ul"); fl.className = "factors";
+    if (p.rf.length) p.rf.forEach(([f, pts]) => { const li = document.createElement("li"); li.append(span("", f)); const b = document.createElement("b"); b.textContent = "+" + pts; li.appendChild(b); fl.appendChild(li); });
+    else { const li = document.createElement("li"); li.textContent = "No review factors."; fl.appendChild(li); }
+    const fHead = div("k", "Why this score");
+    const roleBits = div("caps");
+    for (const [key, set] of Object.entries(roleSets)) set.forEach((r) => {
+      const pos = r.ranked.indexOf(i); if (pos < 0) return;
+      roleBits.appendChild(span(pos === 0 ? "tag red" : "tag", (pos === 0 ? "Top pick · " : "Candidate #" + (pos + 1) + " · ") + r.label));
+    });
+    const desc = document.createElement("p"); desc.textContent = p.d || "No description listed.";
+    const links = div("links");
+    const a1 = document.createElement("a"); a1.href = "https://claude.com/plugins/" + encodeURIComponent(p.s); a1.target = "_blank"; a1.rel = "noopener noreferrer"; a1.textContent = "claude.com listing";
+    links.appendChild(a1);
+    const sel = document.createElement("button"); sel.type = "button"; sel.className = "btn"; sel.textContent = S.sel === i ? "Pinned" : "Pin dossier";
+    sel.disabled = S.sel === i; sel.addEventListener("click", () => select(i));
+    links.appendChild(sel);
+    box.append(top, h, by, kv, capHead, caps, fHead, fl);
+    if (roleBits.childNodes.length) box.append(div("k", "Role matches"), roleBits);
+    box.append(desc, links);
+  }
 
   // ---------- log ----------
-  const logBuf = [];
-  let logTotal = 0;
-  function stamp() {
-    const t = S.elapsed / 1000, m = Math.floor(t / 60), s = t - m * 60;
-    return String(m).padStart(2, "0") + ":" + s.toFixed(2).padStart(5, "0");
-  }
-  function logLine(text, cls) {
-    logBuf.push({ text: "[" + stamp() + "] " + text, cls });
-    logTotal++;
-    if (logBuf.length > 140) logBuf.splice(0, logBuf.length - 140);
-  }
+  const logBuf = []; let logTotal = 0;
+  function stamp() { const t = S.elapsed / 1000, m = Math.floor(t / 60); return String(m).padStart(2, "0") + ":" + (t - m * 60).toFixed(2).padStart(5, "0"); }
+  function logLine(text, cls) { logBuf.push({ text: "[" + stamp() + "] " + text, cls }); logTotal++; if (logBuf.length > 160) logBuf.splice(0, logBuf.length - 160); }
   function flushLog() {
-    const pre = $("log");
-    pre.textContent = "";
+    const pre = $("log"); pre.textContent = "";
     const frag = document.createDocumentFragment();
-    logBuf.forEach((l) => {
-      const span = document.createElement("span");
-      if (l.cls) span.className = l.cls;
-      span.textContent = l.text + "\n";
-      frag.appendChild(span);
-    });
-    pre.appendChild(frag);
-    pre.scrollTop = pre.scrollHeight;
+    logBuf.forEach((l) => { const s = document.createElement("span"); if (l.cls) s.className = l.cls; s.textContent = l.text + "\n"; frag.appendChild(s); });
+    pre.appendChild(frag); pre.scrollTop = pre.scrollHeight;
     $("log-count").textContent = fmt(logTotal) + " lines";
   }
   function scanEvent(i) {
     const p = P[i];
-    logLine("#" + String(i + 1).padStart(3, "0") + " " + p.s.slice(0, 20).padEnd(21, " ") + p.c.slice(0, 4).padEnd(5, " ") + (p.i == null ? "     —" : compact(p.i).padStart(6, " ")), "d");
+    logLine("#" + pad3(i + 1) + " " + p.s.slice(0, 20).padEnd(21) + PV_SHORT[p.pv].padEnd(5) + (p.sha ? p.sha.slice(0, 7) : "  —    ") + " p" + p.rs);
+    if (p.rs >= T) logLine("  ▲ review queue: " + p.s + " (" + p.rs + ") " + PV_SHORT[p.pv] + " · " + capsShort(p), "w");
     for (const ri of candidateOf[i]) {
-      const r = roleSets[preset][ri];
-      const before = roleState(r, i), after = roleState(r, i + 1);
-      if (after.leader !== before.leader) logLine("  ↳ " + r.label + ": leader " + p.s + " (" + fmt(p.i) + " installs)", "p");
-      if (after.locked && !before.locked) logLine("  ✓ " + r.label + " picked: " + P[after.leader].s + " of " + after.total + " candidates", "k");
+      const r = roleSets[preset][ri], before = roleState(r, i), after = roleState(r, i + 1);
+      if (after.leader !== before.leader) logLine("  ↳ " + r.label + ": leader " + p.s, "p");
+      if (after.locked && !before.locked) logLine("  ✓ " + r.label + " filled: " + P[after.leader].s + " of " + after.total, "k");
     }
   }
 
   // ---------- graph ----------
   let W = 0, H = 0, DPR = 1, fit = { s: 1, ox: 0, oy: 0 }, layoutAspect = 0;
-  const canvas = $("graph");
-  const ctx = canvas.getContext("2d");
-
-  function radius(p) { return 1.8 + 1.15 * Math.log10(1 + (p.i || 0)); }
-
+  const canvas = $("graph"), ctx = canvas.getContext("2d");
+  const radius = (p) => 1.8 + 1.15 * Math.log10(1 + (p.i || 0));
   function buildGraph() {
     const counts = new Map();
     P.forEach((p) => counts.set(p.c, (counts.get(p.c) || 0) + 1));
-    hubs = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name, count], h) => ({ kind: "h", name, count, r: 3 + Math.sqrt(count) * 0.35, h }));
+    hubs = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ kind: "h", name, count, r: 3 + Math.sqrt(count) * 0.35 }));
     const hubIndex = new Map(hubs.map((h, i) => [h.name, i]));
     nodes = P.map((p, i) => ({ kind: "p", i, r: radius(p) })).concat(hubs);
     links = P.map((p, i) => ({ source: i, target: N + hubIndex.get(p.c), kind: "hub" }));
     const byMaker = new Map();
     P.forEach((p, i) => { if (p.m) { if (!byMaker.has(p.m)) byMaker.set(p.m, []); byMaker.get(p.m).push(i); } });
     byMaker.forEach((list) => { for (let j = 1; j < list.length; j++) links.push({ source: list[0], target: list[j], kind: "maker" }); });
-    sizeCanvas();
-    layout();
-    const ro = new ResizeObserver(() => { sizeCanvas(); const a = W / H; if (Math.abs(a - layoutAspect) / layoutAspect > 0.25) layout(); refit(); draw(); });
-    ro.observe($("canvas-box"));
+    sizeCanvas(); layout();
+    new ResizeObserver(() => { sizeCanvas(); const a = W / H; if (Math.abs(a - layoutAspect) / layoutAspect > 0.25) layout(); refit(); draw(); }).observe($("canvas-box"));
     canvas.addEventListener("click", onCanvasClick);
   }
-
   function sizeCanvas() {
     const box = $("canvas-box").getBoundingClientRect();
     W = Math.max(50, box.width); H = Math.max(50, box.height);
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
   }
-
   function layout() {
     layoutAspect = W / H;
     const a = Math.max(0.45, Math.min(2.2, layoutAspect));
@@ -548,250 +863,247 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
     for (let t = 0; t < 320; t++) sim.tick();
     refit();
   }
-
   function refit() {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     nodes.forEach((n) => { x0 = Math.min(x0, n.x - n.r); y0 = Math.min(y0, n.y - n.r); x1 = Math.max(x1, n.x + n.r); y1 = Math.max(y1, n.y + n.r); });
-    const pad = 26;
-    const s = Math.min((W - pad * 2) / (x1 - x0), (H - pad * 2) / (y1 - y0));
+    const pad = 28, s = Math.min((W - pad * 2) / (x1 - x0), (H - pad * 2) / (y1 - y0));
     fit = { s, ox: W / 2 - ((x0 + x1) / 2) * s, oy: H / 2 - ((y0 + y1) / 2) * s };
   }
-
   function readColors() {
     const cs = getComputedStyle(document.documentElement);
-    for (const k of ["bg", "ink", "muted", "faint", "line", "signal", "signal-ink", "panel"]) C[k] = cs.getPropertyValue("--" + k).trim() || "#888";
+    for (const k of ["bg", "panel", "ink", "muted", "faint", "line", "line-2", "signal", "amber", "ice", "violet", "steel", "teal", "magenta"]) C[k] = cs.getPropertyValue("--" + k).trim() || "#888";
     C.mono = (cs.getPropertyValue("--font-mono") || "monospace").trim();
     draw();
   }
 
-  function label(x, y, text, opts) {
-    ctx.font = (opts.bold ? "700 " : "500 ") + opts.size + "px " + C.mono;
-    const w = ctx.measureText(text).width;
-    let lx = x + opts.dx, ly = y;
-    if (lx + w + 8 > W) lx = x - opts.dx - w - (opts.box ? 8 : 0);
-    if (opts.box) {
-      ctx.fillStyle = opts.box;
-      ctx.fillRect(lx - 4, ly - opts.size / 2 - 4, w + 8, opts.size + 8);
-      ctx.fillStyle = opts.color;
-    } else {
-      ctx.fillStyle = C.bg; ctx.globalAlpha = 0.8;
-      ctx.fillRect(lx - 2, ly - opts.size / 2 - 2, w + 4, opts.size + 4);
-      ctx.globalAlpha = 1; ctx.fillStyle = opts.color;
-    }
-    ctx.textBaseline = "middle";
-    ctx.fillText(text, lx, ly + 0.5);
+  const LENS = {
+    category: { legend: () => [["Role pick", C.signal], ["Scanned", C.steel], ["Queued", null]], color: () => C.steel },
+    provenance: {
+      legend: () => [["Anthropic repo", C.ice], ["Third-party in Anthropic repo", C.violet], ["Outside repo, pinned", C.steel], ["In no official file", C.amber]],
+      color: (p) => ({ anthropic: C.ice, vendored: C.violet, external: C.steel, command: C.teal, unlisted: C.amber })[p.pv],
+    },
+    capability: {
+      legend: () => [["Commands", C.signal], ["Secrets", C.magenta], ["Money", C.amber], ["Customer data", C.ice], ["Databases", C.teal], ["Cloud", C.violet], ["Other / none", C.faint]],
+      color: (p) => {
+        const c = p.cap;
+        if (c.includes("exec")) return C.signal; if (c.includes("secrets")) return C.magenta; if (c.includes("money")) return C.amber;
+        if (c.includes("people")) return C.ice; if (c.includes("data")) return C.teal; if (c.includes("cloud")) return C.violet;
+        return c.length ? C.muted : C.faint;
+      },
+    },
+    priority: {
+      legend: () => [["6+", C.signal], ["5 (queue)", C.amber], ["3–4", C.steel], ["0–2", C.faint]],
+      color: (p) => (p.rs >= T + 1 ? C.signal : p.rs >= T ? C.amber : p.rs >= 3 ? C.steel : C.faint),
+    },
+  };
+  function setLens(l, silent) {
+    S.lens = l;
+    try { localStorage.setItem("cg-watch-lens", l); } catch (e) {}
+    document.querySelectorAll("[data-lens]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lens === l));
+    const lg = $("legend"); lg.textContent = "";
+    LENS[l].legend().forEach(([label, col]) => {
+      const s = span("", null), i = document.createElement("i");
+      if (col) i.style.background = col; else i.style.border = "1px solid " + C.faint;
+      s.append(i, document.createTextNode(label)); lg.appendChild(s);
+    });
+    if (!silent) logLine("lens → " + l, "k");
+    draw();
   }
 
+  function label(x, y, text, o) {
+    ctx.font = (o.bold ? "700 " : "500 ") + o.size + "px " + C.mono;
+    const w = ctx.measureText(text).width;
+    let lx = x + o.dx;
+    if (lx + w + 8 > W) lx = x - o.dx - w - (o.box ? 8 : 0);
+    if (o.box) { ctx.fillStyle = o.box; ctx.fillRect(lx - 4, y - o.size / 2 - 4, w + 8, o.size + 8); }
+    else { ctx.fillStyle = C.bg; ctx.globalAlpha = 0.82; ctx.fillRect(lx - 2, y - o.size / 2 - 2, w + 4, o.size + 4); ctx.globalAlpha = 1; }
+    ctx.fillStyle = o.color; ctx.textBaseline = "middle"; ctx.fillText(text, lx, y + 0.5);
+  }
+  function brackets(x, y, r, col) {
+    const a = r + 6, l = 4;
+    ctx.strokeStyle = col; ctx.lineWidth = 1.3; ctx.beginPath();
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      ctx.moveTo(x + sx * a, y + sy * (a - l)); ctx.lineTo(x + sx * a, y + sy * a); ctx.lineTo(x + sx * (a - l), y + sy * a);
+    }
+    ctx.stroke();
+  }
   function draw() {
     if (!nodes.length || !C.bg) return;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    const { s, ox, oy } = fit;
-    const X = (n) => ox + n.x * s, Y = (n) => oy + n.y * s;
-    const k = S.k, lead = leaders(), match = S.match;
+    const { s, ox, oy } = fit, X = (n) => ox + n.x * s, Y = (n) => oy + n.y * s;
+    const k = S.k, lead = leaders(), match = S.match, lens = LENS[S.lens];
     const cur = !S.done && k > 0 ? k - 1 : -1;
 
-    // faint registration grid
-    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.6;
-    ctx.beginPath();
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.beginPath();
     for (let gx = 40; gx < W; gx += 80) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); }
     for (let gy = 40; gy < H; gy += 80) { ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); }
     ctx.stroke(); ctx.globalAlpha = 1;
 
-    // edges
-    const paths = { q: new Path2D(), s: new Path2D(), p: new Path2D() };
+    const pq = new Path2D(), ps = new Path2D(), pp = new Path2D();
     for (const l of links) {
-      const a = l.source, b = l.target;
-      const pi = a.kind === "p" ? a.i : -1;
-      const pj = b.kind === "p" ? b.i : -1;
+      const a = l.source, b = l.target, pi = a.kind === "p" ? a.i : -1, pj = b.kind === "p" ? b.i : -1;
       const scanned = pi < k && (pj < 0 || pj < k);
-      const hot = lead.has(pi) || lead.has(pj) || pi === S.sel || pj === S.sel;
-      const path = hot && scanned ? paths.p : scanned ? paths.s : paths.q;
-      path.moveTo(X(a), Y(a)); path.lineTo(X(b), Y(b));
+      const hot = pi === S.sel || pj === S.sel || (S.lens === "category" && (lead.has(pi) || lead.has(pj)));
+      (hot && scanned ? pp : scanned ? ps : pq).moveTo(X(a), Y(a));
+      (hot && scanned ? pp : scanned ? ps : pq).lineTo(X(b), Y(b));
     }
     ctx.lineWidth = 0.6;
-    ctx.strokeStyle = C.faint; ctx.globalAlpha = match ? 0.15 : 0.35; ctx.stroke(paths.q);
-    ctx.strokeStyle = C.muted; ctx.globalAlpha = match ? 0.12 : 0.32; ctx.stroke(paths.s);
-    ctx.strokeStyle = C.signal; ctx.globalAlpha = 0.55; ctx.lineWidth = 0.9; ctx.stroke(paths.p);
+    ctx.strokeStyle = C.faint; ctx.globalAlpha = match ? 0.12 : 0.3; ctx.stroke(pq);
+    ctx.strokeStyle = C.muted; ctx.globalAlpha = match ? 0.1 : 0.26; ctx.stroke(ps);
+    ctx.strokeStyle = S.sel >= 0 ? C.ink : C.signal; ctx.globalAlpha = 0.6; ctx.lineWidth = 0.9; ctx.stroke(pp);
     ctx.globalAlpha = 1;
 
-    // hubs
     ctx.font = "600 9.5px " + C.mono; ctx.textBaseline = "middle";
     for (const h of hubs) {
       const x = X(h), y = Y(h), r = Math.max(3, h.r * Math.min(1.4, s));
-      ctx.fillStyle = C.bg; ctx.strokeStyle = C.ink; ctx.lineWidth = 1;
+      ctx.fillStyle = C.bg; ctx.strokeStyle = C.steel; ctx.lineWidth = 1;
       ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.strokeRect(x - r + 0.5, y - r + 0.5, r * 2 - 1, r * 2 - 1);
-      if (h.count >= 3 || W > 600) {
-        const txt = h.name.toUpperCase() + " " + h.count;
-        ctx.fillStyle = C.muted; ctx.fillText(txt, x + r + 4, y);
-      }
+      if (h.count >= 3 || W > 600) { ctx.fillStyle = C.muted; ctx.fillText(h.name.toUpperCase() + " " + h.count, x + r + 4, y); }
     }
 
-    // plugin nodes
     for (let i = 0; i < N; i++) {
-      const n = nodes[i], p = P[i];
-      const x = X(n), y = Y(n), r = Math.max(1.6, n.r * Math.min(1.5, Math.max(0.7, s)));
+      const n = nodes[i], p = P[i], x = X(n), y = Y(n), r = Math.max(1.6, n.r * Math.min(1.5, Math.max(0.7, s)));
       const dim = match && !match.has(i);
-      ctx.globalAlpha = dim ? 0.18 : 1;
-      if (lead.has(i)) {
-        ctx.fillStyle = C.signal; ctx.beginPath(); ctx.arc(x, y, r + 1.2, 0, 7); ctx.fill();
-        ctx.strokeStyle = C.signal; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r + 4.5, 0, 7); ctx.stroke();
-      } else if (i < k) {
-        ctx.fillStyle = C.ink; ctx.globalAlpha = dim ? 0.15 : 0.78;
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-        if (r > 4) { ctx.strokeStyle = C.ink; ctx.globalAlpha = dim ? 0.1 : 0.3; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r + 2.5, 0, 7); ctx.stroke(); }
-      } else {
-        ctx.strokeStyle = C.faint; ctx.lineWidth = 1; ctx.fillStyle = C.bg;
+      if (i >= k) {
+        ctx.globalAlpha = dim ? 0.15 : 0.9; ctx.strokeStyle = C.faint; ctx.fillStyle = C.bg; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+        continue;
+      }
+      if (S.lens === "category" && lead.has(i)) {
+        ctx.globalAlpha = dim ? 0.3 : 1; ctx.fillStyle = C.signal; ctx.beginPath(); ctx.arc(x, y, r + 1.2, 0, 7); ctx.fill();
+        ctx.strokeStyle = C.signal; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r + 4.5, 0, 7); ctx.stroke();
+      } else {
+        const col = lens.color(p);
+        ctx.globalAlpha = dim ? 0.12 : S.lens === "category" ? 0.72 : 0.92;
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        if (S.lens === "priority" && p.rs >= T && !dim) { ctx.globalAlpha = 0.5; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r + 4, 0, 7); ctx.stroke(); }
       }
       if (match && match.has(i)) { ctx.globalAlpha = 1; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, r + 3, 0, 7); ctx.stroke(); }
     }
     ctx.globalAlpha = 1;
 
-    // labels: big scanned plugins, then leaders, then cursor and selection on top
     const small = W < 520;
     if (!match) {
       for (let i = 0; i < Math.min(k, N); i++) {
         const p = P[i];
-        if (!lead.has(i) && p.i >= (small ? 150000 : 50000)) label(X(nodes[i]), Y(nodes[i]), p.t, { size: 9.5, dx: nodes[i].r * s + 5, color: C.muted });
+        if (lead.has(i)) continue;
+        const big = p.i >= (small ? 150000 : 50000);
+        const hot = S.lens === "priority" && p.rs >= T + 1;
+        if (big || hot) label(X(nodes[i]), Y(nodes[i]), p.t, { size: 9.5, dx: nodes[i].r * s + 5, color: hot ? C.signal : C.muted });
       }
     }
-    lead.forEach((i) => label(X(nodes[i]), Y(nodes[i]), P[i].t, { size: 10.5, bold: true, dx: nodes[i].r * s + 8, color: C.signal }));
+    lead.forEach((i) => {
+      const n = nodes[i], x = X(n), y = Y(n);
+      if (S.lens !== "category") brackets(x, y, n.r * s, C.ink);
+      label(x, y, P[i].t, { size: 10.5, bold: true, dx: n.r * s + 10, color: S.lens === "category" ? C.signal : C.ink });
+    });
+    if (match && match.size <= 40) match.forEach((i) => { if (i !== S.sel) label(X(nodes[i]), Y(nodes[i]), P[i].t, { size: 9.5, dx: nodes[i].r * s + 6, color: C.ink }); });
     if (cur >= 0) {
       const n = nodes[cur], x = X(n), y = Y(n), r = n.r * s + 7;
-      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = C.ice; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x - r - 6, y); ctx.lineTo(x - r + 3, y); ctx.moveTo(x + r - 3, y); ctx.lineTo(x + r + 6, y);
-      ctx.moveTo(x, y - r - 6); ctx.lineTo(x, y - r + 3); ctx.moveTo(x, y + r - 3); ctx.lineTo(x, y + r + 6); ctx.stroke();
-      label(x, y, P[cur].t, { size: 10.5, bold: true, dx: r + 10, color: C.bg, box: C.ink });
+      ctx.beginPath(); ctx.moveTo(x - r - 8, y); ctx.lineTo(x - r + 3, y); ctx.moveTo(x + r - 3, y); ctx.lineTo(x + r + 8, y);
+      ctx.moveTo(x, y - r - 8); ctx.lineTo(x, y - r + 3); ctx.moveTo(x, y + r - 3); ctx.lineTo(x, y + r + 8); ctx.stroke();
+      label(x, y, P[cur].t, { size: 10.5, bold: true, dx: r + 12, color: C.bg, box: C.ice });
     }
     if (S.sel >= 0) {
       const n = nodes[S.sel], x = X(n), y = Y(n), r = n.r * s + 6;
-      ctx.strokeStyle = C.signal; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
-      label(x, y, P[S.sel].t, { size: 11, bold: true, dx: r + 8, color: C["signal-ink"], box: C.signal });
-    }
-    if (match) {
-      match.forEach((i) => { if (i !== S.sel && match.size <= 40) label(X(nodes[i]), Y(nodes[i]), P[i].t, { size: 9.5, dx: nodes[i].r * s + 6, color: C.ink }); });
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 7); ctx.stroke();
+      label(x, y, P[S.sel].t, { size: 11, bold: true, dx: r + 10, color: C.bg, box: C.ink });
     }
   }
-
   function onCanvasClick(ev) {
-    const rect = canvas.getBoundingClientRect();
-    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+    const rect = canvas.getBoundingClientRect(), mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
     let best = -1, bestD = Infinity;
     for (let i = 0; i < N; i++) {
-      const n = nodes[i];
-      const dx = fit.ox + n.x * fit.s - mx, dy = fit.oy + n.y * fit.s - my;
-      const d = Math.hypot(dx, dy) - n.r * fit.s;
+      const n = nodes[i], d = Math.hypot(fit.ox + n.x * fit.s - mx, fit.oy + n.y * fit.s - my) - n.r * fit.s;
       if (d < bestD) { bestD = d; best = i; }
     }
-    if (best >= 0 && bestD < 14) select(best); else select(-1);
+    select(best >= 0 && bestD < 14 ? best : -1);
   }
 
-  // ---------- selection ----------
+  // ---------- selection + loop ----------
   function select(i) {
     S.sel = i;
-    const box = $("detail");
-    if (i < 0) { box.hidden = true; renderList(false); draw(); return; }
-    const p = P[i];
-    $("d-title").textContent = p.t;
-    const meta = $("d-meta"); meta.textContent = "";
-    const bits = [
-      "#" + String(i + 1).padStart(3, "0") + " of " + N,
-      p.m ? "by " + p.m : "maker not listed",
-      p.v ? "Anthropic verified" : "not verified",
-      fmt(p.i) + " installs",
-      p.c + (p.cs === "inferred" ? " (inferred)" : ""),
-      p.w === "both" ? "Claude + Claude Code" : p.w === "claude" ? "Claude" : p.w === "code" ? "Claude Code" : "",
-    ].filter(Boolean);
-    bits.forEach((b) => { const s = document.createElement("span"); s.textContent = b; meta.appendChild(s); });
-    $("d-desc").textContent = p.d || "No description listed.";
-    const rbox = $("d-roles"); rbox.textContent = "";
-    for (const [key, set] of Object.entries(roleSets)) {
-      set.forEach((r) => {
-        const pos = r.ranked.indexOf(i);
-        if (pos < 0) return;
-        const s = document.createElement("span"); s.className = pos === 0 ? "tag" : "";
-        s.textContent = (pos === 0 ? "Top pick" : "Candidate #" + (pos + 1)) + " · " + r.label + " (" + D.presets[key].label + ")";
-        rbox.appendChild(s);
-      });
-    }
-    rbox.hidden = !rbox.childNodes.length;
-    $("d-link").href = "https://claude.com/plugins/" + encodeURIComponent(p.s);
-    box.hidden = false;
-    renderList(false);
-    draw();
+    renderList(false); renderDossier(true); draw();
+    if (i >= 0 && window.matchMedia("(max-width: 880px)").matches && !inView($("dz"))) $("dz").parentElement.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
+  function inView(el) { const r = el.getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight * 0.6; }
 
-  // ---------- loop ----------
+  function setClock() {
+    const t = S.elapsed / 1000, m = Math.floor(t / 60);
+    $("clock").textContent = String(m).padStart(2, "0") + ":" + (t - m * 60).toFixed(2).padStart(5, "0");
+  }
   function renderAll(full) {
     if (!P) return;
     const k = Math.min(S.k, N);
     $("st-scanned").textContent = fmt(k);
-    $("st-verified").textContent = fmt(verifiedPrefix[k]);
-    $("g-cursor").textContent = "#" + String(k).padStart(3, "0") + " / " + N + (k ? " · " + P[k - 1].s : "");
-    const t = S.elapsed / 1000, m = Math.floor(t / 60);
-    $("clock").textContent = String(m).padStart(2, "0") + ":" + (t - m * 60).toFixed(2).padStart(5, "0");
+    $("st-known").textContent = fmt(pre.known[k]);
+    $("st-pinned").textContent = fmt(pre.pinned[k]);
+    $("st-unlisted").textContent = fmt(pre.unlisted[k]);
+    $("st-queue").textContent = fmt(pre.queue[k]);
+    $("g-cursor").textContent = "#" + pad3(k) + " / " + N + (k && !S.done ? " · " + P[k - 1].s : "");
+    setClock();
     const live = $("live");
     live.textContent = S.done ? "COMPLETE" : S.running ? "LIVE" : "PAUSED";
     live.classList.toggle("on", S.running && !S.done && !reduceMotion);
     live.classList.toggle("done", S.done);
-    $("g-title").textContent = "Marketplace graph · " + N + " plugins · " + (S.done ? "complete" : S.running ? "live" : "paused");
+    $("g-title").textContent = "Graph · " + N + " plugins · " + (S.done ? "complete" : S.running ? "live" : "paused");
     $("b-play").textContent = S.done ? "Done" : S.running ? "Pause" : "Resume";
-    $("b-play").disabled = S.done;
-    renderRoles();
-    renderList(full);
-    flushLog();
-    draw();
+    $("b-play").disabled = S.done; $("b-skip").disabled = S.done;
+    renderRoles(); renderList(full); renderWatch(); renderMatrix(); renderDossier(false); flushLog(); draw();
   }
-
+  function advance(steps) {
+    const end = Math.min(N, S.k + steps);
+    for (let i = S.k; i < end; i++) scanEvent(i);
+    S.k = end;
+    if (S.k >= N && !S.done) {
+      S.done = true;
+      const picked = roleSets[preset].filter((r) => roleState(r, N).leader >= 0).length;
+      logLine("scan complete · " + N + " plugins · " + pre.queue[N] + " in review queue · " + picked + "/" + roleSets[preset].length + " roles filled", "k");
+    }
+  }
   function loop(now) {
     const dt = Math.min(100, now - S.last); S.last = now;
     if (S.running && !S.done) {
       S.elapsed += dt;
       S.acc += (dt / 1000) * BASE_RATE * SPEEDS[S.speed];
-      let steps = Math.floor(S.acc);
-      if (steps > 0) {
-        S.acc -= steps;
-        const end = Math.min(N, S.k + steps);
-        for (let i = S.k; i < end; i++) scanEvent(i);
-        S.k = end;
-        if (S.k >= N) {
-          S.done = true;
-          const picked = roleSets[preset].filter((r) => roleState(r, N).leader >= 0).length;
-          logLine("scan complete · " + N + " plugins · " + picked + "/" + roleSets[preset].length + " roles picked", "k");
-        }
-        renderAll(false);
-      } else {
-        const t = S.elapsed / 1000, m = Math.floor(t / 60);
-        $("clock").textContent = String(m).padStart(2, "0") + ":" + (t - m * 60).toFixed(2).padStart(5, "0");
-      }
+      const steps = Math.floor(S.acc);
+      if (steps > 0) { S.acc -= steps; advance(steps); renderAll(false); } else setClock();
     }
     requestAnimationFrame(loop);
   }
-
   function replay() {
     S.k = 0; S.acc = 0; S.elapsed = 0; S.done = false; S.running = true; S.userScrollAt = 0;
-    logBuf.length = 0; logTotal = 0;
-    logLine("scan start · source claude.com/plugins · " + N + " plugins", "k");
-    $("list").scrollTop = 0;
+    logBuf.length = 0; logTotal = 0; lastK = -1;
+    logLine("scan start · " + N + " plugins", "k");
+    if (S.order === "scan") $("list").scrollTop = 0;
     renderAll(true);
   }
+  function tickUtc() { const d = new Date(); $("utc").textContent = d.toISOString().slice(11, 19) + " UTC"; }
 
   // ---------- controls ----------
+  document.querySelectorAll("[data-lens]").forEach((b) => b.addEventListener("click", () => setLens(b.dataset.lens)));
   $("p-smb").addEventListener("click", () => setPreset("smb"));
   $("p-clearglass").addEventListener("click", () => setPreset("clearglass"));
   $("b-play").addEventListener("click", () => { S.running = !S.running; renderAll(false); });
   $("b-speed").addEventListener("click", () => { S.speed = (S.speed + 1) % SPEEDS.length; $("b-speed").textContent = "Speed " + SPEEDS[S.speed] + "×"; });
+  $("b-skip").addEventListener("click", () => { if (!P) return; advance(N); renderAll(false); });
   $("b-replay").addEventListener("click", replay);
-  $("d-close").addEventListener("click", () => select(-1));
-  $("q").addEventListener("input", (e) => { S.q = e.target.value; applyFilter(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.sel >= 0) select(-1); });
-
+  $("dz-release").addEventListener("click", () => select(-1));
+  $("o-scan").addEventListener("click", () => setOrder("scan"));
+  $("o-pri").addEventListener("click", () => setOrder("priority"));
+  $("b-csv").addEventListener("click", copyCsv);
+  $("b-clear").addEventListener("click", () => { $("q").value = ""; runQuery(); });
+  $("q").addEventListener("input", runQuery);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
+    else if (e.key === "Escape") { if (document.activeElement === $("q") && $("q").value) { $("q").value = ""; runQuery(); } else if (S.sel >= 0) select(-1); }
+  });
   readColors();
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors);
-  new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(readColors);
-  logLine("scan start · source claude.com/plugins", "k");
+  tickUtc(); setInterval(tickUtc, 1000);
 })();
 </script>
