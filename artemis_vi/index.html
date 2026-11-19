@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artemis VI Roadmap</title>
+<meta name="description" content="ClearGlass Inc. Artemis VI Quantum-Neural Smart Glass: manifesto, specification, use cases, image prompt and 12-month implementation roadmap, grounded in documented 2026 technology.">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05080f;
+    --ink: #e6edf5;
+    --muted: #9fb0c3;
+    --accent: #7dd3fc;
+    --accent-2: #a5b4fc;
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-strong: rgba(255, 255, 255, 0.075);
+    --edge: rgba(255, 255, 255, 0.11);
+    --edge-soft: rgba(255, 255, 255, 0.06);
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(60rem 40rem at 10% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 10%, rgba(129, 140, 248, 0.14), transparent 60%),
+      radial-gradient(40rem 30rem at 50% 110%, rgba(45, 212, 191, 0.09), transparent 60%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  .cg-wrap { max-width: 72rem; margin: 0 auto; padding: 3rem 1rem 4rem; }
+  @media (min-width: 640px) { .cg-wrap { padding: 4rem 1.5rem 5rem; } }
+  .cg-wrap .cg-lede {
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--accent);
+    border-radius: 0.75rem;
+    background: var(--glass);
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 62rem;
+  }
+  .cg-wrap .cg-panel {
+    position: relative;
+    margin: 0 0 1.75rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--edge);
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, var(--glass-strong), var(--glass));
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  }
+  @media (min-width: 640px) { .cg-wrap .cg-panel { padding: 2rem 2rem; } }
+  .cg-wrap h2 {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: #fff;
+  }
+  @media (min-width: 640px) { .cg-wrap h2 { font-size: 1.6rem; } }
+  .cg-wrap h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .cg-wrap p { margin: 0; }
+  .cg-wrap .cg-manifesto { font-size: 1rem; color: var(--ink); max-width: 68ch; }
+  .cg-wrap cite {
+    font-style: normal;
+    font-size: 0.82em;
+    color: var(--accent-2);
+    white-space: normal;
+  }
+  .cg-wrap .cg-cases { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 1024px) { .cg-wrap .cg-cases { grid-template-columns: repeat(3, 1fr); } }
+  .cg-wrap .cg-case {
+    padding: 1.25rem;
+    border: 1px solid var(--edge-soft);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.95rem;
+  }
+  .cg-wrap .cg-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--edge-soft);
+    border-radius: 0.9rem;
+  }
+  .cg-wrap table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 52rem; }
+  .cg-wrap th, .cg-wrap td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--edge-soft);
+  }
+  .cg-wrap thead th {
+    position: sticky;
+    top: 0;
+    background: rgba(125, 211, 252, 0.08);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cg-wrap tbody tr:last-child td { border-bottom: 0; }
+  .cg-wrap tbody tr:hover td { background: rgba(255, 255, 255, 0.025); }
+  .cg-wrap tbody td:first-child { color: #fff; font-weight: 600; }
+  .cg-wrap .cg-when { white-space: nowrap; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .cg-wrap pre {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--edge-soft);
+    border-radius: 0.9rem;
+    background: rgba(0, 0, 0, 0.35);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .cg-wrap code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #d6e4f0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cg-wrap .cg-panel { transition: border-color 0.3s ease; }
+    .cg-wrap .cg-panel:hover { border-color: rgba(125, 211, 252, 0.28); }
+  }
+</style>
+</head>
+<body class="antialiased">
+<main class="cg-wrap">
+
+<p class="cg-lede">Every statement below is grounded only in the documented 2026 milestones for SPD-SmartGlass, commercial PDLC film, IBM quantum-centric supercomputing, the Neuralink N1 trials and AI-driven glass manufacturing, and no capability beyond those milestones is assumed.</p>
+
+<section id="manifesto" class="cg-panel">
+<h2>1. Visionary Company Manifesto</h2>
+<p class="cg-manifesto">ClearGlass Inc. exists to make glass the most useful surface in every building and vehicle. Artemis VI Quantum-Neural Smart Glass unites five technologies already proven in 2026 into one product engineered for 2030 to 2035. The optical core ships today. SPD-SmartGlass tints in under one second, blocks 95 percent of infrared and cuts EV HVAC energy by 40 percent in the Cadillac CELESTIQ and Mercedes Magic Sky Control roofs <cite>[Research Frontiers/Gauzy, 2026]</cite>. PDLC film switches from clear to frosted in milliseconds, passes 77 to 83 percent of visible light when clear and lasts beyond fifteen years at low voltage <cite>[Gauzy, Vsion, Scienstry, 2026]</cite>. Stacked, they give every zone independent control of heat and privacy. Intelligence comes next. Setting hundreds of zones against weather, occupancy and tariffs is a hard optimization problem. Artemis VI sends it to IBM's quantum-centric supercomputing architecture, with circuits reaching 7,500 gates, and benchmarks every answer against classical solvers <cite>[IBM, March 2026; Google Willow and D-Wave, 2025]</cite>. The quantum layer stays only where it wins. Access is a design requirement. Two years after its first implant, Neuralink's N1 lets 21 trial participants control computers through Telepathy <cite>[Neuralink, January 2026]</cite>. Artemis VI runs through standard software, so a person who operates a computer by thought can operate the room. Carbon discipline closes the loop. Glass Futures and Siemens apply hybrid AI and mechanistic digital twins to furnaces through AI-GLASS, and O-I Glass UK cuts 240 tonnes of CO2 per plant each year with AI energy management <cite>[Glass Futures/Siemens, 2026; O-I Glass UK]</cite>. We apply it to every installed square metre and report measured results, not projections. The smart-glass market is forecast to reach $11.59 billion by 2031 <cite>[2026 market forecast]</cite>. ClearGlass does not sell windows. We sell control of light, heat, privacy and access. CLEARGLASS: See Through Everything.</p>
+</section>
+
+<section id="spec" class="cg-panel">
+<h2>2. Technical Spec Sheet</h2>
+<div class="cg-scroll">
+<table>
+<thead>
+<tr><th scope="col">Feature</th><th scope="col">Description</th><th scope="col">Grounded 2026 Tech</th><th scope="col">2030-2035 Impact</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Dual-mode optical stack</td>
+<td>One laminate with an SPD layer for heat and glare control and a PDLC layer for privacy, each addressable by zone.</td>
+<td>SPD-SmartGlass: under 1 s tint, 95% IR block, 40% EV HVAC energy reduction, multi-zone roofs in Cadillac CELESTIQ and Mercedes Magic Sky Control <cite>[Research Frontiers/Gauzy, 2026]</cite>. PDLC: millisecond switching, 77–83% VLT clear, over 15-year life, low voltage, UV-resistant 3G nonlinear film <cite>[Gauzy, Vsion, Scienstry, 2026]</cite>.</td>
+<td>Façades and vehicle glazing without blinds or privacy film; energy savings verified per site against a metered baseline.</td>
+</tr>
+<tr>
+<td>Quantum-hybrid zone optimizer</td>
+<td>Day-ahead schedule for every zone, solved from forecast weather, occupancy and tariff. Runs on cloud quantum hardware beside a classical solver; the better plan is deployed, and the classical plan is always the fallback.</td>
+<td>IBM quantum-centric supercomputing blueprint (March 2026), 7,500-gate circuits, 2026 quantum-advantage milestone <cite>[IBM, 2026]</cite>; Google Willow and D-Wave demonstrations <cite>[Google; D-Wave, 2025]</cite>.</td>
+<td>Campus, hospital and fleet portfolios scheduled as one system, with quantum compute used only where benchmarks show a gain.</td>
+</tr>
+<tr>
+<td>Neural access layer</td>
+<td>Every glass control is exposed through standard operating-system software, so any input a person already uses to run a computer, including a brain-computer interface, also runs the glass.</td>
+<td>Neuralink N1: 21 trial participants, two years of Telepathy, robotic-arm trials for quadriplegia and ALS, VOICE speech trial targeting 140 wpm, visual-perception trial upcoming <cite>[Neuralink, January 2026]</cite>.</td>
+<td>People with paralysis or ALS control light, heat and privacy in their own rooms without waiting for help.</td>
+</tr>
+<tr>
+<td>Digital-twin carbon engine</td>
+<td>A hybrid AI and physics model of each installation that predicts energy use, compares it with metered data and reports verified kWh and CO2.</td>
+<td>Glass Futures + Siemens AI-GLASS hybrid AI/mechanistic furnace digital twin <cite>[Glass Futures/Siemens, 2026]</cite>; O-I Glass UK AI energy management, 240 t CO2 per plant per year <cite>[O-I Glass UK]</cite>.</td>
+<td>Auditable energy and carbon reporting per square metre; substrate sourced preferentially from AI-optimized furnaces.</td>
+</tr>
+<tr>
+<td>Unified laminate and controller</td>
+<td>A single assembly: SPD film, PDLC film, low-voltage drivers and an edge controller that executes the schedule locally if the network drops.</td>
+<td>SPD and PDLC films already in commercial automotive and architectural production <cite>[Research Frontiers/Gauzy; Gauzy, Vsion, Scienstry, 2026]</cite>; smart-glass market forecast $11.59B by 2031 at 11.2% CAGR <cite>[2026 market forecast]</cite>.</td>
+<td>One product line replaces separate shading, privacy and control systems in a market growing 11.2% a year.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="use-cases" class="cg-panel">
+<h2>3. Use-Case Scenarios</h2>
+<div class="cg-cases">
+<section class="cg-case">
+<h3>Enterprise</h3>
+<p>A 40-storey Toronto headquarters fits Artemis VI to its south and west façades. SPD zones respond to the sun in under one second and block 95 percent of infrared, the behaviour already proven in the Cadillac CELESTIQ multi-zone roof <cite>[Research Frontiers/Gauzy, 2026]</cite>. PDLC zones frost boardroom glass in milliseconds for confidential meetings, then return to 77 to 83 percent visible transmission <cite>[Gauzy, Vsion, Scienstry, 2026]</cite>. Each night the controller sends the next day's multi-zone schedule, built from forecast weather, booked occupancy and electricity tariff, to IBM's quantum-centric supercomputing service while a classical solver runs in parallel; the better plan goes live <cite>[IBM, 2026]</cite>. An employee with ALS who uses Neuralink's Telepathy to run a laptop adjusts the glass at their desk through the same Artemis VI software every colleague uses <cite>[Neuralink, January 2026]</cite>. The building's digital twin, built on the hybrid AI and mechanistic method of AI-GLASS, compares predicted and metered HVAC energy each week <cite>[Glass Futures/Siemens, 2026]</cite>. Savings are reported against the building's own pre-installation baseline.</p>
+</section>
+<section class="cg-case">
+<h3>Healthcare</h3>
+<p>An Ontario rehabilitation hospital installs Artemis VI in its spinal-cord and neurology rooms. PDLC privacy zones frost in milliseconds when a clinician arrives for an examination and clear when they leave, with no curtains to launder or replace <cite>[Gauzy, Vsion, Scienstry, 2026]</cite>. SPD zones hold back 95 percent of solar infrared within one second, keeping rooms stable for patients who cannot move away from a sunny window <cite>[Research Frontiers/Gauzy, 2026]</cite>. Patients who already run a computer through an implanted interface, as participants in Neuralink's N1 trials do with Telepathy, open privacy zones or dim daylight from the same screen they use to message family <cite>[Neuralink, January 2026]</cite>. Any study of that workflow proceeds only with research ethics board approval and the device sponsor's agreement. Overnight, a quantum-hybrid schedule from IBM's quantum-centric platform balances clinician-set daylight targets against cooling load across the ward, checked against a classical plan <cite>[IBM, 2026]</cite>. A digital twin modelled on AI-GLASS logs energy and room conditions for the facilities team <cite>[Glass Futures/Siemens, 2026]</cite>.</p>
+</section>
+<section class="cg-case">
+<h3>Consumer</h3>
+<p>A Burlington family replaces the blinds on a south-facing living-room wall with Artemis VI. In the morning, SPD zones tint in under one second as the sun clears the roofline, blocking 95 percent of infrared just as Mercedes Magic Sky Control shades a car roof <cite>[Research Frontiers/Gauzy, 2026]</cite>. In the evening, PDLC zones frost the street-facing panes in milliseconds and clear again to 77 to 83 percent visible transmission <cite>[Gauzy, Vsion, Scienstry, 2026]</cite>. One parent, a participant in an implanted brain-computer interface trial, runs the Artemis VI app on the same computer they control by thought <cite>[Neuralink, January 2026]</cite>. The house holds no quantum hardware. ClearGlass combines thousands of homes into one regional scheduling problem, solves it overnight through IBM's quantum-centric supercomputing, and keeps the result only when it beats the classical baseline <cite>[IBM, 2026]</cite>. A monthly report from the home's digital twin, built on AI-GLASS methods and the energy-management approach O-I Glass UK uses, shows kilowatt-hours saved and estimated CO2 avoided <cite>[Glass Futures/Siemens, 2026; O-I Glass UK]</cite>.</p>
+</section>
+</div>
+</section>
+
+<section id="image-prompt" class="cg-panel">
+<h2>4. Flagship Product Image Prompt</h2>
+<pre><code>Ultra-realistic architectural product photograph of Artemis VI Quantum-Neural Smart Glass installed as a floor-to-ceiling curtain wall in a sunlit modern Toronto office at golden hour, the wall divided into three vertical zones: the left zone tinted deep blue-grey by suspended-particle SPD film cutting the low sun to a soft glow, the centre zone switched to an even frosted white PDLC privacy state, the right zone fully clear with crisp city skyline visible, a cutaway corner in the foreground revealing the laminate cross-section of outer glass, SPD film, interlayer, PDLC film, inner glass and a slim brushed-aluminium edge controller with fine copper bus bars, a person in a power wheelchair at a laptop beside the glass with a faint translucent control panel floating near the pane showing three zone sliders and no legible text, warm daylight raking across polished concrete floor, accurate reflections and refraction on glass edges, shallow depth of field, shot on a 35mm lens at f/4, 8K, cinematic architectural photography, calm premium engineering aesthetic, no text, no logos, no watermarks</code></pre>
+</section>
+
+<section id="roadmap" class="cg-panel">
+<h2>5. 12-Month Implementation Roadmap (2026-2027)</h2>
+<div class="cg-scroll">
+<table>
+<thead>
+<tr><th scope="col">Phase</th><th scope="col">Timeline</th><th scope="col">Milestones</th><th scope="col">Deliverables</th><th scope="col">Success Metrics</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Foundation</td>
+<td class="cg-when">Dec 2026 – Jan 2027</td>
+<td>Open supply talks with SPD and PDLC film licensees; secure IBM Quantum access; write the multi-zone scheduling problem in Qiskit; define the accessible control API; shortlist Ontario pilot sites.</td>
+<td>Film sample agreements; IBM Quantum account and problem formulation; control API spec v0.1; three pilot letters of intent.</td>
+<td>Film samples tested against published 2026 specs (SPD under 1 s and 95% IR block; PDLC 77–83% VLT); scheduling problem runs end to end on IBM hardware and on a classical solver.</td>
+</tr>
+<tr>
+<td>1. Prototype laminate</td>
+<td class="cg-when">Feb – Apr 2027</td>
+<td>Laminate first SPD + PDLC prototypes; build edge controller firmware and control app; build first digital-twin model on a lab test cell.</td>
+<td>1 m² working prototypes; controller firmware v1; control app beta; twin calibrated on test-cell data.</td>
+<td>Measured IR block of at least 95%; SPD switching under 1 s; PDLC clear-state VLT 77–83%; twin predicts test-cell energy within 5%.</td>
+</tr>
+<tr>
+<td>2. Optimizer and access validation</td>
+<td class="cg-when">May – Jul 2027</td>
+<td>Benchmark the quantum-hybrid scheduler against classical solvers; run accessibility testing with switch, eye-gaze and voice users; approach BCI device sponsors for a research partnership.</td>
+<td>Benchmark report; accessibility test report; written partnership proposal to a BCI sponsor.</td>
+<td>Quantum-hybrid plan matches or beats classical in at least 3 of 5 benchmark scenarios, otherwise classical stays default; control app meets WCAG 2.2 AA; BCI work starts only with sponsor agreement and ethics approval.</td>
+</tr>
+<tr>
+<td>3. Certification and pilot readiness</td>
+<td class="cg-when">Aug – Sep 2027</td>
+<td>Electrical safety and EMC testing through an SCC-accredited certification body; freeze the production stack; meter pilot-site baselines.</td>
+<td>Certification test reports; frozen bill of materials; signed pilot agreements; site digital twins.</td>
+<td>Zero open critical safety or EMC findings; certification mark obtained or scheduled; baseline energy data secured for every pilot site.</td>
+</tr>
+<tr>
+<td>4. First installations</td>
+<td class="cg-when">Oct – Nov 2027</td>
+<td>Install one enterprise façade section and one clinical room; start continuous telemetry; refine twin models with field data.</td>
+<td>Two live installations; 60-day performance dataset; twin model v2.</td>
+<td>HVAC energy in glazed zones measured against baseline and reported as found; twin error under 5%; controller uptime at least 99.5%.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</body>
+</html>
