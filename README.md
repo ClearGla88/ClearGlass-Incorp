@@ -4,6 +4,8 @@ This repository holds the test suite from the original ClearGlass Inc. monorepo 
 
 It also holds `plugin_scan/`, a standalone page that scans the public Claude plugin directory. It is tested by `test_plugin_scan.py`. See `plugin_scan/README.md`.
 
+`artemis_vi/index.html` is a standalone page: the Artemis VI Quantum-Neural Smart Glass manifesto, spec sheet, use cases, image prompt and 12-month roadmap (Dec 2026 to Nov 2027). It loads Tailwind 3.4.16 from cdn.tailwindcss.com and Inter from Google Fonts. `test_artemis_vi_roadmap.py` checks its structure: one opening sentence, five sections in order, a 300-word manifesto, five spec rows, three use cases of 150 to 200 words, a one-line image prompt and five roadmap phases.
+
 ## Status
 
 Verified 2026-11-05.
