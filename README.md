@@ -2,6 +2,8 @@
 
 This repository holds the test suite from the original ClearGlass Inc. monorepo (its `tests/` directory), uploaded on its own: 134 `test_*.py` modules, `conftest.py`, and two Node contract helpers (`a11y-contract.mjs`, `nav-contract.mjs`).
 
+It also holds `plugin_scan/`, a standalone page that scans the public Claude plugin directory. It is tested by `test_plugin_scan.py`. See `plugin_scan/README.md`.
+
 ## Status
 
 Verified 2026-11-05.
