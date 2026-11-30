@@ -8,6 +8,8 @@ It also holds `plugin_scan/`, a standalone page that scans the public Claude plu
 
 `artemis_vi/index.html` is a standalone page: the Artemis VI Quantum-Neural Smart Glass manifesto, spec sheet, use cases, image prompt and 12-month roadmap (Dec 2026 to Nov 2027). It loads Tailwind 3.4.16 from cdn.tailwindcss.com and Inter from Google Fonts. `test_artemis_vi_roadmap.py` checks its structure: one opening sentence, five sections in order, a 300-word manifesto, five spec rows, three use cases of 150 to 200 words, a one-line image prompt and five roadmap phases.
 
+`agent_office/` holds the revenue office's working files: offers, a 50-lead Halton prospect list, outreach drafts awaiting approval, a paper-trading engine with SIR's risk rules enforced in code, a KPI sheet and an audit log. Its 22 tests run on their own with `python3 -m pytest -q -p no:cacheprovider agent_office/tests`. See `agent_office/README.md`.
+
 ## Status
 
 Verified 2026-11-05.

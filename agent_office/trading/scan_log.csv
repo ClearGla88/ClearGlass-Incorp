@@ -1,0 +1,3 @@
+scanned_at,instrument,bar_closed_at,close,breakout_level,trend_sma,atr,signal,reason
+2026-11-30T08:17:14Z,BTC_USD,2026-11-30T08:00:00Z,59640.39,62167.08,60006.247,857.21071,NO,no trade: close below 40-bar SMA (downtrend filter)
+2026-11-30T08:17:14Z,ETH_USD,2026-11-30T08:00:00Z,1662.65,1752.59,1675.362,26.602857,NO,no trade: close below 40-bar SMA (downtrend filter)
