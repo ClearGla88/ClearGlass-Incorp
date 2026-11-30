@@ -2,15 +2,15 @@
 
 Local, defensive monitoring for Linux hosts you own. ClearShield checks file integrity, new TCP listeners and SSH authentication failures against an approved baseline, and records every result in an HMAC-chained audit log you can verify off the host. It detects and records. It never blocks, quarantines or uploads anything.
 
-**Status:** `1.0.0.dev1`, unreleased, evaluation stage. Read [What it does not do](#what-it-does-not-do) before relying on it.
+**Status:** `1.0.0.dev1`, unreleased, evaluation stage. Read [What it does not do](#what-it-does-not-do) before relying on it. The full operating guide (permissions, real output, every command) is [OPERATIONS.md](OPERATIONS.md).
 
 | | |
 |---|---|
 | Runtime | Python 3.10 or newer, standard library only, no third-party dependencies |
 | Platforms | Linux with `/proc` |
 | Tests | 204 passed, 2 skipped; 89% line coverage of `clearshield_core` (Python 3.13, run 2026-11-30) |
-| CI | Python 3.10 to 3.13 matrix, Linux smoke run, ruff |
-| Licence | [DECISION REQUIRED: see Licence] |
+| CI | Python 3.10 to 3.13, line-coverage floor 87%, Linux smoke run as an unprivileged user, ruff, zizmor |
+| Licence | [INPUT NEEDED: licence decision; see Licence] |
 
 ## The problem
 
@@ -40,7 +40,7 @@ flowchart LR
 Verified 2026-11-30 in a Linux container with Python 3.13: the whole sequence below ran in 0.39 seconds.
 
 ```bash
-git clone https://github.com/<OWNER>/clearshield.git
+git clone https://github.com/[INPUT NEEDED: GitHub owner]/clearshield.git
 cd clearshield
 echo "demo" > /tmp/watched.txt
 
@@ -114,10 +114,10 @@ No performance results are published yet. Numbers will be added only with this m
 
 ## Licence
 
-[DECISION REQUIRED] The source this was extracted from is under a proprietary ClearGlass Inc. licence. Publishing it as open source needs the copyright holder's decision. Apache-2.0 is recommended for security tooling because it includes an explicit patent grant that enterprise legal teams know.
+[INPUT NEEDED: licence decision by the copyright holder, after counsel review] The source this was extracted from is under a proprietary ClearGlass Inc. licence. Publishing it as open source needs the copyright holder's decision. Apache-2.0 is recommended for security tooling because it includes an explicit patent grant that enterprise legal teams know.
 
 ## Work with ClearGlass
 
-ClearGlass reviews host-monitoring and audit-log designs for teams that need evidence they can defend. Book a call: [BOOKING LINK]. Security reports go to the channel in [SECURITY.md](SECURITY.md), never to public issues.
+ClearGlass reviews host-monitoring and audit-log designs for teams that need evidence they can defend. Book a call: [INPUT NEEDED: booking link]. Security reports go to the channel in [SECURITY.md](SECURITY.md), never to public issues.
 
 CLEARGLASS: See Through Everything.

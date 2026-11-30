@@ -1,0 +1,24 @@
+# GitHub shows a "Cite this repository" button for this file, and crawlers
+# read it as structured metadata. Fill each [INPUT NEEDED: ...] value before
+# publishing; extract.sh fills the GitHub owner when OWNER is set.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ClearGlass Plugin Watch: supply-chain triage for AI agent plugins"
+abstract: >-
+  Plugin Watch reads the public Claude plugin directory and the official marketplace files, and shows for each plugin its code provenance, the capabilities its description claims, and a review order for a human reviewer. Built from public sources only.
+authors:
+  - name: "[INPUT NEEDED: your public name, one form used everywhere]"
+    affiliation: "ClearGlass Inc."
+  - name: "ClearGlass Inc."
+    website: "https://www.clearglassinc.com"
+repository-code: "https://github.com/[INPUT NEEDED: GitHub owner]/clearglass-plugin-watch"
+license: "[INPUT NEEDED: SPDX licence ID after counsel review, e.g. Apache-2.0]"
+version: "0.1.0"
+date-released: "[INPUT NEEDED: release date, YYYY-MM-DD]"
+keywords:
+  - supply chain security
+  - AI agent plugins
+  - software provenance
+  - risk triage
+  - OSINT

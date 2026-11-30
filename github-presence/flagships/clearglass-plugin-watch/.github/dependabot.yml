@@ -1,0 +1,17 @@
+# The builder uses the Python standard library only, so only the GitHub
+# Actions pins need watching. d3 is loaded from cdnjs at a fixed version in
+# index.html; Dependabot does not track it (see the good first issue on SRI).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"

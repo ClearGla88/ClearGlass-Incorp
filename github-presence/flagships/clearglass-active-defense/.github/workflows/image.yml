@@ -1,0 +1,28 @@
+# Container image: build it and run the CLI and the lab demo inside it.
+#
+# The Dockerfile has never been built (see README). This workflow runs only
+# when started by hand until it has passed once; then add `pull_request` and
+# `push` triggers so the image is checked on every change. It pushes nothing.
+name: Image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and smoke-test the image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: docker build --pull --tag clearglass-active-defense:ci .
+      - name: CLI starts as the unprivileged image user
+        run: docker run --rm clearglass-active-defense:ci --help
+      - name: Lab demo runs inside the container (loopback only, no host network)
+        run: docker run --rm --network none clearglass-active-defense:ci demo

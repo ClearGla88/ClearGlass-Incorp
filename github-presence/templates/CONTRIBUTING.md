@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This project accepts issues and pull requests under the licence in `LICENSE`. [Valid only once an open-source licence is chosen and committed. Under a proprietary licence, replace this file with a short note that outside contributions are not accepted.]
+Thanks for helping. This project accepts issues and pull requests under the licence in `LICENSE`. [INPUT NEEDED: an open-source licence committed as LICENSE. Under a proprietary licence, replace this file with a short note that outside contributions are not accepted.]
 
 ## Before you start
 
@@ -12,19 +12,19 @@ Thanks for helping. This project accepts issues and pull requests under the lice
 ## Development setup
 
 ```bash
-git clone https://github.com/<OWNER>/<REPO>.git
+git clone https://github.com/[INPUT NEEDED: GitHub owner]/<REPO>.git
 cd <REPO>
 python3 -m venv .venv && . .venv/bin/activate
-python3 -m pip install -e . pytest ruff
-python3 -m pytest -q
-ruff check .
+<SETUP>
 ```
+
+These are the same checks CI runs (`.github/workflows/ci.yml`).
 
 ## Pull request checklist
 
 - [ ] One logical change per pull request.
 - [ ] A test that fails before your change and passes after it. Bug fixes need a regression test.
-- [ ] `python3 -m pytest -q` and `ruff check .` pass locally.
+- [ ] The commands under Development setup pass locally.
 - [ ] No new runtime dependency without discussion in the issue first.
 - [ ] User-visible change recorded under "Unreleased" in `CHANGELOG.md`.
 - [ ] README and docs updated if behaviour or limits changed. Do not add claims the tests do not support.
@@ -46,4 +46,4 @@ A maintainer aims to respond within 5 business days. We may ask for changes, spl
 
 ## Code of conduct
 
-Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report conduct issues to conduct@clearglassinc.com. [CONFIRM mailbox]
+Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report conduct issues to [INPUT NEEDED: conduct mailbox you have tested, e.g. conduct@clearglassinc.com].

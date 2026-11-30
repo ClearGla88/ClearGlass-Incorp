@@ -2,14 +2,15 @@
 
 Supply-chain triage for AI agent plugins. Plugin Watch reads the public Claude plugin directory and the official marketplace files, then shows for each plugin where its code comes from, what it says it can reach, and which plugins a reviewer should look at first. Everything comes from public sources. Marking: TLP:CLEAR.
 
-**Status:** working snapshot, data built 2026-11-19.
+**Status:** working snapshot, data built 2026-11-19. Operating notes: [OPERATIONS.md](OPERATIONS.md).
 
 | | |
 |---|---|
 | Runtime | Python 3 standard library (data builder); a static page with d3 7.9.0 from cdnjs |
 | Data | 534 plugins on 2026-11-19 |
 | Tests | 14 passed (`test_plugin_scan.py`, run 2026-11-30) |
-| Licence | [DECISION REQUIRED: see Licence] |
+| CI | Builder tests, data validity, ruff, zizmor |
+| Licence | [INPUT NEEDED: licence decision; see Licence] |
 
 ## The problem
 
@@ -35,7 +36,7 @@ flowchart LR
 ## Quick start (under 5 minutes)
 
 ```bash
-git clone https://github.com/<OWNER>/clearglass-plugin-watch.git
+git clone https://github.com/[INPUT NEEDED: GitHub owner]/clearglass-plugin-watch.git
 cd clearglass-plugin-watch
 python3 -m http.server 8000     # open http://localhost:8000
 ```
@@ -83,14 +84,14 @@ Not applicable to performance. Accuracy of the reach classifier will be publishe
 | Scheduled weekly rebuild with a diff of new, removed and re-scored plugins | CI run history |
 | Hand-labelled accuracy sample for reach | Committed CSV and results |
 | Pin d3 with Subresource Integrity | Page source |
-| Terms-of-use review of each source before automated rebuilds | Written note in `SOURCES.md` |
+| Terms-of-use review of each source before automated rebuilds | [INPUT NEEDED: terms-of-use review] recorded in `SOURCES.md` |
 
 ## Licence
 
-[DECISION REQUIRED] Apache-2.0 recommended for the code. Check the terms of each data source before redistributing `plugins.json`.
+[INPUT NEEDED: licence decision by the copyright holder, after counsel review] Apache-2.0 recommended for the code. Check the terms of each data source before redistributing `plugins.json`.
 
 ## Work with ClearGlass
 
-ClearGlass reviews AI agent and plugin rollouts for security teams. Book a call: [BOOKING LINK].
+ClearGlass reviews AI agent and plugin rollouts for security teams. Book a call: [INPUT NEEDED: booking link].
 
 CLEARGLASS: See Through Everything.

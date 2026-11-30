@@ -1,12 +1,12 @@
-# Release: build, SBOM, build provenance, GitHub release.
+# ClearShield release: sdist and wheel, a CycloneDX SBOM of a clean install,
+# and a signed SLSA build-provenance attestation, attached to a GitHub release.
 #
-# Trigger: push a signed tag such as v1.0.0rc1 (git tag -s v1.0.0rc1 -m "...").
-# Output on the release page: sdist, wheel, CycloneDX SBOM, and a signed
-# SLSA build-provenance attestation that anyone can check with:
-#   gh attestation verify <file> --repo <OWNER>/<REPO>
-#
-# Attestations are free on public repositories. On a private repository they
-# need GitHub Enterprise Cloud.
+# Trigger: push a signed tag, e.g. `git tag -s v1.0.0rc1 -m "ClearShield 1.0.0rc1"`.
+# The tag must match `version` in pyproject.toml (PEP 440: v1.0.0rc1 -> 1.0.0rc1).
+# Anyone can check an artifact with:
+#   gh attestation verify <file> --repo <owner>/clearshield
+# Attestations are free on public repositories; private ones need GitHub
+# Enterprise Cloud.
 name: Release
 
 on:
@@ -31,17 +31,26 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
+      - name: Tag matches the package version
+        run: |
+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match pyproject version $version"
+            exit 1
+          fi
       - name: Build sdist and wheel
         run: |
           python -m pip install build==1.6.1
           python -m build
-      - name: Generate CycloneDX SBOM from a clean install of the wheel
+      - name: CycloneDX SBOM from a clean install of the wheel
         run: |
-          python -m venv /tmp/sbom-env
-          /tmp/sbom-env/bin/python -m pip install dist/*.whl
+          python -m venv "$RUNNER_TEMP/sbom-env"
+          "$RUNNER_TEMP/sbom-env/bin/python" -m pip install dist/*.whl
           python -m pip install cyclonedx-bom==9.0.0
           cyclonedx-py environment --pyproject pyproject.toml --output-reproducible \
-            --of JSON -o dist/sbom.cdx.json /tmp/sbom-env/bin/python
+            --of JSON -o dist/clearshield.cdx.json "$RUNNER_TEMP/sbom-env/bin/python"
+      - name: SHA-256 checksums
+        run: (cd dist && sha256sum -- * > SHA256SUMS)
       - name: Attest build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
@@ -64,8 +73,11 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Create the release with notes generated from merged pull requests
+      - name: Create the release (pre-release for rc, a, b and dev versions)
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
+        run: |
+          flags=(--verify-tag --generate-notes)
+          case "$GITHUB_REF_NAME" in *rc*|*a[0-9]*|*b[0-9]*|*dev*) flags+=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* "${flags[@]}"

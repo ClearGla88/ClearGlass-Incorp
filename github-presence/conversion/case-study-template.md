@@ -49,6 +49,6 @@ Publish nothing from this template without the client's written approval of the 
 
 ---
 
-Want the same for your team? [BOOKING LINK]
+Want the same for your team? [INPUT NEEDED: booking link]
 
 CLEARGLASS: See Through Everything.

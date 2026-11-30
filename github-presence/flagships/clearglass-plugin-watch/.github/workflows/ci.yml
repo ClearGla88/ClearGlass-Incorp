@@ -1,0 +1,57 @@
+# ClearGlass Plugin Watch CI: the data builder's tests (offline, against
+# synthetic pages), lint, a validity check of the committed data, and a static
+# audit of these workflows. The builder itself is never run here: it fetches
+# live third-party pages, which a CI job on every push should not do.
+#
+# Security posture: read-only token, no secrets, no pull_request_target,
+# credentials not persisted, actions pinned to full commit SHAs (resolved with
+# `git ls-remote` on 2026-11-30), tool versions pinned.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Builder tests and data check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install test tools (the builder uses the standard library only)
+        run: python -m pip install pytest==9.2.0 ruff==0.17.6
+      - name: Lint (syntax errors and pyflakes)
+        run: ruff check --select E9,F .
+      - name: Builder tests
+        run: python -m pytest -q -p no:cacheprovider tests
+      - name: Committed data is valid JSON
+        run: python -m json.tool plugins.json > /dev/null
+
+  workflow-security:
+    name: Workflow security (zizmor)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install zizmor==1.33.1
+      - run: zizmor --offline --format github .github/workflows/

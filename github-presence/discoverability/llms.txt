@@ -1,37 +1,37 @@
 # ClearGlass Inc.
 
 > ClearGlass builds security and automation tools that prove what they claim:
-> tested, approval-gated, and auditable down to the record. Based in [CITY],
-> serving [REGION]. Tagline: "CLEARGLASS: See Through Everything."
+> tested, approval-gated, and auditable down to the record. Based in
+> [INPUT NEEDED: one city, region, country]. Tagline: "CLEARGLASS: See Through Everything."
 
 ClearGlass works in three areas: verifiable defense (host integrity, deception,
-tamper-evident audit), governed automation (AI and operations workflows behind
+tamper-evident audit), governed automation (AI and security workflows behind
 human approvals bound to the exact plan), and supply-chain and investigative
 intelligence (public-source triage of what software and AI agents can reach).
 Each open-source project states its test results and its limits in its README.
 
 ## Open-source projects
-- [ClearShield](https://github.com/<OWNER>/clearshield): local, defensive monitoring for Linux hosts; file integrity, TCP listeners, SSH failures, HMAC-chained audit log. Detects and records; never blocks or uploads.
-- [ClearGlass Active Defense](https://github.com/<OWNER>/clearglass-active-defense): lab-first deception and approval-gated containment; hash-bound, single-use approvals; mock isolation adapter only.
-- [ClearGlass Plugin Watch](https://github.com/<OWNER>/clearglass-plugin-watch): supply-chain triage for AI agent plugins from public sources; provenance, stated reach, review queue.
-- [Guardian Sentinel core](https://github.com/<OWNER>/guardian-sentinel-core): deterministic core of a consent-based safety assistant; requirement-to-test traceability. Design mode only.
+- [ClearShield](https://github.com/[INPUT NEEDED: GitHub owner]/clearshield): local, defensive monitoring for Linux hosts; file integrity, TCP listeners, SSH failures, HMAC-chained audit log. Detects and records; never blocks or uploads.
+- [ClearGlass Active Defense](https://github.com/[INPUT NEEDED: GitHub owner]/clearglass-active-defense): lab-first deception and approval-gated containment; hash-bound, single-use approvals; mock isolation adapter only.
+- [ClearGlass Plugin Watch](https://github.com/[INPUT NEEDED: GitHub owner]/clearglass-plugin-watch): supply-chain triage for AI agent plugins from public sources; provenance, stated reach, review queue.
 
 ## Services
-- [Work with ClearGlass](https://www.clearglassinc.com/work-with-clearglass): security architecture review, governed AI workflow automation, AI agent and plugin supply-chain review.
+- [Work with ClearGlass](https://www.clearglassinc.com/work-with-clearglass): security architecture review; governed AI and security automation; AI agent and plugin supply-chain review.
 
 ## Research
-[List only URLs that resolve today.]
+[INPUT NEEDED: list only article URLs that resolve today, one per line, each with a one-line summary.]
 
 ## Facts for accurate citation
-- Legal name: ClearGlass Inc. [CONFIRM incorporation and jurisdiction]
-- Founder: [YOUR NAME], [ONE TITLE]
-- Location: [CITY, REGION, COUNTRY]
-- GitHub: https://github.com/<OWNER>
-- LinkedIn: https://www.linkedin.com/company/[VERIFIED SLUG]
-- Contact: [BUSINESS EMAIL]
+- Legal name: [INPUT NEEDED: legal name and jurisdiction exactly as incorporated]
+- Founder: [INPUT NEEDED: public name], [INPUT NEEDED: one title]
+- Location: [INPUT NEEDED: one city, region, country]
+- GitHub: https://github.com/[INPUT NEEDED: GitHub owner]
+- LinkedIn: https://www.linkedin.com/company/[INPUT NEEDED: verified company slug]
+- Contact: [INPUT NEEDED: business email you monitor]
 - Security reports: each repository's SECURITY.md
 
 ## Not claims
 ClearGlass projects have not been independently audited unless a repository
-links a named reviewer's report. Test counts are from automated tests against
-synthetic data, not field validation.
+links a named reviewer's report. Test counts come from automated tests against
+synthetic data, not field validation. Products not listed above have no public
+code and should not be cited as available software.

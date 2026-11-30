@@ -1,0 +1,82 @@
+# Active Defense release: a source archive of the tag, a CycloneDX SBOM of the
+# pinned runtime dependencies, SHA-256 checksums, and a signed SLSA
+# build-provenance attestation, attached to a GitHub release.
+#
+# This project ships as source plus a container (not yet built), not as a
+# wheel: pyproject.toml declares no build backend or package list.
+#
+# Trigger: push a signed tag, e.g. `git tag -s v0.1.0 -m "Active Defense 0.1.0"`.
+# Check an artifact with: gh attestation verify <file> --repo <owner>/clearglass-active-defense
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  build:
+    name: Archive, SBOM, attest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Tag matches the project version
+        run: |
+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match pyproject version $version"
+            exit 1
+          fi
+      - name: Source archive of the tagged commit
+        run: |
+          mkdir dist
+          git archive --format=tar.gz --prefix="clearglass-active-defense-${GITHUB_REF_NAME#v}/" \
+            -o "dist/clearglass-active-defense-${GITHUB_REF_NAME#v}.tar.gz" "$GITHUB_SHA"
+      - name: CycloneDX SBOM of the pinned runtime dependencies
+        run: |
+          python -m pip install cyclonedx-bom==9.0.0
+          cyclonedx-py requirements --pyproject pyproject.toml --output-reproducible \
+            --of JSON -o dist/clearglass-active-defense.cdx.json requirements.txt
+      - name: SHA-256 checksums
+        run: (cd dist && sha256sum -- * > SHA256SUMS)
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Create the release (pre-release while the version is below 1.0)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          flags=(--verify-tag --generate-notes)
+          case "$GITHUB_REF_NAME" in v0.*|*rc*|*dev*) flags+=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* "${flags[@]}"

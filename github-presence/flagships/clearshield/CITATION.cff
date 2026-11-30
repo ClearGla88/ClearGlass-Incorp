@@ -1,0 +1,24 @@
+# GitHub shows a "Cite this repository" button for this file, and crawlers
+# read it as structured metadata. Fill each [INPUT NEEDED: ...] value before
+# publishing; extract.sh fills the GitHub owner when OWNER is set.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ClearShield: local, defensive monitoring for Linux hosts"
+abstract: >-
+  ClearShield checks file integrity, new TCP listeners and SSH authentication failures against an approved baseline on Linux hosts, and records results in an HMAC-chained audit log that can be verified off the host. It detects and records; it does not block or upload anything.
+authors:
+  - name: "[INPUT NEEDED: your public name, one form used everywhere]"
+    affiliation: "ClearGlass Inc."
+  - name: "ClearGlass Inc."
+    website: "https://www.clearglassinc.com"
+repository-code: "https://github.com/[INPUT NEEDED: GitHub owner]/clearshield"
+license: "[INPUT NEEDED: SPDX licence ID after counsel review, e.g. Apache-2.0]"
+version: "1.0.0rc1"
+date-released: "[INPUT NEEDED: release date, YYYY-MM-DD]"
+keywords:
+  - file integrity monitoring
+  - host intrusion detection
+  - tamper-evident audit log
+  - linux security
+  - python
