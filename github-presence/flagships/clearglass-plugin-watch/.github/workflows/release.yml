@@ -1,0 +1,62 @@
+# Plugin Watch release: a source-and-data archive of the tag (page, builder,
+# plugins.json), SHA-256 checksums, and a signed SLSA build-provenance
+# attestation, attached to a GitHub release.
+#
+# Tags: code releases use SemVer (v0.1.0); data-only refreshes use the build
+# date (data-2026-12-07). Both are published as releases.
+# Check an artifact with: gh attestation verify <file> --repo <owner>/clearglass-plugin-watch
+name: Release
+
+on:
+  push:
+    tags: ["v*", "data-*"]
+
+permissions: {}
+
+jobs:
+  build:
+    name: Archive, attest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Archive of the tagged commit, plus the data file on its own
+        run: |
+          mkdir dist
+          git archive --format=tar.gz --prefix="clearglass-plugin-watch-${GITHUB_REF_NAME}/" \
+            -o "dist/clearglass-plugin-watch-${GITHUB_REF_NAME}.tar.gz" "$GITHUB_SHA"
+          cp plugins.json "dist/plugins-${GITHUB_REF_NAME}.json"
+          (cd dist && sha256sum -- * > SHA256SUMS)
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes

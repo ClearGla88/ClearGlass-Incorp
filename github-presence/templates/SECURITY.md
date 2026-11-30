@@ -4,8 +4,8 @@
 
 Report privately. Do not open a public issue, discussion or pull request for a suspected vulnerability, exposed secret or exploit detail.
 
-1. **Preferred:** GitHub private vulnerability reporting for this repository: the "Report a vulnerability" button under the Security tab, or https://github.com/<OWNER>/<REPO>/security/advisories/new
-2. **If that is unavailable:** email security@clearglassinc.com with the subject `[SECURITY] <REPO>`. [CONFIRM: this mailbox receives mail and is monitored]
+1. **Preferred:** GitHub private vulnerability reporting for this repository: the "Report a vulnerability" button under the Security tab, or https://github.com/[INPUT NEEDED: GitHub owner]/<REPO>/security/advisories/new
+2. **If that is unavailable:** email security@clearglassinc.com with the subject `[SECURITY] <REPO>`. [INPUT NEEDED: confirm this mailbox receives mail and is monitored]
 
 Include what you can:
 
@@ -23,7 +23,7 @@ Include what you can:
 | Status updates | at least every 10 business days until closed |
 | Fix and advisory | coordinated with you; a GitHub Security Advisory with a CVE where one applies |
 
-These are targets for a small team, not guarantees. [CONFIRM the targets before publishing; do not promise faster than you can answer.]
+These are targets for a small team, not guarantees. [INPUT NEEDED: confirm these targets; do not promise faster than you can answer.]
 
 ## Supported versions
 
@@ -41,7 +41,7 @@ Out of scope: clearglassinc.com and other ClearGlass services (report those to t
 
 ## Good-faith research
 
-[COUNSEL REVIEW REQUIRED before publishing this section.] We will not pursue action against research that stays within this policy: it tests only your own installation, avoids privacy violations, data destruction and service disruption, does not use social engineering or physical access, and gives us reasonable time to fix before disclosure.
+[INPUT NEEDED: counsel review of this section before publishing.] We will not pursue action against research that stays within this policy: it tests only your own installation, avoids privacy violations, data destruction and service disruption, does not use social engineering or physical access, and gives us reasonable time to fix before disclosure.
 
 ## Credit
 

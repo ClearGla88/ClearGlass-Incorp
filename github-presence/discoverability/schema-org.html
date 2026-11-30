@@ -1,0 +1,83 @@
+<!--
+schema.org structured data for clearglassinc.com. Paste into the <head> of the
+home page and the "Work with ClearGlass" page. On each product page, keep the
+Organization and Person nodes and the one SoftwareSourceCode node for that
+product.
+
+Rules:
+- Every "name", "url" and "sameAs" value must match the GitHub profile,
+  LinkedIn, llms.txt and CITATION.cff exactly. One spelling per entity.
+- Replace each [INPUT NEEDED: ...] value. Remove a property rather than
+  publish a guess.
+- Validate with https://validator.schema.org/ before publishing.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.clearglassinc.com/#org",
+      "name": "ClearGlass Inc.",
+      "legalName": "[INPUT NEEDED: legal name exactly as incorporated]",
+      "url": "https://www.clearglassinc.com/",
+      "slogan": "See Through Everything",
+      "founder": { "@id": "https://www.clearglassinc.com/#founder" },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "[INPUT NEEDED: one city]",
+        "addressRegion": "[INPUT NEEDED: province or state]",
+        "addressCountry": "[INPUT NEEDED: CA or US]"
+      },
+      "sameAs": [
+        "https://github.com/[INPUT NEEDED: GitHub owner]",
+        "https://www.linkedin.com/company/[INPUT NEEDED: verified LinkedIn company slug]"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.clearglassinc.com/#founder",
+      "name": "[INPUT NEEDED: your public name, one form used everywhere]",
+      "jobTitle": "[INPUT NEEDED: one title]",
+      "worksFor": { "@id": "https://www.clearglassinc.com/#org" },
+      "knowsAbout": ["Cybersecurity", "AI automation", "Systems architecture", "OSINT", "Software supply-chain security"],
+      "sameAs": [
+        "https://github.com/ClearGla88",
+        "https://www.linkedin.com/in/[INPUT NEEDED: verified LinkedIn profile slug]"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://www.clearglassinc.com/#clearshield",
+      "name": "ClearShield",
+      "description": "Local, defensive monitoring for Linux hosts: file integrity, new TCP listeners, SSH authentication failures, and an HMAC-chained audit log. Detects and records; never blocks or uploads.",
+      "codeRepository": "https://github.com/[INPUT NEEDED: GitHub owner]/clearshield",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Linux, Python 3.10+",
+      "license": "[INPUT NEEDED: licence URL after counsel review]",
+      "author": { "@id": "https://www.clearglassinc.com/#org" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://www.clearglassinc.com/#active-defense",
+      "name": "ClearGlass Active Defense",
+      "description": "Lab-first deception and approval-gated containment: decoys and honeytokens, corroboration before action, and hash-bound, single-use human approvals. Mock isolation adapter only.",
+      "codeRepository": "https://github.com/[INPUT NEEDED: GitHub owner]/clearglass-active-defense",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.11+",
+      "license": "[INPUT NEEDED: licence URL after counsel review]",
+      "author": { "@id": "https://www.clearglassinc.com/#org" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://www.clearglassinc.com/#plugin-watch",
+      "name": "ClearGlass Plugin Watch",
+      "description": "Supply-chain triage for AI agent plugins from public sources: code provenance, stated reach and a review order for a human reviewer.",
+      "codeRepository": "https://github.com/[INPUT NEEDED: GitHub owner]/clearglass-plugin-watch",
+      "programmingLanguage": ["Python", "JavaScript"],
+      "license": "[INPUT NEEDED: licence URL after counsel review]",
+      "author": { "@id": "https://www.clearglassinc.com/#org" }
+    }
+  ]
+}
+</script>

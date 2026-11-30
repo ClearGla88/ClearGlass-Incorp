@@ -1,0 +1,100 @@
+# ClearGlass Active Defense CI: lint, the full suite with a coverage floor,
+# configuration checks, the end-to-end loopback demo and its audit chain,
+# compose-file validation, dependency advisories, and a static audit of these
+# workflows. Nothing here touches a real network device: the only isolation
+# adapter is the mock, and every address in the tests is synthetic.
+#
+# Security posture: read-only token, no secrets, no pull_request_target,
+# credentials not persisted, actions pinned to full commit SHAs (resolved with
+# `git ls-remote` on 2026-11-30), tool versions pinned.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pinned dependencies and the coverage plugin
+        run: python -m pip install -r requirements-dev.txt pytest-cov==7.1.0
+      - name: Lint (project rules in pyproject.toml)
+        run: ruff check .
+      - name: Tests, line coverage at least 92%
+        run: python -m pytest --cov=active_defense --cov-report=term --cov-fail-under=92
+      - name: Example configuration validates (fresh secrets, never committed)
+        run: |
+          python defense.py init-secrets config/defense.example.yaml
+          python defense.py check-config config/defense.example.yaml
+      - name: End-to-end loopback demonstration
+        run: python defense.py demo --keep "$RUNNER_TEMP/demo"
+      - name: Demo audit chain verifies from the CLI
+        run: python defense.py verify-audit "$RUNNER_TEMP/demo/defense.yaml"
+
+  compose:
+    name: Compose file validates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: docker compose config (empty placeholder secret files only)
+        run: |
+          mkdir -p secrets
+          for name in sensor-http-01.key sensor-tcp-01.key sensor-file-01.key sensor-edr-01.key \
+                      sensor-flow-01.key sensor-integrity-01.key analyst-1.token approver-1.token \
+                      approver-2.token admin-1.token; do
+            touch "secrets/$name"
+          done
+          docker compose config --quiet
+
+  dependencies:
+    name: Dependency advisories (pip-audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install pip-audit==2.10.1
+      - run: pip-audit --progress-spinner off -r requirements.txt -r requirements-dev.txt
+
+  workflow-security:
+    name: Workflow security (zizmor)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install zizmor==1.33.1
+      - run: zizmor --offline --format github .github/workflows/

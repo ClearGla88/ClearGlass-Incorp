@@ -2,15 +2,15 @@
 
 A lab-first deception and containment framework. Decoys, tripwires, honeyfiles and honeytokens feed an authenticated control API that correlates evidence, opens cases and proposes isolation of a single inventoried asset. Nothing is isolated without a human approval bound to the exact plan hash. In this build the only isolation adapter is a mock: nothing touches a real network.
 
-**Status:** `0.1.0.dev0`, lab only.
+**Status:** `0.1.0.dev0`, lab only. The full operating guide is [OPERATIONS.md](OPERATIONS.md).
 
 | | |
 |---|---|
 | Runtime | Python 3.11 or newer; FastAPI, Pydantic, PyYAML, Uvicorn (pinned in `requirements.txt`) |
 | Tests | 119 passed; 94% line coverage of `active_defense` (Python 3.13, run 2026-11-30) |
 | Demo | `python3 defense.py demo`, 18 steps over loopback, 1.5 seconds on 2026-11-30 |
-| CI | Python 3.11 and 3.13, demo run, `docker compose config` validation |
-| Licence | [DECISION REQUIRED: see Licence] |
+| CI | Python 3.11 and 3.13, line-coverage floor 92%, demo run and audit-chain check, `docker compose config`, pip-audit, zizmor |
+| Licence | [INPUT NEEDED: licence decision; see Licence] |
 
 "Active defense" here means deception, monitoring, evidence collection and containment of assets the owner has inventoried and authorized. It never means hack-back, scanning third parties or touching anything outside the inventory.
 
@@ -46,7 +46,7 @@ flowchart TB
 ## Quick start (under 5 minutes)
 
 ```bash
-git clone https://github.com/<OWNER>/clearglass-active-defense.git
+git clone https://github.com/[INPUT NEEDED: GitHub owner]/clearglass-active-defense.git
 cd clearglass-active-defense
 python3 -m venv .venv && . .venv/bin/activate
 python3 -m pip install -r requirements-dev.txt
@@ -79,7 +79,7 @@ Details: [SECURITY.md](SECURITY.md) and [docs/PRODUCTION_READINESS.md](docs/PROD
 
 - No EDR, firewall, SIEM or ticketing adapter exists. Only the contract is written: [docs/INTEGRATION_CONTRACT.md](docs/INTEGRATION_CONTRACT.md).
 - SQLite only. No PostgreSQL runtime.
-- The Docker image is written and `docker compose config` validates, but the image has not been built.
+- The Docker image is written and `docker compose config` validates, but the image has not been built. `.github/workflows/image.yml` builds it when started by hand.
 - "Tested" means covered by automated tests against synthetic data. It does not mean validated against real attacks, networks or vendor products.
 - One requirement in the original brief ("CA ART") is undefined and not built.
 
@@ -99,10 +99,10 @@ No performance results are published. The demo prints lab metrics from a single 
 
 ## Licence
 
-[DECISION REQUIRED] Extracted from source under a proprietary ClearGlass Inc. licence. Apache-2.0 recommended if published as open source.
+[INPUT NEEDED: licence decision by the copyright holder, after counsel review] Extracted from source under a proprietary ClearGlass Inc. licence. Apache-2.0 recommended if published as open source.
 
 ## Work with ClearGlass
 
-ClearGlass designs approval-gated containment and deception programs for teams that cannot afford a wrong isolation. Book a call: [BOOKING LINK].
+ClearGlass designs approval-gated containment and deception programs for teams that cannot afford a wrong isolation. Book a call: [INPUT NEEDED: booking link].
 
 CLEARGLASS: See Through Everything.

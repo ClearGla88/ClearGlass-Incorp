@@ -1,0 +1,24 @@
+# GitHub shows a "Cite this repository" button for this file, and crawlers
+# read it as structured metadata. Fill each [INPUT NEEDED: ...] value before
+# publishing; extract.sh fills the GitHub owner when OWNER is set.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ClearGlass Active Defense: lab-first deception and approval-gated containment"
+abstract: >-
+  Decoys, tripwires, honeyfiles and honeytokens feed an authenticated control API that correlates evidence, opens cases and proposes isolation of a single inventoried asset. Isolation requires a human approval bound to the exact plan hash. The only isolation adapter in this build is a mock.
+authors:
+  - name: "[INPUT NEEDED: your public name, one form used everywhere]"
+    affiliation: "ClearGlass Inc."
+  - name: "ClearGlass Inc."
+    website: "https://www.clearglassinc.com"
+repository-code: "https://github.com/[INPUT NEEDED: GitHub owner]/clearglass-active-defense"
+license: "[INPUT NEEDED: SPDX licence ID after counsel review, e.g. Apache-2.0]"
+version: "0.1.0"
+date-released: "[INPUT NEEDED: release date, YYYY-MM-DD]"
+keywords:
+  - deception technology
+  - honeytoken
+  - incident response
+  - approval workflow
+  - python

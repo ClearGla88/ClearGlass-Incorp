@@ -1,0 +1,17 @@
+# Generated secrets and runtime state never belong in git.
+# (These rules lived in the parent repository's .gitignore before extraction.)
+secrets/
+var/
+*.key
+*.token
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+.venv*/
+build/
+dist/
+*.egg-info/
