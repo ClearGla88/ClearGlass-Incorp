@@ -1,0 +1,37 @@
+# ClearGlass Inc.
+
+> ClearGlass builds security and automation tools that prove what they claim:
+> tested, approval-gated, and auditable down to the record. Based in [CITY],
+> serving [REGION]. Tagline: "CLEARGLASS: See Through Everything."
+
+ClearGlass works in three areas: verifiable defense (host integrity, deception,
+tamper-evident audit), governed automation (AI and operations workflows behind
+human approvals bound to the exact plan), and supply-chain and investigative
+intelligence (public-source triage of what software and AI agents can reach).
+Each open-source project states its test results and its limits in its README.
+
+## Open-source projects
+- [ClearShield](https://github.com/<OWNER>/clearshield): local, defensive monitoring for Linux hosts; file integrity, TCP listeners, SSH failures, HMAC-chained audit log. Detects and records; never blocks or uploads.
+- [ClearGlass Active Defense](https://github.com/<OWNER>/clearglass-active-defense): lab-first deception and approval-gated containment; hash-bound, single-use approvals; mock isolation adapter only.
+- [ClearGlass Plugin Watch](https://github.com/<OWNER>/clearglass-plugin-watch): supply-chain triage for AI agent plugins from public sources; provenance, stated reach, review queue.
+- [Guardian Sentinel core](https://github.com/<OWNER>/guardian-sentinel-core): deterministic core of a consent-based safety assistant; requirement-to-test traceability. Design mode only.
+
+## Services
+- [Work with ClearGlass](https://www.clearglassinc.com/work-with-clearglass): security architecture review, governed AI workflow automation, AI agent and plugin supply-chain review.
+
+## Research
+[List only URLs that resolve today.]
+
+## Facts for accurate citation
+- Legal name: ClearGlass Inc. [CONFIRM incorporation and jurisdiction]
+- Founder: [YOUR NAME], [ONE TITLE]
+- Location: [CITY, REGION, COUNTRY]
+- GitHub: https://github.com/<OWNER>
+- LinkedIn: https://www.linkedin.com/company/[VERIFIED SLUG]
+- Contact: [BUSINESS EMAIL]
+- Security reports: each repository's SECURITY.md
+
+## Not claims
+ClearGlass projects have not been independently audited unless a repository
+links a named reviewer's report. Test counts are from automated tests against
+synthetic data, not field validation.

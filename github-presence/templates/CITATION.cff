@@ -1,0 +1,29 @@
+# GitHub shows a "Cite this repository" button when this file is at the
+# repository root. Search engines and AI assistants also read it as a
+# machine-readable summary. Fill every <...> before committing.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ClearShield: local, defensive monitoring for Linux hosts"
+abstract: >-
+  ClearShield checks file integrity, new TCP listeners and SSH authentication
+  failures against an approved baseline on Linux hosts, and records results in
+  an HMAC-chained audit log that can be verified off the host. It detects and
+  records; it does not block or upload anything.
+authors:
+  - given-names: "<GIVEN NAME>"
+    family-names: "<FAMILY NAME>"
+    affiliation: "ClearGlass Inc."
+  - name: "ClearGlass Inc."
+    website: "https://www.clearglassinc.com"
+repository-code: "https://github.com/<OWNER>/clearshield"
+url: "https://www.clearglassinc.com/<PRODUCT PAGE>"
+license: "<SPDX ID, e.g. Apache-2.0>"
+version: "<VERSION>"
+date-released: "<YYYY-MM-DD>"
+keywords:
+  - file integrity monitoring
+  - host intrusion detection
+  - tamper-evident audit log
+  - linux security
+  - python

@@ -1,0 +1,71 @@
+# Release: build, SBOM, build provenance, GitHub release.
+#
+# Trigger: push a signed tag such as v1.0.0rc1 (git tag -s v1.0.0rc1 -m "...").
+# Output on the release page: sdist, wheel, CycloneDX SBOM, and a signed
+# SLSA build-provenance attestation that anyone can check with:
+#   gh attestation verify <file> --repo <OWNER>/<REPO>
+#
+# Attestations are free on public repositories. On a private repository they
+# need GitHub Enterprise Cloud.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build, SBOM, attest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install build==1.6.1
+          python -m build
+      - name: Generate CycloneDX SBOM from a clean install of the wheel
+        run: |
+          python -m venv /tmp/sbom-env
+          /tmp/sbom-env/bin/python -m pip install dist/*.whl
+          python -m pip install cyclonedx-bom==9.0.0
+          cyclonedx-py environment --pyproject pyproject.toml --output-reproducible \
+            --of JSON -o dist/sbom.cdx.json /tmp/sbom-env/bin/python
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Create the release with notes generated from merged pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
