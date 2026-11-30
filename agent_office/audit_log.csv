@@ -1,0 +1,33 @@
+ts_utc,agent,event,detail,value,label,source,approval_needed
+2026-11-30T08:00:00Z,Chief of Staff,instruction,"SIR: use default answers and complete the first-7-day tasks",,VERIFIED,chat,no
+2026-11-30T08:00:00Z,Chief of Staff,default,"Location set to Burlington, Halton, Ontario; brief said New York",Ontario,ASSUMPTION,"profile, 289 area code, repo test names",SIR to confirm
+2026-11-30T08:00:00Z,Chief of Staff,default,"Entity treated as unincorporated; 'Inc.' withheld from outreach",,ASSUMPTION,https://www.ontario.ca/laws/regulation/r21399,SIR to confirm
+2026-11-30T08:00:00Z,Finance/Risk,default,"Business budget for 90 days",150 CAD,ASSUMPTION,,SIR to confirm
+2026-11-30T08:00:00Z,Finance/Risk,default,"Real trading capital",0,ASSUMPTION,,SIR to confirm
+2026-11-30T08:00:00Z,Finance/Risk,default,"Paper account notional",1000 USD,ASSUMPTION,,no
+2026-11-30T08:00:00Z,Chief of Staff,default,"Time available per week",20 h,ASSUMPTION,,SIR to confirm
+2026-11-30T08:00:00Z,Chief of Staff,default,"Income floor / target",1500 / 4000 CAD per month,ASSUMPTION,SIR's earlier stated 4000 goal,SIR to confirm
+2026-11-30T08:05:00Z,Research,environment,"Container HTTP and DNS blocked; DNS returns NXDOMAIN for _dmarc.google.com",,VERIFIED,local test,no
+2026-11-30T08:05:00Z,Research,environment,"dns.google unreachable from fetch tool (ENOTFOUND)",,VERIFIED,web-fetch test,P2
+2026-11-30T08:06:00Z,Research,fact,"16% of Canadian businesses impacted by cyber incidents in 2023",16%,VERIFIED,https://www150.statcan.gc.ca/n1/daily-quotidien/241021/dq241021a-eng.htm,no
+2026-11-30T08:06:00Z,Research,fact,"Among impacted businesses: scams and fraud 50%, identity theft 31% (2023)",50% / 31%,VERIFIED,https://www150.statcan.gc.ca/n1/daily-quotidien/241021/dq241021a-eng.htm,no
+2026-11-30T08:06:00Z,Research,fact,"Outlook.com high-volume sender rules from 2025-05-05: SPF, DKIM, DMARC p=none minimum, over 5000 msgs/day",,VERIFIED,https://techcommunity.microsoft.com/blog/outlook/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730,no
+2026-11-30T08:06:00Z,Research,fact,"CASL conspicuous publication: three conditions; no third-party directory harvesting",,VERIFIED,https://crtc.gc.ca/eng/com500/guide.htm,no
+2026-11-30T08:07:00Z,Research,fact,"TELUS offers SMB external cyber risk assessment free, valued at 400",400 CAD,VERIFIED,https://www.telus.com/en/blog/business/external-cybersecurity-risk-assessment,no
+2026-11-30T08:07:00Z,Research,fact,"Protectyr lists M365 assessment at USD 3500",3500 USD,UNVERIFIED,https://clutch.co/profile/protectyr-security,no
+2026-11-30T08:07:00Z,Research,fact,"Cyber Centre baseline controls for SMBs, 13 categories",,VERIFIED,https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations,no
+2026-11-30T08:08:00Z,Research,fact,"GST/HST small supplier threshold",30000 CAD over 4 quarters,VERIFIED,https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge,no
+2026-11-30T08:08:00Z,Research,fact,"Ontario sole proprietorship name registration fee",60 CAD,VERIFIED,https://ontario.ca/page/cost-time-required-to-register-change-search-for-business-name-corporation-not-for-profit,P1
+2026-11-30T08:08:00Z,Research,fact,"Crypto.com Canada (Foris DAX) restricted dealer registration",2025-05-08,VERIFIED,https://www.osc.ca/en/industry/registration-and-compliance/registered-crypto-asset-trading-platforms,no
+2026-11-30T08:08:00Z,Research,fact,"Crypto.com entry-tier spot taker fee used for paper costs (conservative)",0.50% per side,UNVERIFIED (conflicting sources),https://crypto.com/exchange-pro/en-CA/document/fees-limits,no
+2026-11-30T08:10:00Z,Offer,decision,"Offer 1 Email Spoofing Lockdown",495 CAD,ASSUMPTION (price),02_offers.md,listing needs SIR
+2026-11-30T08:10:00Z,Offer,decision,"Offer 2 Cyber Baseline Review",1450 CAD,ASSUMPTION (price),02_offers.md,counsel + SIR
+2026-11-30T08:10:00Z,Offer,decision,"Digital product DMARC in 30 Days playbook",29 CAD,ASSUMPTION (price),02_offers.md,listing needs SIR
+2026-11-30T08:10:00Z,Offer,decision,"AI automation and architecture consulting deferred: no verifiable proof on file",,ASSUMPTION,02_offers.md,no
+2026-11-30T08:12:00Z,Research,leads,"50 Halton leads compiled from own-site search results; DMARC UNKNOWN",50,VERIFIED,leads/leads.csv,no
+2026-11-30T08:15:00Z,Trading Analyst,data,"Pulled 50 x 4h candles each for BTC_USD and ETH_USD from Crypto.com market data",50 bars,VERIFIED,trading/data/,no
+2026-11-30T08:17:14Z,Trading Analyst,scan,"BTC_USD no signal: close 59640.39 below 40-bar SMA 60006.25",,VERIFIED,trading/scan_log.csv,no
+2026-11-30T08:17:14Z,Trading Analyst,scan,"ETH_USD no signal: close 1662.65 below 40-bar SMA 1675.36",,VERIFIED,trading/scan_log.csv,no
+2026-11-30T08:20:00Z,Finance/Risk,finding,"Costs are about 25-27% of each trade's risk; breakeven win rate about 45-46%",,VERIFIED (computed),trading/STRATEGY.md,no
+2026-11-30T08:25:00Z,Compliance,control,"mail_auth.py refuses to run when control lookup fails, so false NO_DMARC findings cannot reach outreach",,VERIFIED (tested),tools/mail_auth.py,no
+2026-11-30T08:30:00Z,Chief of Staff,proposal,"P1 sending identity; P2 DMARC run; P3 first 10 contacts",,PENDING,03_report_day0.md,yes
