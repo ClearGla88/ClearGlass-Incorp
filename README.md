@@ -15,7 +15,7 @@ This private repository now holds a rebuild of `ClearGla88/ClearGlass-Inc.`, the
 
 ### What runs
 
-`python3 -m pytest -q` on 2026-12-01: 984 passed, 2 skipped, 75 xfailed. That run includes `agent_office/tests`, now in pytest's `testpaths`. Baseline CI's other gates also pass locally: repository hygiene, `ruff check --select E9,F .`, compiling every tracked Python file, `tools/validate_seo.py`, zizmor 1.32.0 over `.github/workflows/`, the Sentinel Workspace Node tests (31) and both smoke runs. The Rust, Next.js and per-package workflows were not run locally; their files are unchanged from `ClearGla88/ClearGlass-Inc.`.
+`python3 -m pytest -q` on 2026-12-01, in a clean environment with only `requirements.txt` installed, as CI runs it: 983 passed, 3 skipped, 75 xfailed. That run includes `agent_office/tests`, now in pytest's `testpaths`. One of the skips is the restoration guard for `tests/test_generate_favicons.py`, which cannot load that module without Pillow. Baseline CI's other gates also pass locally: repository hygiene, `ruff check --select E9,F .`, compiling every tracked Python file, `tools/validate_seo.py`, zizmor 1.32.0 over `.github/workflows/`, the Sentinel Workspace Node tests (31) and both smoke runs. The Rust, Next.js and per-package workflows were not run locally; their files are unchanged from `ClearGla88/ClearGlass-Inc.`.
 
 ### What is still missing
 
