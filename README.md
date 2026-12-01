@@ -19,7 +19,7 @@ Checked 2026-11-21: www.clearglassinc.com is **not** built from this tree. The l
 | Component | Files | Verified by |
 |---|---|---|
 | Content agent (governed 50/30/20 drafts) | `content_agent.py`, `content_seed.example.json` | `tests/test_content_agent.py`, CI smoke run |
-| Agent-army orchestrator | `orchestrator.py`, `config.json` | Baseline CI smoke run and `tests/test_agent_army.py`; `.github/workflows/agent-army.yml` also checks that a combined engineering-and-revenue request selects `staff_engineer` and `revenue_operator` |
+| Agent-army orchestrator | `agent_army/orchestrator.py`, `agent_army/config.json` | Baseline CI smoke run and `tests/test_agent_army.py`; `.github/workflows/agent-army.yml` also checks that a combined engineering-and-revenue request selects `staff_engineer` and `revenue_operator` |
 | Auto-heal controller | `auto_heal.py`, `error-patterns.json`, `healing-strategies.json` | `tests/test_auto_heal.py`. It expects its state in `.github/auto-heal/` and exits with status 2, before any API call, when that directory is missing (as it is now). |
 | Agent crypto runtime (Rust, `age`) | `Cargo.toml`, `Cargo.lock`, `src/` | `cargo test --locked`; `.github/workflows/agent-army-crypto.yml` also builds the release binary and checks the CLI encrypt/decrypt round trip and tamper rejection |
 | Repository hygiene gate | `tools/repo_hygiene.py`, `tools/repo_hygiene_baseline.json`, `tools/public_documents.json` (office documents allowed in the repo) | `tests/test_repo_hygiene.py`, CI |

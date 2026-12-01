@@ -1,21 +1,18 @@
 name: Agent Army Validation
 
-# The agent-army orchestrator lives at the repository root in this tree:
-# orchestrator.py and config.json. This workflow was written for an
-# agent_army/ package layout, which does not exist here.
+# The agent-army orchestrator lives in agent_army/ (orchestrator.py and
+# config.json), the package layout this workflow was written for.
 on:
   pull_request:
     branches: ["main"]
     paths:
-      - "orchestrator.py"
-      - "config.json"
+      - "agent_army/**"
       - "tests/test_agent_army.py"
       - ".github/workflows/agent-army.yml"
   push:
     branches: ["main"]
     paths:
-      - "orchestrator.py"
-      - "config.json"
+      - "agent_army/**"
       - "tests/test_agent_army.py"
       - ".github/workflows/agent-army.yml"
   workflow_dispatch:
@@ -48,7 +45,7 @@ jobs:
 
       - name: Generate governed sample plan
         run: |
-          python orchestrator.py \
+          python agent_army/orchestrator.py \
             --request "Build and test a secure service, then prepare a compliant revenue campaign" \
             --format json \
             --output /tmp/agent-army-plan.json
