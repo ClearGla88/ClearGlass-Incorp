@@ -1,0 +1,440 @@
+{
+  "about": [
+    "Tests from the original ClearGlass Inc. monorepo that cannot pass in this tree yet.",
+    "awaiting_source: modules pytest skips at collection because code or files they import are not in this repository.",
+    "known_failures: tests that run but are marked xfail(strict=True) with the reason they fail here.",
+    "tests/test_restoration_manifest.py fails as soon as an entry starts working, so restored tests are switched back on."
+  ],
+  "awaiting_source": {
+    "test_access_control_audit.py": [
+      "from scripts import access_control_audit as aca"
+    ],
+    "test_agent_os.py": [
+      "from agent_os.governance import ALWAYS_ESCALATE, RiskTier, score_action",
+      "from agent_os.orchestrator import DECISION_FRAMEWORK, EXECUTION_LOOP, OUTPUT_FIELDS, AgentOS, ProposedAction",
+      "from agent_os.planning import CycleError, Task, critical_path_minutes, plan_waves",
+      "from agent_os.roster import ROSTER",
+      "from agent_os.self_check import audit_selfcheck, governance_selfcheck, main, structural_selfcheck"
+    ],
+    "test_agent_os_advanced.py": [
+      "from agent_os.audit import GENESIS, AuditLedger",
+      "from agent_os.executive import Strategy, choose, priority_queue, rank_strategies",
+      "from agent_os.intelligence import Claim, aggregate_confidence, cross_reference",
+      "from agent_os.learning import LearningLog",
+      "from agent_os.memory import MemoryStore",
+      "from agent_os.recovery import classify, plan_recovery"
+    ],
+    "test_agent_os_operator.py": [
+      "from agent_os.operator import CAPABILITIES, Capability, Operator"
+    ],
+    "test_agent_os_state_machine.py": [
+      "from agent_os.state_machine import IncidentState, IncidentStateMachine"
+    ],
+    "test_agent_permissions.py": [
+      "from agents import permissions as perms"
+    ],
+    "test_alert_dispatcher_bot.py": [
+      "from bots.alert_dispatcher_bot import CONSECUTIVE_FAILURE_THRESHOLD, Alert, _check_orchestrator, _check_run_log, _check_site_health, _create_github_issue, run"
+    ],
+    "test_artemis_daily_priority_bot.py": [
+      "from bots import artemis_daily_priority_bot"
+    ],
+    "test_artemis_fawl_revenue.py": [
+      "from agents.artemis_fawl_revenue import Gate, Opportunity, rank"
+    ],
+    "test_artemis_growth_bot.py": [
+      "from bots import artemis_growth_bot"
+    ],
+    "test_artemis_intelligence_platform.py": [
+      "from artemis.intelligence import AccessContext, AgentAction, ApprovalGate, Alert, FeedbackEvent, ImmutableAuditLog, ModelRouter, OntologyEntity, PromotionController, ReleaseCandidate, SelfImprovementEngine, compile_feedback_to_eval, WorkflowState",
+      "from artemis.intelligence.platform import InMemoryOntologyStore, PolicyEngine, TriageAgent"
+    ],
+    "test_artemis_ip_guardian_bot.py": [
+      "from bots import artemis_ip_guardian_bot as bot"
+    ],
+    "test_artemis_provenance_bot.py": [
+      "from bots import artemis_provenance_bot as bot"
+    ],
+    "test_artemis_reference_platform.py": [
+      "file platform/artemis_reference/self_evolving_platform.py"
+    ],
+    "test_artemis_self_improvement_engine.py": [
+      "from tools.artemis_self_improvement_engine import ApprovalDecision, ApprovalState, ArtemisImprovementEngine, ChangeProposal, EvalResult, FeedbackSignal, GovernedProposalLifecycle, ProposalType, SignalType"
+    ],
+    "test_artemis_social_growth_policy.py": [
+      "from agents.artemis_social_growth.policy import Action, Approval, authorize, canonical_artifact_hash"
+    ],
+    "test_audit_github_actions.py": [
+      "from scripts.audit_github_actions import GitHubLoader, ROOT, Result, audit, json_inventory, load"
+    ],
+    "test_authority_network.py": [
+      "from tools import authority_network_ci as authority"
+    ],
+    "test_bot_runner.py": [
+      "from scripts.bot_runner import BOT_REGISTRY, build_matrix, run_bot"
+    ],
+    "test_build_pages.py": [
+      "from tools.build_pages import ROOT, AEGIS_SCRIPT, AEGIS_STYLESHEET, CSP_POLICY, DENIED_TOP_LEVEL, FX_SCRIPT, FX_STYLESHEET, PUBLIC_DATA_FEEDS, PUBLIC_DENIED_FILE_EXCEPTIONS, PUBLIC_DENIED_TREE_EXCEPTIONS, PUBLIC_MARKDOWN, SECURITY_STACK_STYLESHEET, _harden_html, build, public_relative_paths"
+    ],
+    "test_burlington_exposure.py": [
+      "from tools.burlington_exposure import ContractError, load_json, priority_score, validate_all, validate_baseline, validate_grid, validate_priority"
+    ],
+    "test_burlington_exposure_automation.py": [
+      "from bots.burlington_exposure_automation import build_report, run_agents, validate_snapshot"
+    ],
+    "test_burlington_growth_engine.py": [
+      "from bots.burlington_growth_engine import Approval, LeadRecord, append_audit_event, guard_agent_loop, prevent_duplicate_leads, require_approval, rollback_campaign, sanitize_untrusted_webpage, score_lead, suppression_allows_contact, validate_campaign, validate_claims, verify_audit_chain"
+    ],
+    "test_cashpulse_revenue_bot.py": [
+      "from bots.cashpulse_revenue_bot import A_TIER_THRESHOLD, AuditEntry, Charge, DUNNING_SCHEDULE, Invoice, Lead, Meeting, booking_cadence, build_dunning_plan, d, detect_expense_leakage, kpi_snapshot, make_audit_entry, next_dunning_action, score_lead"
+    ],
+    "test_cert_bot.py": [
+      "from scripts.cert_bot import CertResult, annotate, days_until, evaluate_host, parse_hosts, parse_not_after, run"
+    ],
+    "test_check_pypi_quota.py": [
+      "from scripts import check_pypi_quota"
+    ],
+    "test_clear_glass_artemis_system.py": [
+      "from artemis_platform.clear_glass_artemis_system import ApprovalGate, ArtemisArchitecture, ArtemisAgentMesh, IntelEvent, LineageRef, MissionContext, OntologyEntity, OperatorFeedback, PolicyEngine, Principal, SelfImprovementEngine, ToolExecutionBroker, run_cinematic_scenario"
+    ],
+    "test_content_collector_bot.py": [
+      "from bots.content_collector_bot import CollectionReport, PageRecord, _PageExtractor, _normalize, collect_page, discover_pages, run"
+    ],
+    "test_content_engine.py": [
+      "from bots.content_engine import CONTENT, PILLARS, PLATFORM_LIMITS, URLS, build_bundle, choose_pillar, choose_variant, render_summary_markdown, write_outputs, _resolve_urls"
+    ],
+    "test_content_validator.py": [
+      "from bots.content_engine import build_bundle",
+      "from bots.content_validator import validate_bundle, validate_platform"
+    ],
+    "test_control_surface_feeds.py": [
+      "from scripts.control_surface_feeds import FEED_DEFS, SCHEMA_PATH, collect_offline, main, shape_activity, shape_alerts, shape_health, shape_metrics, shape_runs, status_for"
+    ],
+    "test_corporate_identity.py": [
+      "file tools/corporate_identity.py"
+    ],
+    "test_cpa_partner_outreach_bot.py": [
+      "from bots import cpa_partner_outreach_bot as bot"
+    ],
+    "test_defender_alerting.py": [
+      "from bots.defender import alerting",
+      "from bots.defender.engine import DefenderReport, Finding"
+    ],
+    "test_defender_engine.py": [
+      "from bots.defender.engine import Finding, _action_ref, _redact, _uses_pull_request_target, build_report, correlate, scan_commands, scan_dependencies, scan_secrets, scan_workflows",
+      "from bots.defender.policy import load_policy"
+    ],
+    "test_defender_policy.py": [
+      "from bots.defender.engine import Finding",
+      "from bots.defender.policy import DEFAULT_POLICY_PATH, is_allowlisted, load_policy, max_severity, rank, response_actions, response_plan, severity_counts, should_fail_build, should_open_issue"
+    ],
+    "test_defender_quarantine.py": [
+      "from bots.defender import quarantine",
+      "from bots.defender.engine import DefenderReport, Finding"
+    ],
+    "test_deployment_workflow_containment.py": [
+      "from scripts.audit_github_actions import ROOT, GitHubLoader"
+    ],
+    "test_design_system.py": [
+      "file tools/design_system.py"
+    ],
+    "test_dispatch_all_workflows.py": [
+      "from scripts.dispatch_all_workflows import discover_dispatchable"
+    ],
+    "test_dominate_engine.py": [
+      "from bots.dominate_engine import CapitalStack, DominateError, Market, Opportunity, dominate_day, offer_stage, rank_opportunities, select_market"
+    ],
+    "test_edge_observation_analysis.py": [
+      "file infra/edge/scripts/analyze_security_events.py"
+    ],
+    "test_edge_security_policy.py": [
+      "file infra/edge/scripts/validate_policy.py"
+    ],
+    "test_electrical_safety_workflow.py": [
+      "from artemis_platform.self_evolving_platform import ElectricalFinding, build_electrical_work_order, classify_electrical_finding"
+    ],
+    "test_email_dns_verifier.py": [
+      "from operations.email.verify_email_dns import evaluate, unquote_txt"
+    ],
+    "test_environmental_cyber_risk.py": [
+      "from artemis_platform.self_evolving_platform import EnvironmentalCyberRiskSignal, environmental_cyber_risk_assessment"
+    ],
+    "test_four_d_dominance.py": [
+      "from four_d_dominance import Memory, ModelRouter, ModelTier, Orchestrator, RiskLevel, score_action",
+      "from four_d_dominance.pipeline import DOMAIN_ORDER, load_config, run"
+    ],
+    "test_future_buttons.py": [
+      "from bots.site_health_bot import IGNORED_HTML_DIRS"
+    ],
+    "test_generate_favicons.py": [
+      "from tools.generate_favicons import MIN_EDGE, PNG_TARGETS, circle_mask, render, square_crop"
+    ],
+    "test_guardian_artemis_sales_bot.py": [
+      "from bots import guardian_artemis_sales_bot as bot"
+    ],
+    "test_holographic_branding.py": [
+      "from bots.site_health_bot import IGNORED_HTML_DIRS"
+    ],
+    "test_indexnow_submit.py": [
+      "file tools/indexnow_submit.py"
+    ],
+    "test_internal_links.py": [
+      "file tools/internal_links.py"
+    ],
+    "test_lead_draft_bot.py": [
+      "from bots import lead_draft_bot as bot",
+      "from bots.lead_draft_bot import build_draft, pick_template, render, run"
+    ],
+    "test_live_sitemap_crawl.py": [
+      "from scripts import live_sitemap_crawl as crawler"
+    ],
+    "test_local_growth_planner.py": [
+      "from marketing.local_growth_planner import Intent, KeywordSignal, LocalGrowthPlanner, ReviewState, WeeklyMetrics"
+    ],
+    "test_market_intelligence_lane.py": [
+      "file scripts/market_intelligence_lane.py"
+    ],
+    "test_marketing_bot.py": [
+      "from bots import marketing_bot"
+    ],
+    "test_marketing_os_v2.py": [
+      "from scripts import marketing_os_v2 as engine"
+    ],
+    "test_master_orchestrator.py": [
+      "from bots.master_orchestrator import DEPENDENCY_GRAPH, _topo_sort"
+    ],
+    "test_minerals_intelligence.py": [
+      "from scripts import minerals_data_sync"
+    ],
+    "test_minerals_pipeline.py": [
+      "from scripts.minerals_pipeline import ValidationError, atomic_publish, mark_degraded, validate_snapshot"
+    ],
+    "test_mlops_deploy_agent.py": [
+      "from bots.mlops_deploy_agent import DeployPlan, InMemoryCI, InMemoryRegistry, InMemoryRuntime, InMemorySecrets, ModelRef, Policy, PolicyEngine, PolicyViolation, StageFailure, Supervisor, Target"
+    ],
+    "test_opal_security.py": [
+      "file products/opal-koboi/opal_security.py"
+    ],
+    "test_operations_finance_bot.py": [
+      "from bots import operations_finance_bot",
+      "from bots.operations_finance_bot import ModelInputs, calculate_outputs, d, money, pct"
+    ],
+    "test_page_structural_integrity.py": [
+      "file tools/internal_links.py"
+    ],
+    "test_patch_deploy_risk.py": [
+      "from scripts.patch_deploy.risk_score import AUTONOMOUS_CONFIDENCE, Change, RepoInventory, change_id, classify, confidence_gate, risk_score"
+    ],
+    "test_percival_v10_recovery.py": [
+      "from percival_v9 import AuditLedger, Capability, ExecutionGraph, PlanNode, PolicyGovernor, RetryPolicy, SignedApproval, TraceContext",
+      "from percival_v9.internal.audit import FailingLedger",
+      "from percival_v9.internal.graph.plan import NodeStatus",
+      "from percival_v9.internal.policy.engine import Risk"
+    ],
+    "test_percival_v9_deploy.py": [
+      "from percival_v9.deploy.temporal.worker import ActionRequest, governed_action, temporal_available"
+    ],
+    "test_percival_v9_policy.py": [
+      "from percival_v9 import AuditLedger, Capability, EscalationError, PolicyGovernor, WorkflowRun, WorkflowState",
+      "from percival_v9.internal.audit import FailingLedger",
+      "from percival_v9.internal.policy.engine import Risk"
+    ],
+    "test_percival_v9_service.py": [
+      "from percival_v9.cmd.governor import AUTHZ_PATH, DEFAULT_POLICIES, load_governor, make_server, self_check"
+    ],
+    "test_platform_registry.py": [
+      "from tools.validate_platform_registry import EXPECTED_DOMAINS, REGISTRY_PATH, load_registry, main, validate"
+    ],
+    "test_post_quantum_security_advisor.py": [
+      "from artemis_platform.self_evolving_platform import CryptographicAsset, advise_post_quantum_migration, post_quantum_readiness_score"
+    ],
+    "test_priority_matrix_bot.py": [
+      "from bots import priority_matrix_bot"
+    ],
+    "test_public_artifact_security.py": [
+      "from tools.build_pages import build"
+    ],
+    "test_quantum_neural_glass.py": [
+      "from quantum_neural_glass.control_plane import ActionKind, Approval, AppendOnlyAuditLog, ControlDecision, GlassCommand, GlassControlPlane, ImprovementCandidate, OperationalContext"
+    ],
+    "test_release_notes_bot.py": [
+      "from bots.release_notes_bot import COMMIT_TYPE_LABELS, SECTION_ORDER, CommitEntry, ReleaseNotes, _parse_commits, run"
+    ],
+    "test_repo_audit.py": [
+      "from scripts.repo_audit import CSV_FIELDS, audit_node_deps, audit_python_deps, bot_status, build_row, main, rows_to_csv, score_repo, summarize, workflow_health"
+    ],
+    "test_repo_task_audit_bot.py": [
+      "from bots import repo_task_audit_bot"
+    ],
+    "test_rfed_audit_bot.py": [
+      "from bots.rfed_audit_bot import ALWAYS_ESCALATE, GENESIS_HASH, NEVER_AUTOMATE, Evidence, Fact, Request, RfedLedger, RiskTier, Route, accountability_summary, approve, assess, build_record, canonical_json, digest, looks_like_injection, main, redact, render_summary, self_check"
+    ],
+    "test_rfed_hash_parity.py": [
+      "from bots.rfed_audit_bot import ACTION_RISK, ALWAYS_ESCALATE, NEVER_AUTOMATE",
+      "from bots.rfed_audit_bot import Evidence, Fact, Request, build_record, canonical_json",
+      "from bots.rfed_audit_bot import POLICY_VERSION"
+    ],
+    "test_sats_risk_engine.py": [
+      "from tools.sats_risk_engine import DEFAULT_NETWORK, SCENARIOS, SCHEMA_VERSION, build_twin_state, network_risk, propose_actions, simulate_storm"
+    ],
+    "test_security_release_manifest.py": [
+      "from tools.security_release_manifest import DEFAULT_OUTPUT, IMPORTANT_FILES, build_manifest, digest, serialize"
+    ],
+    "test_self_evolving_engine.py": [
+      "from bots import self_evolving_engine as se"
+    ],
+    "test_seo_audit.py": [
+      "file tools/seo_audit.py"
+    ],
+    "test_seo_optimizer_bot.py": [
+      "from bots.seo_optimizer_bot import SEOReport, _audit_file, _extract_meta_content, run"
+    ],
+    "test_site_health_bot.py": [
+      "from bots.site_health_bot import IGNORED_HTML_DIRS, LOGO_EXEMPT, PAGES_TO_CHECK, REQUIRED_ROOT_FILES, PageHealth, _check_local_files, _check_page, _page_has_logo"
+    ],
+    "test_site_reliability_audit.py": [
+      "from scripts import site_reliability_audit as audit"
+    ],
+    "test_smb_cyber_trust_kit_bot.py": [
+      "from bots.smb_cyber_trust_kit_bot import DEFAULT_RISK_REGISTER, INCIDENT_PHASES, INCIDENT_SCRIPTS, JARGON_GLOSSARY, POLICIES, RISK_BANDS, band_for_score, build_heat_map, build_kit, incident_script, kit_payload, rank_risks, render_markdown, render_policy, score_risk"
+    ],
+    "test_stegoforge_self_improving_system.py": [
+      "from scripts.stegoforge_self_improving_system import Event, Principal, Stage, StegoForgeSystem"
+    ],
+    "test_store_smoke_bot.py": [
+      "from bots.store_smoke_bot import REQUIRED_CONFIG_MAPS, STRIPE_LINK_RE, check_checkout_links, check_pricing, check_storefront, extract_card_skus, extract_checkout_links, extract_map_keys, live_checkout_skus, run"
+    ],
+    "test_store_sync.py": [
+      "from scripts import store_sync",
+      "from scripts.store_sync import ROOT, StoreSyncError, _parse_amount_cents, _strip_tags, build_catalog, content_hash, render_document"
+    ],
+    "test_strategic_resilience.py": [
+      "from artemis.strategic_resilience import ApprovalWorkflow, AuditLedger, BearCase, LifecycleStage, RecommendationState, ResilienceEngine, Signal, SignalType, Source"
+    ],
+    "test_strategic_viral_engine.py": [
+      "from marketing.content_engine.strategic_viral_engine import Concept, asset_pack, dashboard"
+    ],
+    "test_stripe_account_preflight.py": [
+      "from tools import stripe_account_preflight as preflight"
+    ],
+    "test_system_2040_dominance_protection.py": [
+      "from artemis_platform.self_evolving_platform import EnvironmentalCyberRiskSignal",
+      "from artemis_platform.system_2040_dominance_protection import ActionGate, GovernedAccessBroker, GovernedDominancePushEngine, MissionPrincipal, System2040AutomationLoop, System2040ProtectionEngine"
+    ],
+    "test_tab_icons.py": [
+      "from tools.tab_icons import SEAL, TAGS, apply, head_span, iter_pages, mask_inert, missing_tags, plan"
+    ],
+    "test_validate_production_deploy.py": [
+      "from scripts.validate_production_deploy import validate_configuration"
+    ],
+    "test_wealth_ladder_bot.py": [
+      "from bots import wealth_ladder_bot as wl"
+    ],
+    "test_xenolith_core.py": [
+      "from xenolith.bus import BusError",
+      "from xenolith.bus import Event, EventBus",
+      "from xenolith.constants import Domain, RiskTier, canonical",
+      "from xenolith.identity import IdentityAuthority, IdentityError",
+      "from xenolith.memory import MemoryAccessError, MemoryFabric",
+      "from xenolith.registry import AgentRegistry, AgentStatus, RegistryError",
+      "from xenolith.telemetry import AnomalyDetector, AuditLedger, MetricSink",
+      "from xenolith.telemetry import LedgerTampering"
+    ],
+    "test_xenolith_governance.py": [
+      "from xenolith.cli import main",
+      "from xenolith.constants import Domain, PolicyViolation, RiskTier",
+      "from xenolith.constants import LatticeError",
+      "from xenolith.lattice import Lattice",
+      "from xenolith.policy import ActionRule, Decision, PolicyEngine, ProposedAction, sanitize, sanitize_payload",
+      "from xenolith.registry import AgentRegistry",
+      "from xenolith.registry import RegistryError"
+    ],
+    "test_xenolith_intelligence.py": [
+      "from xenolith.constants import Domain",
+      "from xenolith.constellation import CONSTELLATION, build",
+      "from xenolith.executive import ExecutiveCore, ExecutiveError, MissionState, TaskSpec",
+      "from xenolith.fusion import Connector, FusionEngine, Observation, extract_indicators",
+      "from xenolith.fusion import FusionError",
+      "from xenolith.graph import GraphError, KnowledgeGraph",
+      "from xenolith.policy import PolicyEngine",
+      "from xenolith.registry import AgentRegistry"
+    ]
+  },
+  "known_failures": {
+    "tests/test_analytics_wiring.py::test_funnel_pages_carry_the_universal_loader": "missing: offers/security-quick-audit.html",
+    "tests/test_analytics_wiring.py::test_quick_audit_form_has_attribution_pipeline": "missing: offers/security-quick-audit.html",
+    "tests/test_artemis_neon_interface.py::test_artemis_blueprint_loads_neon_progressive_enhancement": "missing: blog/clearglassinc-artemis-palantir-self-evolving-ai-intelligence-platform.html",
+    "tests/test_artemis_neon_interface.py::test_governed_mission_simulator_is_responsive_and_motion_safe": "missing: blog/artemis-neon.css",
+    "tests/test_artemis_neon_interface.py::test_governed_mission_simulator_preserves_human_boundary": "missing: blog/clearglassinc-artemis-palantir-self-evolving-ai-intelligence-platform.html",
+    "tests/test_artemis_neon_interface.py::test_neon_motion_and_interaction_remain_accessible": "missing: blog/artemis-neon.css",
+    "tests/test_auto_store_workflow.py::test_auto_store_gate_runs_only_release_relevant_root_tests": "inactive workflow: auto-store.yml sits at the repository root, not in .github/workflows/; moving it there needs owner review",
+    "tests/test_ci_dependency_constraints.py::test_function_agent_ci_uses_reviewed_test_tool_constraints": "inactive workflow: function-agent-ci.yml sits at the repository root, not in .github/workflows/; moving it there needs owner review",
+    "tests/test_ci_dependency_constraints.py::test_python_ci_uses_reviewed_test_tool_constraints": "inactive workflow: ci.yml sits at the repository root, not in .github/workflows/; moving it there needs owner review",
+    "tests/test_editorial_visuals.py::test_all_editorial_assets_exist_and_are_web_optimized": "missing: assets/images/editorial/",
+    "tests/test_homepage_cinematic_motion.py::test_cinematic_motion_remains_accessibility_and_power_aware": "changed: assets/js/cinematic-motion.js, assets/css/cinematic-motion.css and assets/js/future-buttons.js here are the Neon Glass System versions added on 2026-11-07 (1f0534f), not the files this test was written for",
+    "tests/test_homepage_cinematic_motion.py::test_cinematic_runtime_avoids_user_agent_and_device_memory_classification": "changed: assets/js/cinematic-motion.js, assets/css/cinematic-motion.css and assets/js/future-buttons.js here are the Neon Glass System versions added on 2026-11-07 (1f0534f), not the files this test was written for",
+    "tests/test_homepage_cinematic_motion.py::test_cinematic_runtime_has_visible_motion_control_and_bounded_frame_rate": "changed: assets/js/cinematic-motion.js, assets/css/cinematic-motion.css and assets/js/future-buttons.js here are the Neon Glass System versions added on 2026-11-07 (1f0534f), not the files this test was written for",
+    "tests/test_homepage_cinematic_motion.py::test_cinematic_runtime_pauses_and_cleans_up_resources": "changed: assets/js/cinematic-motion.js, assets/css/cinematic-motion.css and assets/js/future-buttons.js here are the Neon Glass System versions added on 2026-11-07 (1f0534f), not the files this test was written for",
+    "tests/test_homepage_cinematic_motion.py::test_cinematic_runtime_reapplies_motion_level_after_capability_changes": "changed: assets/js/cinematic-motion.js, assets/css/cinematic-motion.css and assets/js/future-buttons.js here are the Neon Glass System versions added on 2026-11-07 (1f0534f), not the files this test was written for",
+    "tests/test_homepage_cinematic_motion.py::test_future_buttons_loader_targets_existing_cinematic_assets": "changed: assets/js/cinematic-motion.js, assets/css/cinematic-motion.css and assets/js/future-buttons.js here are the Neon Glass System versions added on 2026-11-07 (1f0534f), not the files this test was written for",
+    "tests/test_homepage_cinematic_motion.py::test_homepage_keeps_existing_future_buttons_entrypoint": "changed: index.html is generated by website/build.py since 2026-11-16; this test checks the earlier homepage",
+    "tests/test_homepage_cinematic_motion.py::test_neon_layer_uses_named_restrained_motion_primitives": "changed: assets/js/cinematic-motion.js, assets/css/cinematic-motion.css and assets/js/future-buttons.js here are the Neon Glass System versions added on 2026-11-07 (1f0534f), not the files this test was written for",
+    "tests/test_homepage_integrity.py::test_subscription_request_fails_closed": "changed: index.html is generated by website/build.py since 2026-11-16; this test checks the earlier homepage",
+    "tests/test_homepage_neon_practical.py::test_core_pulse_does_not_animate_blur_radius": "missing: assets/css/neon-practical.css",
+    "tests/test_homepage_neon_practical.py::test_neon_has_density_and_dynamic_range_tuning": "missing: assets/css/neon-practical.css",
+    "tests/test_homepage_neon_practical.py::test_neon_pulse_is_smooth_and_reduced_motion_safe": "missing: assets/css/neon-practical.css",
+    "tests/test_homepage_neon_practical.py::test_neon_rig_keeps_physical_detail_layers": "changed: index.html is generated by website/build.py since 2026-11-16; this test checks the earlier homepage",
+    "tests/test_homepage_neon_practical.py::test_physical_tube_edge_remains_unblurred": "missing: assets/css/neon-practical.css",
+    "tests/test_minerals_platform.py::test_demo_dataset_is_unambiguously_synthetic": "missing: data/minerals/platform/demo.json",
+    "tests/test_minerals_platform.py::test_platform_defaults_to_verified_mode": "missing: data/minerals/platform/config.json",
+    "tests/test_minerals_platform.py::test_platform_static_assets_exist": "missing: docs/minerals-platform-architecture.md",
+    "tests/test_minerals_platform.py::test_product_catalog_and_nav_expose_platform": "missing: data/products.json",
+    "tests/test_pages_deployment_workflows.py::test_integrity_guard_has_no_pages_write_capability": "inactive workflow: site-integrity-and-deploy.yml sits at the repository root, not in .github/workflows/; moving it there needs owner review",
+    "tests/test_pages_deployment_workflows.py::test_pages_build_runs_integrity_gate_before_artifact_upload": "inactive workflow: pages.yml sits at the repository root, not in .github/workflows/; moving it there needs owner review",
+    "tests/test_pages_deployment_workflows.py::test_pages_workflow_is_the_only_pages_deployer": "changed: the active Pages workflow here is jekyll-gh-pages.yml; the original pages.yml sits at the repository root, inactive",
+    "tests/test_percival_v9_compose.py::test_dockerfile_is_stdlib_only_no_pip": "missing: percival_v9/deploy/docker-compose.yml",
+    "tests/test_percival_v9_compose.py::test_gateway_mounts_real_envoy_config_read_only": "missing: percival_v9/deploy/docker-compose.yml",
+    "tests/test_percival_v9_compose.py::test_gateway_waits_for_healthy_governor": "missing: percival_v9/deploy/docker-compose.yml",
+    "tests/test_percival_v9_compose.py::test_governor_has_healthcheck": "missing: percival_v9/deploy/docker-compose.yml",
+    "tests/test_percival_v9_compose.py::test_governor_not_published_to_host": "missing: percival_v9/deploy/docker-compose.yml",
+    "tests/test_percival_v9_compose.py::test_has_governor_and_gateway_services": "missing: percival_v9/deploy/docker-compose.yml",
+    "tests/test_percival_v9_gateway.py::test_config_is_well_formed": "missing: percival_v9/deploy/gateway/envoy.yaml",
+    "tests/test_percival_v9_gateway.py::test_ext_authz_targets_governor_and_fails_closed": "missing: percival_v9/deploy/gateway/envoy.yaml",
+    "tests/test_percival_v9_gateway.py::test_filter_order_authn_before_authz_before_router": "missing: percival_v9/deploy/gateway/envoy.yaml",
+    "tests/test_percival_v9_gateway.py::test_jwt_provider_and_rules": "missing: percival_v9/deploy/gateway/envoy.yaml",
+    "tests/test_percival_v9_gateway.py::test_rate_limit_present": "missing: percival_v9/deploy/gateway/envoy.yaml",
+    "tests/test_percival_v9_gateway.py::test_routes_to_orchestrator": "missing: percival_v9/deploy/gateway/envoy.yaml",
+    "tests/test_product_command_center.py::ProductCommandCenterTests::test_catalog_has_unique_required_identifiers": "missing: data/products.json",
+    "tests/test_product_command_center.py::ProductCommandCenterTests::test_every_internal_product_destination_exists": "missing: data/products.json",
+    "tests/test_product_command_center.py::ProductCommandCenterTests::test_page_loads_authoritative_catalog_and_command_script": "missing: data/products.json",
+    "tests/test_quick_audit_funnel.py::test_checkout_return_is_measured_but_never_claimed_as_purchase": "missing: offers/thank-you.html",
+    "tests/test_quick_audit_funnel.py::test_methodology_publishes_scoring_limits_and_primary_sources": "missing: offers/security-quick-audit-methodology.html",
+    "tests/test_quick_audit_funnel.py::test_offer_has_one_audience_price_and_checkout_destination": "missing: offers/security-quick-audit.html",
+    "tests/test_quick_audit_funnel.py::test_offer_is_authorization_gated_and_routes_a_crm_ready_lead": "missing: offers/security-quick-audit.html",
+    "tests/test_quick_audit_funnel.py::test_offer_structured_data_is_valid_json": "missing: offers/security-quick-audit.html",
+    "tests/test_quick_audit_funnel.py::test_sample_report_cannot_be_mistaken_for_customer_evidence": "missing: offers/security-quick-audit-sample-report.html",
+    "tests/test_quick_audit_funnel.py::test_search_console_verification_is_retained": "changed: index.html is generated by website/build.py since 2026-11-16; this test checks the earlier homepage",
+    "tests/test_security_control_stack.py::test_homepage_does_not_bypass_platform_fixed_control_gate": "changed: index.html is generated by website/build.py since 2026-11-16; this test checks the earlier homepage",
+    "tests/test_sentinel_homepage.py::test_homepage_loads_sentinel_assets_and_three_presentation_modes": "changed: index.html is generated by website/build.py since 2026-11-16; this test checks the earlier homepage",
+    "tests/test_sentinel_homepage.py::test_sentinel_discloses_limits_and_protects_sensitive_information": "changed: index.html is generated by website/build.py since 2026-11-16; this test checks the earlier homepage",
+    "tests/test_sentinel_homepage.py::test_sentinel_exposes_required_project_pathways": "changed: index.html is generated by website/build.py since 2026-11-16; this test checks the earlier homepage",
+    "tests/test_side_store_storefront.py::CatalogInvariantsTests::test_currency_is_cad": "missing: apps/autostore/storefront/data/catalog.json",
+    "tests/test_side_store_storefront.py::CatalogInvariantsTests::test_every_item_is_cheap_and_well_formed": "missing: apps/autostore/storefront/data/catalog.json",
+    "tests/test_side_store_storefront.py::CatalogInvariantsTests::test_has_at_least_50_skus": "missing: apps/autostore/storefront/data/catalog.json",
+    "tests/test_side_store_storefront.py::CatalogInvariantsTests::test_ids_and_skus_are_unique": "missing: apps/autostore/storefront/data/catalog.json",
+    "tests/test_side_store_storefront.py::PricingSmokeTest::test_node_pricing_suite_passes": "missing: apps/autostore/storefront/lib/store.test.mjs",
+    "tests/test_workflow_doctor.py::test_dump_yaml_preserves_on_key": "missing: scripts/workflow_doctor.py",
+    "tests/test_workflow_doctor.py::test_patch_action_versions_bumps_stable": "missing: scripts/workflow_doctor.py",
+    "tests/test_workflow_doctor.py::test_patch_action_versions_leaves_sha_pins_alone": "missing: scripts/workflow_doctor.py",
+    "tests/test_workflow_doctor.py::test_unpinned_external_actions_checks_composite_steps": "missing: scripts/workflow_doctor.py",
+    "tests/test_workspace_price_parity.py::test_advertised_monthly_rate_matches_the_plan_book[month-monthly]": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json",
+    "tests/test_workspace_price_parity.py::test_advertised_monthly_rate_matches_the_plan_book[year-annual]": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json",
+    "tests/test_workspace_price_parity.py::test_annual_billing_is_cheaper_than_monthly_for_every_tier": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json",
+    "tests/test_workspace_price_parity.py::test_both_sources_exist_and_parse": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json",
+    "tests/test_workspace_price_parity.py::test_charged_amount_is_the_advertised_rate_times_the_period": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json",
+    "tests/test_workspace_price_parity.py::test_every_page_tier_exists_in_the_plan_book": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json",
+    "tests/test_workspace_price_parity.py::test_prices_are_quoted_exclusive_of_tax_as_the_page_states": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json",
+    "tests/test_workspace_price_parity.py::test_seat_bounds_match_the_pages_input_constraints": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json",
+    "tests/test_workspace_price_parity.py::test_trial_length_matches_the_page_copy": "missing: clearglass-commerce/control-plane/app/data/workspace_plans.json"
+  }
+}

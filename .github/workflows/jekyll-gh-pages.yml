@@ -41,6 +41,12 @@ concurrency:
 jobs:
   verify:
     name: Pre-deploy checks
+    # Runs only in ClearGla88/ClearGlass-Inc., where this workflow was written.
+    # This private repository holds a rebuilt copy of that tree, CNAME
+    # (www.clearglassinc.com) included, and publishing a Pages site from it is
+    # an owner decision. build needs verify and deploy needs build, so the
+    # whole workflow is skipped here.
+    if: github.repository == 'ClearGla88/ClearGlass-Inc.'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
