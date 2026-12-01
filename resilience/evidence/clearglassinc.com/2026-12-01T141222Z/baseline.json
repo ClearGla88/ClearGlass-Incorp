@@ -1,0 +1,448 @@
+{
+  "captured_at": "2026-12-01T14:12:22+00:00",
+  "checks": [
+    {
+      "detail": "2 nameservers at 1 provider(s): cloudflare.com",
+      "evidence": [
+        "becky.ns.cloudflare.com",
+        "jarred.ns.cloudflare.com"
+      ],
+      "kind": "posture",
+      "name": "delegation",
+      "status": "warn"
+    },
+    {
+      "detail": "Signed and validating (DS at parent, AD flag set)",
+      "evidence": [
+        "2371 13 2 C9FCC01261AAB5D6F9F33BDEDA68D472029146FAB35B0242EFC2499710C871C0"
+      ],
+      "kind": "availability",
+      "name": "dnssec",
+      "status": "pass"
+    },
+    {
+      "detail": "4 A record(s)",
+      "evidence": [
+        "185.199.109.153",
+        "185.199.111.153",
+        "185.199.110.153",
+        "185.199.108.153"
+      ],
+      "kind": "availability",
+      "name": "apex-ipv4",
+      "status": "pass"
+    },
+    {
+      "detail": "Apex has no AAAA record (no IPv6)",
+      "evidence": [],
+      "kind": "posture",
+      "name": "apex-ipv6",
+      "status": "warn"
+    },
+    {
+      "detail": "www.clearglassinc.com resolves (4 A)",
+      "evidence": [
+        "clearglassinc.github.io.",
+        "185.199.108.153",
+        "185.199.111.153",
+        "185.199.109.153",
+        "185.199.110.153"
+      ],
+      "kind": "availability",
+      "name": "www-resolves",
+      "status": "pass"
+    },
+    {
+      "detail": "No MX record: mail to this domain falls back to the apex A record and is not delivered. Publish the mail provider's MX, or a null MX (RFC 7505) if the domain receives no mail",
+      "evidence": [],
+      "kind": "posture",
+      "name": "mx",
+      "status": "warn"
+    },
+    {
+      "detail": "v=spf1 include:spf.protection.outlook.com -all",
+      "evidence": [
+        "v=spf1 include:spf.protection.outlook.com -all"
+      ],
+      "kind": "posture",
+      "name": "spf",
+      "status": "pass"
+    },
+    {
+      "detail": "DMARC policy p=none: receivers are not told to reject mail that spoofs this domain",
+      "evidence": [
+        "v=DMARC1; p=none; rua=mailto:***@gmail.com"
+      ],
+      "kind": "posture",
+      "name": "dmarc",
+      "status": "warn"
+    },
+    {
+      "detail": "No DKIM key at selectors checked: google, selector1, selector2, default",
+      "evidence": [],
+      "kind": "posture",
+      "name": "dkim",
+      "status": "warn"
+    },
+    {
+      "detail": "No CAA record: any CA may issue certificates",
+      "evidence": [],
+      "kind": "posture",
+      "name": "caa",
+      "status": "warn"
+    },
+    {
+      "detail": "HTTP 200 in 0.377 s",
+      "evidence": [
+        {
+          "final_url": "https://www.clearglassinc.com/",
+          "seconds": 0.377,
+          "server": "GitHub.com"
+        }
+      ],
+      "kind": "availability",
+      "name": "homepage",
+      "status": "pass"
+    },
+    {
+      "detail": "Let's Encrypt certificate, 69 days left",
+      "evidence": [
+        {
+          "host": "www.clearglassinc.com",
+          "issuer": "Let's Encrypt",
+          "issuer_cn": "YR2",
+          "not_after": "2027-02-08T11:42:52+00:00",
+          "san": [
+            "clearglassinc.com",
+            "www.clearglassinc.com"
+          ]
+        }
+      ],
+      "kind": "availability",
+      "name": "certificate",
+      "status": "pass"
+    },
+    {
+      "detail": "Present",
+      "evidence": [],
+      "kind": "posture",
+      "name": "robots",
+      "status": "pass"
+    },
+    {
+      "detail": "176 URLs listed",
+      "evidence": [
+        176
+      ],
+      "kind": "posture",
+      "name": "sitemap",
+      "status": "pass"
+    },
+    {
+      "detail": "20 entries",
+      "evidence": [
+        20
+      ],
+      "kind": "posture",
+      "name": "feed",
+      "status": "pass"
+    },
+    {
+      "detail": "Expires in 241 days",
+      "evidence": [
+        "2027-07-30T23:59:59+00:00"
+      ],
+      "kind": "posture",
+      "name": "security-txt",
+      "status": "pass"
+    },
+    {
+      "detail": "Homepage declares a canonical URL",
+      "evidence": [],
+      "kind": "posture",
+      "name": "canonical-tag",
+      "status": "pass"
+    },
+    {
+      "detail": "Homepage has no <link rel=alternate> pointing at the feed",
+      "evidence": [],
+      "kind": "posture",
+      "name": "feed-autodiscovery",
+      "status": "warn"
+    }
+  ],
+  "dns": {
+    "_dmarc.clearglassinc.com TXT": {
+      "ad": true,
+      "answers": [
+        "v=DMARC1; p=none; rua=mailto:***@gmail.com"
+      ],
+      "status": 0,
+      "ttl": [
+        300
+      ]
+    },
+    "clearglassinc.com A": {
+      "ad": true,
+      "answers": [
+        "185.199.109.153",
+        "185.199.111.153",
+        "185.199.110.153",
+        "185.199.108.153"
+      ],
+      "status": 0,
+      "ttl": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    "clearglassinc.com AAAA": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "clearglassinc.com CAA": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "clearglassinc.com DNSKEY": {
+      "ad": true,
+      "answers": [
+        "257 3 13 mdsswUyr3DPW132mOi8V9xESWE8jTo0dxCjjnopKl+GqJxpVXckHAeF+KkxLbxILfDLUT0rAK9iUzy1L53eKGQ==",
+        "256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCWzJaOau8XNEZeqCYKD5ar0IRd8KqXXFJkqmVfRvMGPmM1x8fGAa2XhSA=="
+      ],
+      "status": 0,
+      "ttl": [
+        3600,
+        3600
+      ]
+    },
+    "clearglassinc.com DS": {
+      "ad": true,
+      "answers": [
+        "2371 13 2 C9FCC01261AAB5D6F9F33BDEDA68D472029146FAB35B0242EFC2499710C871C0"
+      ],
+      "status": 0,
+      "ttl": [
+        21600
+      ]
+    },
+    "clearglassinc.com HTTPS": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "clearglassinc.com MX": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "clearglassinc.com NS": {
+      "ad": true,
+      "answers": [
+        "jarred.ns.cloudflare.com.",
+        "becky.ns.cloudflare.com."
+      ],
+      "status": 0,
+      "ttl": [
+        21600,
+        21600
+      ]
+    },
+    "clearglassinc.com SOA": {
+      "ad": true,
+      "answers": [
+        "becky.ns.cloudflare.com. dns.cloudflare.com. 2420837149 10000 2400 604800 1800"
+      ],
+      "status": 0,
+      "ttl": [
+        1800
+      ]
+    },
+    "clearglassinc.com TXT": {
+      "ad": true,
+      "answers": [
+        "google-site-verification=GUuHYWsh-gefM_pmSuXtHtRrQXWTyOgq5ReFsvBN_RE",
+        "v=spf1 include:spf.protection.outlook.com -all"
+      ],
+      "status": 0,
+      "ttl": [
+        300,
+        300
+      ]
+    },
+    "default._domainkey.clearglassinc.com CNAME": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "default._domainkey.clearglassinc.com TXT": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "google._domainkey.clearglassinc.com CNAME": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "google._domainkey.clearglassinc.com TXT": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "selector1._domainkey.clearglassinc.com CNAME": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "selector1._domainkey.clearglassinc.com TXT": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "selector2._domainkey.clearglassinc.com CNAME": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "selector2._domainkey.clearglassinc.com TXT": {
+      "ad": true,
+      "answers": [],
+      "status": 0,
+      "ttl": []
+    },
+    "www.clearglassinc.com A": {
+      "ad": false,
+      "answers": [
+        "185.199.108.153",
+        "185.199.111.153",
+        "185.199.109.153",
+        "185.199.110.153"
+      ],
+      "status": 0,
+      "ttl": [
+        3600,
+        3600,
+        3600,
+        3600
+      ]
+    },
+    "www.clearglassinc.com AAAA": {
+      "ad": false,
+      "answers": [
+        "2606:50c0:8001::153",
+        "2606:50c0:8003::153",
+        "2606:50c0:8002::153",
+        "2606:50c0:8000::153"
+      ],
+      "status": 0,
+      "ttl": [
+        3600,
+        3600,
+        3600,
+        3600
+      ]
+    },
+    "www.clearglassinc.com CNAME": {
+      "ad": true,
+      "answers": [
+        "clearglassinc.github.io."
+      ],
+      "status": 0,
+      "ttl": [
+        300
+      ]
+    }
+  },
+  "domain": "clearglassinc.com",
+  "http": [
+    {
+      "bytes": 222178,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.clearglassinc.com/",
+      "seconds": 0.377,
+      "server": "GitHub.com",
+      "status": 200,
+      "url": "https://www.clearglassinc.com/"
+    },
+    {
+      "bytes": 829,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://www.clearglassinc.com/robots.txt",
+      "seconds": 0.177,
+      "server": "GitHub.com",
+      "status": 200,
+      "url": "https://www.clearglassinc.com/robots.txt"
+    },
+    {
+      "bytes": 22706,
+      "content_type": "application/xml",
+      "final_url": "https://www.clearglassinc.com/sitemap.xml",
+      "seconds": 0.265,
+      "server": "GitHub.com",
+      "status": 200,
+      "url": "https://www.clearglassinc.com/sitemap.xml"
+    },
+    {
+      "bytes": 11965,
+      "content_type": "application/xml",
+      "final_url": "https://www.clearglassinc.com/feed.xml",
+      "seconds": 0.425,
+      "server": "GitHub.com",
+      "status": 200,
+      "url": "https://www.clearglassinc.com/feed.xml"
+    },
+    {
+      "bytes": 381,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://www.clearglassinc.com/.well-known/security.txt",
+      "seconds": 0.197,
+      "server": "GitHub.com",
+      "status": 200,
+      "url": "https://www.clearglassinc.com/.well-known/security.txt"
+    }
+  ],
+  "resolver": "https://dns.google/resolve",
+  "summary": {
+    "availability_failures": [],
+    "availability_ok": true,
+    "posture_warnings": [
+      "delegation",
+      "apex-ipv6",
+      "mx",
+      "dmarc",
+      "dkim",
+      "caa",
+      "feed-autodiscovery"
+    ]
+  },
+  "tls": {
+    "host": "www.clearglassinc.com",
+    "issuer": "Let's Encrypt",
+    "issuer_cn": "YR2",
+    "not_after": "2027-02-08T11:42:52+00:00",
+    "san": [
+      "clearglassinc.com",
+      "www.clearglassinc.com"
+    ]
+  },
+  "tool": "clearglass-resilience-baseline",
+  "vantage": "claude-code-cloud-session (US data centre, via HTTPS proxy)",
+  "version": "1.0.0",
+  "www": "www.clearglassinc.com"
+}

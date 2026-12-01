@@ -1,0 +1,43 @@
+name: Resilience monitor
+
+# Hourly read-only baseline of clearglassinc.com. Fails only on availability
+# problems (DNS, DNSSEC, nameserver drift, homepage, certificate); posture
+# warnings are printed and kept in the evidence artifact.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resilience-monitor
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run baseline
+        run: >
+          python3 -I resilience/baseline.py
+          --domain clearglassinc.com
+          --expect-ns becky.ns.cloudflare.com
+          --expect-ns jarred.ns.cloudflare.com
+          --vantage "github-actions ubuntu-latest"
+          --out "$RUNNER_TEMP/evidence"
+
+      - name: Keep evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resilience-baseline-${{ github.run_id }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 90
+          if-no-files-found: warn
