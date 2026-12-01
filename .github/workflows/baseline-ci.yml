@@ -92,7 +92,7 @@ jobs:
           --output "$RUNNER_TEMP/content-brief.md"
           --json-output "$RUNNER_TEMP/content-brief.json"
       - name: Agent-army orchestrator smoke run
-        run: python orchestrator.py --request "Audit CI reliability" --format json > "$RUNNER_TEMP/plan.json"
+        run: python agent_army/orchestrator.py --request "Audit CI reliability" --format json > "$RUNNER_TEMP/plan.json"
 
   sentinel-workspace:
     name: Sentinel workspace core (Node)
