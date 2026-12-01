@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 _SPEC = importlib.util.spec_from_file_location(
-    "resilience_baseline", Path(__file__).resolve().parent / "resilience" / "baseline.py"
+    "resilience_baseline", Path(__file__).resolve().parents[1] / "resilience" / "baseline.py"
 )
 rb = importlib.util.module_from_spec(_SPEC)
 sys.modules[_SPEC.name] = rb  # dataclasses look the module up while the class is built
