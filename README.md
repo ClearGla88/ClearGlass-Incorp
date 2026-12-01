@@ -4,9 +4,52 @@
 
 ClearGlass Inc. is an Ontario-focused cybersecurity, AI-governance, OSINT, automation, and intelligence-platform company. This repository is the primary engineering and web platform for ClearGlassInc.com, including the public website, product surfaces, research systems, operational data, automation, and platform architecture.
 
+## Rebuild of the old repository (2026-12-01)
+
+This private repository now holds a rebuild of `ClearGla88/ClearGlass-Inc.`, the older repository, together with the original monorepo's test suite, which had been uploaded here on its own in November 2026.
+
+- **History kept.** `ClearGla88/ClearGlass-Inc.` was merged in at `9d31e45` (its `main` on 2026-12-01) as an unrelated history, so all 168 of its commits are in `git log`. That repository is unchanged and still public.
+- **Test suite back in place.** The original suite (134 modules, `conftest.py` and two Node contract helpers) is back in `tests/`, where its `conftest.py` expects to live. Both repositories had a `tests/test_agent_army.py`; the original version is kept, because the old repository's copy differed only in its import path. The old repository's `tests/test_artemis_legal_agent_mvp.py` held different tests and is now `tests/test_artemis_legal_agent_mvp_retry.py`.
+- **Original layout restored where the evidence shows it.** `orchestrator.py` and `config.json` are back in `agent_army/`: the original tests import `agent_army.orchestrator`, and the old repository's agent-army workflows say they were written for that layout.
+- **Nothing deploys from here.** `jekyll-gh-pages.yml` runs only in `ClearGla88/ClearGlass-Inc.`. The root `*.yml` workflows stay at the root and stay inactive.
+
+### What runs
+
+`python3 -m pytest -q` on 2026-12-01: 984 passed, 2 skipped, 75 xfailed. That run includes `agent_office/tests`, now in pytest's `testpaths`. Baseline CI's other gates also pass locally: repository hygiene, `ruff check --select E9,F .`, compiling every tracked Python file, `tools/validate_seo.py`, zizmor 1.32.0 over `.github/workflows/`, the Sentinel Workspace Node tests (31) and both smoke runs. The Rust, Next.js and per-package workflows were not run locally; their files are unchanged from `ClearGla88/ClearGlass-Inc.`.
+
+### What is still missing
+
+Neither repository has the code these tests exercise. `tests/restoration_manifest.json` lists every gap, measured on this tree:
+
+- `awaiting_source`: 102 original test modules that pytest leaves out of collection, because code or files they import are missing. Each entry records the imports or files it needs.
+- `known_failures`: 75 tests that run but cannot pass here, marked `xfail(strict=True)` with the reason: 54 need missing files, 16 were written for files that changed later (the generated homepage and the Neon Glass System assets), and 5 need workflows that are still inactive at the root.
+
+| Missing from the original monorepo | Test modules waiting on it |
+|---|---|
+| `bots/` | 36 |
+| `scripts/` | 19 |
+| `tools/` modules that are not in this tree | 17 |
+| `artemis_platform/` | 5 |
+| `agent_os/` | 4 |
+| `percival_v9/` | 4, plus 12 known failures that need `percival_v9/deploy/` |
+| `agents/`, `xenolith/` | 3 each |
+| `artemis/`, `infra/`, `marketing/` | 2 each |
+| `operations/`, `four_d_dominance/`, `platform/`, `products/`, `quantum_neural_glass` | 1 each |
+
+The known failures also need files under `clearglass-commerce/` (9 tests), `offers/` (8), `data/` (6), `assets/` (5), `apps/` (5), `blog/` (4), `scripts/` (4) and `docs/` (1).
+
+To restore more, add the missing directories from the original monorepo at their original paths and run `python3 -m pytest -q`. `tests/test_restoration_manifest.py` fails for each entry that works again and says which entry to remove, so restored tests are switched back on instead of staying excluded. Running an excluded module directly (for example `python3 -m pytest tests/test_agent_os.py`) shows its real error.
+
+### Open owner decisions
+
+- **Licence.** `LICENSE` is now the old repository's proprietary licence, which matches the "Proprietary and confidential. See LICENSE for terms." headers on the imported files. Before the rebuild, this repository's `LICENSE` was MIT; that text is kept verbatim in `LICENSE-MIT`. Files added here before the rebuild (`plugin_scan/`, `github-presence/`, `artemis_vi/`, `resilience/`, `agent_office/`) were committed while the MIT file was in place. Only the copyright holder can decide which licence applies to which files.
+- **Which repository is canonical.** Both now hold the old tree, and a change made in one does not reach the other.
+- **Publishing a site from here.** `CNAME` (www.clearglassinc.com) came with the rebuild. `jekyll-gh-pages.yml` stays limited to `ClearGla88/ClearGlass-Inc.` until you decide.
+- **Tests marked `changed`.** They describe behaviour the old repository later replaced. One may matter: `test_search_console_verification_is_retained` expects the homepage's `google-site-verification` meta tag, which the generated homepage no longer has. The HTML verification file `google23RWyXWkoxqgArev8achU8IfVxYC5EIUAYBsuTYKLFM.html` is still in the tree.
+
 ## Repository status
 
-Verified against this tree on 2026-11-05.
+Verified against the `ClearGla88/ClearGlass-Inc.` tree on 2026-11-05. The rebuild section above lists what changed here.
 
 The repository was populated by "Add files via upload" commits, and almost every file sits at the repository root. Much of the original source tree is not in this repository: `scripts/`, `tools/` (apart from the hygiene check and the site health checker), `data/`, `assets/` (apart from the Neon Glass System stylesheets and scripts; see `DESIGN_SYSTEM.md`), `services/`, `sentinel/`, `clearglass-commerce/`, `.circleci/`, and the `artemis` Python package. The sections from **Governed Data Fabric** onward describe that original layout. Read them as design documentation, not as a description of what this tree contains or runs.
 
@@ -27,7 +70,7 @@ Checked 2026-11-21: www.clearglassinc.com is **not** built from this tree. The l
 | Security drift checks (weekly, read-only) | `.github/workflows/security-drift.yml`, `.cargo/audit.toml` | pip-audit on every requirements file, `npm audit --audit-level=high` on every `package-lock.json`, `cargo audit`, and the live site check. Also runs on PRs that change a lockfile. Exceptions in `.cargo/audit.toml` carry their evidence and a removal trigger |
 | Live site health checker | `tools/site_health.py` | `tests/test_site_health.py` (local HTTP server); run against the live site by `security-drift.yml` on schedule |
 | Pages site builder (publishes web files and documents a page links to; never app projects, office documents, source, or CI files) | `tools/build_pages_site.py`, `.github/workflows/jekyll-gh-pages.yml` | `tests/test_pages_site.py`, CI |
-| Legal intelligence modules | `legal_intelligence_core.py`, `artemis_legal_agent_mvp.py` | Their tests are kept outside this repository |
+| Legal intelligence modules | `legal_intelligence_core.py`, `artemis_legal_agent_mvp.py` | `tests/test_legal_intelligence_core.py`, `tests/test_supreme_legal_intelligence_core.py`, `tests/test_artemis_legal_agent_mvp.py` and `tests/test_artemis_legal_agent_mvp_retry.py` (19 tests) |
 | Aegis Glass platform (Next.js, PostgreSQL) | `aegis-glass-platform/` | `npm test` (62 tests, incl. a PostgreSQL 16 server) and `npm run build` via `.github/workflows/aegis-glass-ci.yml`. Production sign-in is blocked until an OIDC adapter exists; see `aegis-glass-platform/docs/ARCHITECTURE.md` |
 | Aegis Glass (protected previews, Next.js 16) | `aegis-glass/` | `npm test`, HTTP smoke test and schema check, all in the `Aegis Glass (Node)` CI job. Demo mode only: production adapters are not built and production mode refuses to start. See `aegis-glass/README.md` |
 | ClearGlass Agent Office (governed multi-agent operations: FastAPI, Next.js console, PostgreSQL schema) | `clearglass-agent-office/` | `pytest` (244 tests, 12 of them against a PostgreSQL 16 server), a Daily Operations Loop smoke run, and the console's `npm run build` via `.github/workflows/agent-office-ci.yml`. External connectors are dry-run: the Revenue Floor releases approved emails and invoices as tickets a person executes; see `clearglass-agent-office/docs/REVENUE_OPERATIONS.md` |
@@ -42,7 +85,7 @@ Checked 2026-11-21: www.clearglassinc.com is **not** built from this tree. The l
 
 **Does not run in this tree**
 
-- **Workflows:** about 76 workflow files sit at the root instead of in `.github/workflows/`, so GitHub never runs them. The active workflows are `baseline-ci.yml`, `jekyll-gh-pages.yml`, `agent-army-crypto.yml`, `agent-army.yml`, `aegis-glass-ci.yml`, `agent-office-ci.yml`, `clearshield-ci.yml`, `clearguard-ci.yml`, `guardian-sentinel-ci.yml`, `active-defense-ci.yml`, `netaudit-ci.yml`, and `security-drift.yml` in `.github/workflows/`. Many root workflows run on a schedule, write to the repository, deploy, or read secrets, and many call scripts that are missing. Review each one before moving it into `.github/workflows/`; don't move them in bulk.
+- **Workflows:** about 76 workflow files sit at the root instead of in `.github/workflows/`, so GitHub never runs them. The active workflows are `baseline-ci.yml`, `jekyll-gh-pages.yml`, `agent-army-crypto.yml`, `agent-army.yml`, `aegis-glass-ci.yml`, `agent-office-ci.yml`, `clearshield-ci.yml`, `clearguard-ci.yml`, `guardian-sentinel-ci.yml`, `active-defense-ci.yml`, `netaudit-ci.yml`, `security-drift.yml`, and `resilience-monitor.yml` (added in this repository) in `.github/workflows/`; `jekyll-gh-pages.yml` runs only in `ClearGla88/ClearGlass-Inc.`. Many root workflows run on a schedule, write to the repository, deploy, or read secrets, and many call scripts that are missing. Review each one before moving it into `.github/workflows/`; don't move them in bulk.
 - **Node tooling:** `npm run typecheck`, `npm test`, `npm run sync:stripe`, and `npm run provenance` fail because their TypeScript sources under `scripts/` are missing. `npm ci` does install the locked dependencies.
 - **`agent-office/`:** an earlier agent-office kernel (merged in #19, commits marked wip) that overlaps `clearglass-agent-office/`. It runs once `cedarpy` is installed (`requirements.txt` does not install it): `python -m agent_office daily-ops` completed and its ledger verified on 2026-11-08. It has no tests, README, or CI workflow, so nothing gates it. The owner chose `clearglass-agent-office/` as the canonical implementation (2026-11-08). The legacy kernel's grant limits, risk escalation, deploy test gate, mission lifecycle, intent record, approval integrity, shadow policies, and idempotency keys are ported there as tested JSON rules, without Cedar. `agent-office/` stays in the tree until the owner approves its removal; don't extend it.
 - **Python package:** `pyproject.toml` declares an `artemis` package, console scripts, and test paths that are absent. `pip install .` produces no usable package.
@@ -225,52 +268,14 @@ https://www.clearglassinc.com
 
 © 2026 ClearGlass Inc. All rights reserved except where a file or third-party component states otherwise.
 
-## Contents added in ClearGlass-Incorp
+## Added in ClearGlass-Incorp before the rebuild
 
-This repository holds the test suite from the original ClearGlass Inc. monorepo (its `tests/` directory), uploaded on its own: 134 `test_*.py` modules, `conftest.py`, and two Node contract helpers (`a11y-contract.mjs`, `nav-contract.mjs`).
-
-It also holds `plugin_scan/`, a standalone page that scans the public Claude plugin directory. It is tested by `test_plugin_scan.py`. See `plugin_scan/README.md`.
+`plugin_scan/` is a standalone page that scans the public Claude plugin directory. It is tested by `tests/test_plugin_scan.py`. See `plugin_scan/README.md`.
 
 `github-presence/` holds the GitHub presence playbook (2026-11-30): an audit of the `ClearGla88` profile and repositories, positioning, a 90-day plan with KPIs, and the files for three flagship repositories (client READMEs, CI, signed-provenance releases with SBOMs, Dependabot, `CITATION.cff`, good-first-issue specs). `github-presence/extract/extract.sh` builds those repositories locally, with history, from today's sources and can run their CI checks; it pushes nothing. Start with `github-presence/PLAYBOOK.md`. Values marked `[INPUT NEEDED: ...]` need owner decisions before anything is published.
 
-`artemis_vi/index.html` is a standalone page: the Artemis VI Quantum-Neural Smart Glass manifesto, spec sheet, use cases, image prompt and 12-month roadmap (Dec 2026 to Nov 2027). It loads Tailwind 3.4.16 from cdn.tailwindcss.com and Inter from Google Fonts. `test_artemis_vi_roadmap.py` checks its structure: one opening sentence, five sections in order, a 300-word manifesto, five spec rows, three use cases of 150 to 200 words, a one-line image prompt and five roadmap phases.
+`artemis_vi/index.html` is a standalone page: the Artemis VI Quantum-Neural Smart Glass manifesto, spec sheet, use cases, image prompt and 12-month roadmap (Dec 2026 to Nov 2027). It loads Tailwind 3.4.16 from cdn.tailwindcss.com and Inter from Google Fonts. `tests/test_artemis_vi_roadmap.py` checks its structure: one opening sentence, five sections in order, a 300-word manifesto, five spec rows, three use cases of 150 to 200 words, a one-line image prompt and five roadmap phases.
 
-`resilience/` holds the read-only domain baseline from the ClearGlass Visibility and Network Resilience Plan: `baseline.py` (standard library only) checks DNS and DNSSEC, mail authentication, the certificate and the publishing surface, and writes hashed JSON evidence. The first baseline of clearglassinc.com (1 Dec 2026) is in `resilience/evidence/`. `.github/workflows/resilience-monitor.yml` runs it hourly once merged. `test_resilience_baseline.py` covers it (12 tests, no network). See `resilience/README.md`.
+`resilience/` holds the read-only domain baseline from the ClearGlass Visibility and Network Resilience Plan: `baseline.py` (standard library only) checks DNS and DNSSEC, mail authentication, the certificate and the publishing surface, and writes hashed JSON evidence. The first baseline of clearglassinc.com (1 Dec 2026) is in `resilience/evidence/`. `.github/workflows/resilience-monitor.yml` runs it hourly once merged. `tests/test_resilience_baseline.py` covers it (12 tests, no network). See `resilience/README.md`.
 
-`agent_office/` holds the revenue office's working files: offers, a 50-lead Halton prospect list, outreach drafts awaiting approval, a paper-trading engine with SIR's risk rules enforced in code, a KPI sheet and an audit log. Its 22 tests run on their own with `python3 -m pytest -q -p no:cacheprovider agent_office/tests`. See `agent_office/README.md`.
-
-### Status
-
-Verified 2026-11-05.
-
-These tests can't run on their own:
-
-- `conftest.py` adds its parent directory to `sys.path`, so it expects to live at `<repo>/tests/conftest.py`.
-- Most tests import modules that exist neither here nor in `ClearGla88/ClearGlass-Inc.`. The ones imported most often are `bots` (36 modules), `scripts` (18), and `tools` (11). Others include `artemis_platform`, `agent_os`, `percival_v9`, and `xenolith`.
-
-With the full suite placed as `tests/` inside a copy of `ClearGla88/ClearGlass-Inc.` at commit `963f370` (plus `orchestrator.py` and `config.json` copied into an `agent_army/` folder), the result was 75 passed, 48 failed, 4 skipped, and 105 errors. The failures and errors come from missing modules and missing files.
-
-Three modules pass in full against code that does exist in `ClearGla88/ClearGlass-Inc.` (17 tests):
-
-| Test module | Module under test |
-|---|---|
-| `test_agent_army.py` | `orchestrator.py` and `config.json`, imported as `agent_army.orchestrator` |
-| `test_artemis_legal_agent_mvp.py` | `artemis_legal_agent_mvp.py` |
-| `test_supreme_legal_intelligence_core.py` | `legal_intelligence_core.py` |
-
-To run that subset, use a scratch directory so neither checkout is modified:
-
-```bash
-work="$(mktemp -d)"
-cp ../ClearGlass-Inc./legal_intelligence_core.py ../ClearGlass-Inc./artemis_legal_agent_mvp.py "$work/"
-mkdir "$work/agent_army" "$work/tests"
-cp ../ClearGlass-Inc./orchestrator.py ../ClearGlass-Inc./config.json "$work/agent_army/"
-touch "$work/agent_army/__init__.py"
-cp conftest.py test_agent_army.py test_artemis_legal_agent_mvp.py test_supreme_legal_intelligence_core.py "$work/tests/"
-(cd "$work" && python3 -m pytest -q -p no:cacheprovider tests)
-```
-
-### Open owner decisions
-
-- **Where these tests should live.** They belong beside the code they test. Copying them into the public `ClearGla88/ClearGlass-Inc.` repository would publish code from this private one, so it needs an explicit decision.
-- **Licence.** `LICENSE` here is MIT, but the file headers say "Proprietary and confidential. See LICENSE for terms." Those two statements conflict, and only the copyright holder can resolve them.
+`agent_office/` holds the revenue office's working files: offers, a 50-lead Halton prospect list, outreach drafts awaiting approval, a paper-trading engine with SIR's risk rules enforced in code, a KPI sheet and an audit log. Its 22 tests run with the rest of the suite (they are in pytest's `testpaths`), or on their own with `python3 -m pytest -q -p no:cacheprovider agent_office/tests`. See `agent_office/README.md`.
