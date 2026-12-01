@@ -4,10 +4,13 @@
 # runner (Quick, Standard with a 200 MB capped throughput test, and a redacted
 # run), report verification, and a check that redaction removed the public IP.
 #
-# The Windows jobs do not use actions/checkout: this repository's name ends in
-# '.', and Windows cannot use the runner's workspace path (D:\a\ClearGlass-Inc.\
-# ClearGlass-Inc.), so checkout fails before any step runs. They fetch the commit
-# under test anonymously (the repository is public) into the runner's temp folder.
+# The Windows jobs do not use actions/checkout: in ClearGla88/ClearGlass-Inc. the
+# repository name ends in '.', and Windows cannot use the runner's workspace path
+# (D:\a\ClearGlass-Inc.\ClearGlass-Inc.), so checkout fails before any step runs.
+# They fetch the commit under test into the runner's temp folder instead. That one
+# fetch authenticates with the job's read-only token, so it also works in a private
+# repository: the token goes in a per-command header, masked in the log and never
+# written to git config.
 #
 # Security posture: read-only token, no secrets, no writes to the repository,
 # credentials not persisted. The checkout pin is the one already used in this
@@ -57,9 +60,13 @@ jobs:
       - name: Fetch the commit under test
         shell: powershell
         working-directory: ${{ runner.temp }}
+        env:
+          FETCH_TOKEN: ${{ github.token }}
         run: |
           git init --quiet src
-          git -C src fetch --quiet --depth 1 --no-tags "https://github.com/$env:GITHUB_REPOSITORY" $env:GITHUB_SHA
+          $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:FETCH_TOKEN"))
+          Write-Output "::add-mask::$basic"
+          git -C src -c "http.extraheader=AUTHORIZATION: basic $basic" fetch --quiet --depth 1 --no-tags "https://github.com/$env:GITHUB_REPOSITORY" $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { throw 'fetch failed' }
           git -C src -c advice.detachedHead=false checkout --quiet FETCH_HEAD
           if ($LASTEXITCODE -ne 0) { throw 'checkout failed' }
@@ -105,9 +112,13 @@ jobs:
       - name: Fetch the commit under test
         shell: pwsh
         working-directory: ${{ runner.temp }}
+        env:
+          FETCH_TOKEN: ${{ github.token }}
         run: |
           git init --quiet src
-          git -C src fetch --quiet --depth 1 --no-tags "https://github.com/$env:GITHUB_REPOSITORY" $env:GITHUB_SHA
+          $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:FETCH_TOKEN"))
+          Write-Output "::add-mask::$basic"
+          git -C src -c "http.extraheader=AUTHORIZATION: basic $basic" fetch --quiet --depth 1 --no-tags "https://github.com/$env:GITHUB_REPOSITORY" $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { throw 'fetch failed' }
           git -C src -c advice.detachedHead=false checkout --quiet FETCH_HEAD
           if ($LASTEXITCODE -ne 0) { throw 'checkout failed' }
