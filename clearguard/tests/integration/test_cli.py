@@ -3,7 +3,7 @@ import os
 import subprocess
 import sys
 
-from cg_testlib import PKG_ROOT, base_config
+from cg_testlib import PKG_ROOT, base_config, wall_clock_config
 
 EXAMPLE_SCENARIO = os.path.join(PKG_ROOT, "examples", "scenario_design_walkthrough.json")
 
@@ -26,7 +26,7 @@ def test_key_sign_check_cycle(run, tmp_path):
     key = str(tmp_path / "config.key")
     raw = tmp_path / "config.json"
     signed = str(tmp_path / "config.signed.json")
-    raw.write_text(json.dumps(base_config()))
+    raw.write_text(json.dumps(wall_clock_config()))
     assert run("keygen", "--output", key)[0] == 0
     code, _, err = run("keygen", "--output", key)
     assert code == 2 and "refusing to overwrite" in err

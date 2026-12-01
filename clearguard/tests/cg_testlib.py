@@ -51,6 +51,20 @@ def base_config() -> dict:
     }
 
 
+def wall_clock_config() -> dict:
+    """base_config() with consent in effect at the real current time.
+
+    Unit tests pass NOW to the core, but the CLI checks consent against the
+    wall clock. A CLI test that needs consent in effect cannot use the window
+    around NOW: it ended on 2026-11-17 15:00 UTC.
+    """
+    config = base_config()
+    real_now = datetime.now(timezone.utc)
+    config["consent"]["granted_at"] = (real_now - timedelta(hours=1)).isoformat()
+    config["consent"]["expires_at"] = (real_now + timedelta(days=1)).isoformat()
+    return config
+
+
 def observation(oid: str = "obs-1", *, at: float = 0, received: float | None = None, **overrides) -> dict:
     raw = {
         "source_id": "watch-1.platform_fall_detection",
