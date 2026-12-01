@@ -37,8 +37,8 @@ To verify a stored file has not changed: `(cd resilience/evidence/clearglassinc.
 
 ## Tests
 
-`test_resilience_baseline.py` at the repository root (12 tests, no network):
+`tests/test_resilience_baseline.py` (12 tests, no network):
 
 ```bash
-python3 -m pytest -q -p no:cacheprovider test_resilience_baseline.py
+python3 -m pytest -q -p no:cacheprovider tests/test_resilience_baseline.py
 ```

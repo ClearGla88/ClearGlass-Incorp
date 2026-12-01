@@ -5,7 +5,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 
-PAGE = Path(__file__).resolve().parent / "artemis_vi" / "index.html"
+PAGE = Path(__file__).resolve().parents[1] / "artemis_vi" / "index.html"
 
 
 class _Tree(HTMLParser):

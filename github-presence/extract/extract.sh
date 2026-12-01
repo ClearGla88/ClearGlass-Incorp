@@ -144,13 +144,14 @@ commit "$ad"
 # --- ClearGlass Plugin Watch -----------------------------------------------
 pw="$(fresh_clone "$CG_SRC" clearglass-plugin-watch)"
 git -C "$pw" filter-repo --quiet --force \
-  --path plugin_scan/ --path test_plugin_scan.py \
+  --path plugin_scan/ --path test_plugin_scan.py --path tests/test_plugin_scan.py \
   --path-rename plugin_scan/: \
-  --path-rename test_plugin_scan.py:tests/test_plugin_watch.py
+  --path-rename test_plugin_scan.py:tests/test_plugin_watch.py \
+  --path-rename tests/test_plugin_scan.py:tests/test_plugin_watch.py
 python3 - "$pw/tests/test_plugin_watch.py" <<'PY'
 import pathlib, sys
 p = pathlib.Path(sys.argv[1]); s = p.read_text()
-old = 'Path(__file__).resolve().parent / "plugin_scan" / "build_data.py"'
+old = 'Path(__file__).resolve().parents[1] / "plugin_scan" / "build_data.py"'
 new = 'Path(__file__).resolve().parents[1] / "build_data.py"'
 if old not in s:
     sys.exit("test import path not found; update extract.sh")

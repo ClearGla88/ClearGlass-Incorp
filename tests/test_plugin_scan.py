@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 _SPEC = importlib.util.spec_from_file_location(
-    "plugin_scan_build_data", Path(__file__).resolve().parent / "plugin_scan" / "build_data.py"
+    "plugin_scan_build_data", Path(__file__).resolve().parents[1] / "plugin_scan" / "build_data.py"
 )
 bd = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(bd)
