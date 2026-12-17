@@ -45,6 +45,7 @@ To restore more, add the missing directories from the original monorepo at their
 - **Licence.** `LICENSE` is now the old repository's proprietary licence, which matches the "Proprietary and confidential. See LICENSE for terms." headers on the imported files. Before the rebuild, this repository's `LICENSE` was MIT; that text is kept verbatim in `LICENSE-MIT`. Files added here before the rebuild (`plugin_scan/`, `github-presence/`, `artemis_vi/`, `resilience/`, `agent_office/`) were committed while the MIT file was in place. Only the copyright holder can decide which licence applies to which files.
 - **Which repository is canonical.** Both now hold the old tree, and a change made in one does not reach the other.
 - **Publishing a site from here.** `CNAME` (www.clearglassinc.com) came with the rebuild. `jekyll-gh-pages.yml` stays limited to `ClearGla88/ClearGlass-Inc.` until you decide.
+- **Snapshot pilot (2026-12-17).** Seven decisions for the first paid offer, each with a recommendation, are in `snapshot-pilot/README.md`. None is recorded as made.
 - **Tests marked `changed`.** They describe behaviour the old repository later replaced. One may matter: `test_search_console_verification_is_retained` expects the homepage's `google-site-verification` meta tag, which the generated homepage no longer has. The HTML verification file `google23RWyXWkoxqgArev8achU8IfVxYC5EIUAYBsuTYKLFM.html` is still in the tree.
 
 ## Repository status
