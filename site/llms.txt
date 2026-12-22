@@ -1,0 +1,15 @@
+# ClearGlass Shield
+
+> Fixed-price security posture checks and monthly monitoring for US small businesses (5 to 50 employees): law firms, clinics, accounting firms, agencies and contractors. Passive, public checks only. A service of ClearGlass Inc.
+
+## Plans
+- Audit, USD 497 one time: public attack-surface review, email security check (SPF, DKIM, DMARC), breach-exposure check where the data source allows, PDF report with a score and top 5 fixes.
+- Shield, USD 500 per month: monthly rescans, alerts, a patch and settings checklist, a 30-minute review call.
+- Shield+Automate, USD 1,000 per month: Shield plus two AI workflow automations per month (intake, invoicing, reporting, email triage).
+
+## How checks work
+- Public DNS records, one normal website visit, one TLS connection, and licensed public data sources.
+- No logins, no attacks, no port scanning. Work starts after a signed authorization from the client.
+
+## Pages
+- [Home](https://example.com/): plans, how it works, FAQ, booking

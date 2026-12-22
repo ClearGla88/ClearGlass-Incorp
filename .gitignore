@@ -1,0 +1,12 @@
+.env
+__pycache__/
+.pytest_cache/
+clients/
+outbox/
+sent/
+drafts/
+leads/
+reports/
+state.json
+suppression.txt
+*.zip

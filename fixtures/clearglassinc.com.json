@@ -1,0 +1,12 @@
+{
+  "domain": "clearglassinc.com",
+  "scanned_at": "2026-12-17T14:00:00+00:00",
+  "a": ["192.0.2.10"],
+  "mx": ["10 mx.example.net."],
+  "caa": [],
+  "spf": ["v=spf1 include:_spf.example.net ~all"],
+  "dmarc": ["v=DMARC1; p=none"],
+  "tls": {"version": "TLSv1.3", "days_left": 60, "issuer": "Sample CA"},
+  "http": {"headers": {"strict-transport-security": "max-age=31536000"}, "http_redirects_https": true},
+  "_note": "SAMPLE DATA, hand-written for offline tests. NOT a real scan of clearglassinc.com."
+}

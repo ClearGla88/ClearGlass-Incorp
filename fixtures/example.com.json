@@ -1,0 +1,15 @@
+{
+  "domain": "example.com",
+  "scanned_at": "2026-12-17T14:00:00+00:00",
+  "a": ["93.184.215.14"],
+  "mx": ["0 ."],
+  "caa": [],
+  "spf": ["v=spf1 -all"],
+  "dmarc": [],
+  "dkim": [],
+  "tls": {"version": "TLSv1.3", "days_left": 21, "issuer": "Sample CA"},
+  "http": {"headers": {"server": "ECS (sample/1.0)", "content-type": "text/html"}, "http_redirects_https": false},
+  "ports": {"skipped": "SHODAN_API_KEY not set"},
+  "breaches": {"site_breaches": [], "accounts_exposed": null},
+  "_note": "SAMPLE DATA for offline tests. Hand-written, not a real scan result."
+}

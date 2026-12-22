@@ -1,0 +1,125 @@
+{%- set f = r.findings -%}
+{%- set raw = r.raw -%}
+{%- macro area(name) -%}
+{%- set items = f | selectattr("area", "equalto", name) | list -%}
+{%- if items %}
+| Severity | Finding | What to do |
+|---|---|---|
+{%- for x in items %}
+| {{ x.severity | upper }} | {{ x.title }} | {{ x.fix }} |
+{%- endfor %}
+{%- else %}
+No issues found in this area by the checks we ran.
+{%- endif %}
+{%- endmacro -%}
+# {{ brand.name }}: Security Posture Report
+
+**Prepared for:** {{ client }}
+
+**Domain checked:** {{ raw.domain }}
+
+**Date of checks (UTC):** {{ raw.scanned_at }}
+
+**Prepared by:** {{ brand.company }}
+
+This report uses passive, public checks only. Nothing was logged into, attacked or scanned for open ports by us.
+
+<!-- pagebreak -->
+## Summary
+
+| Risk score (100 = no issues found) | Grade | Findings |
+|---|---|---|
+| {{ r.score }} / 100 | {{ r.grade }} | {{ f | length }} |
+
+| Critical | High | Medium | Low |
+|---|---|---|---|
+| {{ f | selectattr("severity","equalto","critical") | list | length }} | {{ f | selectattr("severity","equalto","high") | list | length }} | {{ f | selectattr("severity","equalto","medium") | list | length }} | {{ f | selectattr("severity","equalto","low") | list | length }} |
+
+The score starts at 100 and drops for each finding (critical 25, high 15, medium 8, low 3). It is our own scale for tracking progress month to month, not an industry certification.
+{% if diff %}
+<!-- pagebreak -->
+## Changes since last month
+
+**Score change:** {{ "%+d" | format(diff.score_change) }} points
+
+**Fixed since last report:** {{ diff.resolved | join("; ") if diff.resolved else "none" }}
+
+**New this month:** {{ diff.new | join("; ") if diff.new else "none" }}
+{% endif %}
+<!-- pagebreak -->
+## Top 5 fixes, in plain English
+{% for x in f[:5] %}
+### {{ loop.index }}. {{ x.title }} ({{ x.severity }})
+
+{{ x.fix }}
+{% else %}
+No fixes needed from the checks we ran. Keep monthly monitoring on.
+{% endfor %}
+<!-- pagebreak -->
+## Email security (SPF, DKIM, DMARC)
+
+These records stop criminals from sending email that looks like it came from you.
+
+- **SPF:** {{ raw.spf | join(" / ") if raw.spf else "not found" }}
+- **DMARC:** {{ raw.dmarc | join(" / ") if raw.dmarc else "not found" }}
+- **DKIM selectors found:** {{ raw.dkim | join(", ") if raw.dkim else "none among common selectors" }}
+- **Mail servers (MX):** {{ raw.mx | join(", ") if raw.mx else "none" }}
+
+{{ area("Email") }}
+
+<!-- pagebreak -->
+## Website and encryption
+
+- **TLS version:** {{ raw.tls.version | default("unavailable") }}
+- **Certificate issuer:** {{ raw.tls.issuer | default("unavailable") }}
+- **Days until certificate expires:** {{ raw.tls.days_left | default("unavailable") }}
+- **http:// redirects to https://:** {{ "yes" if raw.http.http_redirects_https else "no" }}
+{% if raw.tls.error %}- **TLS error:** {{ raw.tls.error }}{% endif %}
+
+{{ area("Web") }}
+
+<!-- pagebreak -->
+## DNS
+
+- **Web addresses (A):** {{ raw.a | join(", ") if raw.a else "none" }}
+- **CAA records:** {{ raw.caa | join(", ") if raw.caa else "none" }}
+
+{{ area("DNS") }}
+
+<!-- pagebreak -->
+## Internet exposure and breach data
+
+- **Open ports (licensed public data):** {{ raw.ports.ports | join(", ") if raw.ports and raw.ports.ports else (raw.ports.skipped or raw.ports.error if raw.ports else "not checked") }}
+- **Site listed in public breach data:** {{ raw.breaches.site_breaches | map(attribute="name") | join(", ") if raw.breaches and raw.breaches.site_breaches else "no listing found" }}
+- **Company accounts in breaches:** {{ raw.breaches.accounts_exposed if raw.breaches and raw.breaches.accounts_exposed is not none else "not checked (needs a verified domain)" }}
+
+{{ area("Exposure") }}
+
+<!-- pagebreak -->
+## All findings
+
+| Severity | Area | Finding |
+|---|---|---|
+{%- for x in f %}
+| {{ x.severity | upper }} | {{ x.area }} | {{ x.title }} |
+{%- endfor %}
+
+<!-- pagebreak -->
+## How we checked, and the limits
+
+- Public DNS lookups for SPF, DKIM (common selectors only), DMARC, MX, CAA and A records.
+- One normal visit to the home page to read its security headers, and one encrypted connection to read the certificate.
+- Open-port and breach data come from third-party sources, only where licensed and configured.
+- These checks cannot see inside your network, laptops or cloud accounts. A clean result is not a guarantee against a breach.
+- Results reflect the date above. Records and sites change.
+
+<!-- pagebreak -->
+## Next steps
+
+- Fix the top items above, or ask us to walk your IT provider through them.
+- **Shield** keeps watch every month: rescans, alerts, a patch and settings checklist, and a 30-minute review call.
+- **Book a call:** {{ brand.booking }}
+
+{{ brand.company }} | {{ brand.email }} | {{ brand.url }}
+
+{{ brand.address }}

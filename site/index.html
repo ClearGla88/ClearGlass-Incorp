@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearGlass Shield | Monthly security checks and AI automation for small businesses</title>
+<meta name="description" content="Fixed-price security posture report and monthly monitoring for US firms with 5 to 50 people. Passive checks only. Audit $497, Shield $500/mo, Shield+Automate $1,000/mo.">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClearGlass Shield: know what attackers can see about your business">
+<meta property="og:description" content="Email security, website encryption and public exposure checks with a plain-English fix list. Fixed monthly price.">
+<meta property="og:url" content="https://example.com/">
+<meta name="twitter:card" content="summary">
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://example.com/#org","name":"ClearGlass Inc.","url":"https://example.com/","email":"hello@example.com"},
+ {"@type":"Service","name":"ClearGlass Shield","provider":{"@id":"https://example.com/#org"},"areaServed":"US",
+  "serviceType":"Cybersecurity posture monitoring and AI workflow automation for small businesses",
+  "offers":[
+   {"@type":"Offer","name":"Audit","price":"497","priceCurrency":"USD"},
+   {"@type":"Offer","name":"Shield","price":"500","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","price":"500","priceCurrency":"USD","unitText":"MONTH"}},
+   {"@type":"Offer","name":"Shield+Automate","price":"1000","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","price":"1000","priceCurrency":"USD","unitText":"MONTH"}}]}]}
+</script>
+<script>
+  // Edit these before publishing. Payment Links come from your Stripe dashboard.
+  const CONFIG = {
+    name: "ClearGlass Shield",
+    links: { audit: "https://buy.stripe.com/REPLACE_AUDIT", shield: "https://buy.stripe.com/REPLACE_SHIELD",
+             automate: "https://buy.stripe.com/REPLACE_AUTOMATE" },
+    calendly: "https://calendly.com/REPLACE-ME/15min",
+  };
+</script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+<header class="max-w-5xl mx-auto px-6 py-6 flex justify-between items-center">
+  <span class="font-semibold tracking-wide" data-name>ClearGlass Shield</span>
+  <a href="#book" class="text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-4 py-2 rounded">Book a 15-minute call</a>
+</header>
+
+<main class="max-w-5xl mx-auto px-6">
+<section class="py-16">
+  <h1 class="text-4xl md:text-5xl font-bold leading-tight">See what attackers can see about your firm, and fix it in plain English.</h1>
+  <p class="mt-6 text-lg text-slate-300 max-w-3xl">A fixed-price security check and monthly watch for law firms, clinics, accounting firms, agencies and contractors with 5 to 50 people. We use passive, public checks only, and we tell you exactly what to fix.</p>
+  <div class="mt-8 flex gap-4">
+    <a data-link="audit" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-6 py-3 rounded">Get the $497 Audit</a>
+    <a href="#tiers" class="border border-slate-600 px-6 py-3 rounded">Compare plans</a>
+  </div>
+</section>
+
+<section class="py-12 border-t border-slate-800">
+  <h2 class="text-2xl font-semibold">The problem</h2>
+  <div class="mt-6 grid md:grid-cols-3 gap-6 text-slate-300">
+    <div class="bg-slate-900 rounded p-5"><h3 class="font-semibold text-slate-100">Anyone can email as you</h3><p class="mt-2">Without SPF, DKIM and DMARC set correctly, criminals can send invoices and wire requests that look like they came from your domain.</p></div>
+    <div class="bg-slate-900 rounded p-5"><h3 class="font-semibold text-slate-100">Small gaps stay open for years</h3><p class="mt-2">Expiring certificates, missing security headers and exposed services are quick fixes, but nobody is assigned to check them.</p></div>
+    <div class="bg-slate-900 rounded p-5"><h3 class="font-semibold text-slate-100">Reports nobody can read</h3><p class="mt-2">Most scan output is written for engineers. You get a short list of fixes, ranked, in plain English.</p></div>
+  </div>
+</section>
+
+<section id="tiers" class="py-12 border-t border-slate-800">
+  <h2 class="text-2xl font-semibold">Plans</h2>
+  <div class="mt-6 grid md:grid-cols-3 gap-6">
+    <div class="bg-slate-900 rounded p-6 flex flex-col">
+      <h3 class="text-xl font-semibold">Audit</h3><p class="text-3xl font-bold mt-2">$497 <span class="text-base font-normal text-slate-400">one time</span></p>
+      <ul class="mt-4 space-y-2 text-slate-300 flex-1 list-disc pl-5">
+        <li>Public attack-surface review of your domain</li><li>Email security check (SPF, DKIM, DMARC)</li>
+        <li>Breach-exposure check where the data source allows</li><li>PDF report with a score and top 5 fixes</li></ul>
+      <a data-link="audit" class="mt-6 text-center bg-sky-500 text-slate-950 font-semibold py-2 rounded">Buy the Audit</a>
+    </div>
+    <div class="bg-slate-900 rounded p-6 flex flex-col ring-2 ring-sky-500">
+      <h3 class="text-xl font-semibold">Shield</h3><p class="text-3xl font-bold mt-2">$500 <span class="text-base font-normal text-slate-400">per month</span></p>
+      <ul class="mt-4 space-y-2 text-slate-300 flex-1 list-disc pl-5">
+        <li>Everything in the Audit, repeated monthly</li><li>Alerts when something new appears</li>
+        <li>Patch and settings checklist</li><li>30-minute review call each month</li></ul>
+      <a data-link="shield" class="mt-6 text-center bg-sky-500 text-slate-950 font-semibold py-2 rounded">Start Shield</a>
+    </div>
+    <div class="bg-slate-900 rounded p-6 flex flex-col">
+      <h3 class="text-xl font-semibold">Shield+Automate</h3><p class="text-3xl font-bold mt-2">$1,000 <span class="text-base font-normal text-slate-400">per month</span></p>
+      <ul class="mt-4 space-y-2 text-slate-300 flex-1 list-disc pl-5">
+        <li>Everything in Shield</li><li>Two AI workflow automations a month</li>
+        <li>Intake, invoicing, reporting or email triage</li><li>Built in your tools, documented and handed over</li></ul>
+      <a data-link="automate" class="mt-6 text-center bg-sky-500 text-slate-950 font-semibold py-2 rounded">Start Shield+Automate</a>
+    </div>
+  </div>
+  <p class="mt-4 text-sm text-slate-400">Prices in US dollars. Monthly plans can be cancelled before the next billing date.</p>
+</section>
+
+<section class="py-12 border-t border-slate-800">
+  <h2 class="text-2xl font-semibold">How it works</h2>
+  <ol class="mt-6 grid md:grid-cols-4 gap-6 text-slate-300">
+    <li class="bg-slate-900 rounded p-5"><span class="text-sky-400 font-bold">1.</span> Choose a plan and pay securely through Stripe.</li>
+    <li class="bg-slate-900 rounded p-5"><span class="text-sky-400 font-bold">2.</span> Fill a short onboarding form and sign the authorization to check your domain.</li>
+    <li class="bg-slate-900 rounded p-5"><span class="text-sky-400 font-bold">3.</span> We run passive checks and send your PDF report.</li>
+    <li class="bg-slate-900 rounded p-5"><span class="text-sky-400 font-bold">4.</span> We walk through the fixes on a call. Monthly plans repeat steps 3 and 4.</li>
+  </ol>
+</section>
+
+<section class="py-12 border-t border-slate-800">
+  <h2 class="text-2xl font-semibold">Questions</h2>
+  <div class="mt-6 space-y-4 text-slate-300">
+    <details class="bg-slate-900 rounded p-5"><summary class="font-semibold text-slate-100 cursor-pointer">Will your checks disrupt our systems?</summary><p class="mt-2">No. We read public DNS records, load your website once like a normal visitor, and read licensed public data. We do not log in, attack or port-scan anything.</p></details>
+    <details class="bg-slate-900 rounded p-5"><summary class="font-semibold text-slate-100 cursor-pointer">Do you need our passwords?</summary><p class="mt-2">No. We never ask for or store passwords. Automations use accounts you control and can revoke.</p></details>
+    <details class="bg-slate-900 rounded p-5"><summary class="font-semibold text-slate-100 cursor-pointer">Does this guarantee we won't be breached?</summary><p class="mt-2">No service can promise that. External checks cannot see inside your network or devices. We find and help close the gaps that are visible from outside.</p></details>
+    <details class="bg-slate-900 rounded p-5"><summary class="font-semibold text-slate-100 cursor-pointer">We handle patient or client records. Can automations touch them?</summary><p class="mt-2">Only after a written agreement that covers that data, such as a business associate agreement for health records. Until then, automations stay away from protected records.</p></details>
+    <details class="bg-slate-900 rounded p-5"><summary class="font-semibold text-slate-100 cursor-pointer">Who fixes the issues?</summary><p class="mt-2">Your IT provider or staff, using our checklist. We can walk them through each step on the review call.</p></details>
+  </div>
+</section>
+
+<section id="book" class="py-12 border-t border-slate-800">
+  <h2 class="text-2xl font-semibold">Book a 15-minute call</h2>
+  <div id="calendly" class="mt-6 bg-white rounded" style="min-width:320px;height:700px"></div>
+</section>
+</main>
+
+<footer class="max-w-5xl mx-auto px-6 py-10 text-sm text-slate-500 border-t border-slate-800">
+  <p><span data-name>ClearGlass Shield</span> is a service of ClearGlass Inc. Contact: hello@example.com</p>
+  <p class="mt-2">Business mailing address: [SET BEFORE PUBLISHING]</p>
+</footer>
+
+<script>
+  document.querySelectorAll("[data-link]").forEach(a => { a.href = CONFIG.links[a.dataset.link]; a.rel = "noopener"; });
+  document.querySelectorAll("[data-name]").forEach(e => { e.textContent = CONFIG.name; });
+  const s = document.createElement("script");
+  s.src = "https://assets.calendly.com/assets/external/widget.js";
+  s.onload = () => Calendly.initInlineWidget({ url: CONFIG.calendly, parentElement: document.getElementById("calendly") });
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
