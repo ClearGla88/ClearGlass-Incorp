@@ -6,6 +6,8 @@ import csv
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import mail_auth as ma  # noqa: E402
@@ -80,6 +82,8 @@ def test_sinkholed_resolver_is_refused_and_file_untouched(tmp_path):
 
 def test_real_lead_file_has_required_columns():
     path = Path(__file__).resolve().parents[1] / "leads" / "leads.csv"
+    if not path.exists():
+        pytest.skip("the lead list is kept outside the repository and there is no local copy")
     with open(path, newline="") as fh:
         rows = list(csv.DictReader(fh))
     assert len(rows) == 50

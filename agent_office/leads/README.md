@@ -1,5 +1,7 @@
 # Lead list: criteria, sources and send rules
 
+The list is kept outside this repository. To use the commands below, put your own copy at `agent_office/leads/leads.csv`; git ignores it.
+
 `leads.csv` holds 50 businesses in Halton Region, Ontario. It was built 2026-11-30 by the Research agent from web search results that point to each business's own website. Directory sites (Yelp, YellowPages, LinkedIn, lawyer and CPA directories) were excluded.
 
 ## Qualification criteria
