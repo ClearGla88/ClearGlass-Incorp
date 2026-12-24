@@ -8,6 +8,14 @@
     {
       "path": "Receipt.html",
       "reason": "Personal document removed at the owner's request (75e6801, caf60c9). Must not be re-published."
+    },
+    {
+      "path": "laptop.html",
+      "reason": "Personal saved web page removed with the owner's approval (2026-12-24). Must not be re-published."
+    },
+    {
+      "path": "agent_office/leads/leads.csv",
+      "reason": "Lead list removed with the owner's approval (2026-12-24). Kept outside the repository."
     }
   ]
 }
