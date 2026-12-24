@@ -11,7 +11,7 @@ Every claim is labelled VERIFIED, ASSUMPTION or UNKNOWN. Sources are linked wher
 | `03_report_day0.md` | Latest report: status, KPIs, and the proposals waiting for a Y/N |
 | `01_audit_and_defaults.md` | Default answers in use, the asset audit, and what only SIR can supply |
 | `02_offers.md` | Two services and one digital product, with pricing and evidence |
-| `leads/leads.csv` | 50 Halton prospects with sources and pipeline stage |
+| `leads/leads.csv` | 50 Halton prospects with sources and pipeline stage. Kept outside this repository; git ignores a local copy |
 | `leads/README.md` | Qualification rules and the CASL send checklist |
 | `leads/outreach_drafts.md` | Email, phone, walk-in and partner drafts (not sent) |
 | `trading/STRATEGY.md` | Paper strategy, risk rules, cost math, go/no-go gate |
@@ -41,4 +41,4 @@ python3 paper_engine.py report --started-at 2026-11-30T08:17:14Z --now 2026-12-0
 python3 -m pytest -q -p no:cacheprovider agent_office/tests
 ```
 
-There are 22 tests. They cover the 1% risk cap, the daily and weekly loss stops, the no-leverage cap, the signal rules, the go/no-go gate, the SPF/DMARC parsing, the refusal to run on a filtering resolver, and the shape of the lead file. Run them from the repository root with the path above. A bare `pytest` also collects the root suite, which can't run on its own (see the root README).
+There are 22 tests. They cover the 1% risk cap, the daily and weekly loss stops, the no-leverage cap, the signal rules, the go/no-go gate, the SPF/DMARC parsing, the refusal to run on a filtering resolver, and the shape of the lead file (skipped when there is no local copy). Run them from the repository root with the path above. A bare `pytest` also collects the root suite, which can't run on its own (see the root README).
